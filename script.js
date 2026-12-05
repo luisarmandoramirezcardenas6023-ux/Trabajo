@@ -1,60 +1,150 @@
 // ==========================================
-// 1. SISTEMA DE NAVEGACIÓN Y ACTIVE STATE
+// 1. CARGA DINÁMICA DE SECCIONES Y NAVEGACIÓN
 // ==========================================
-function cambiarPantalla(idPantalla, botonPresionado) {
-    // Ocultar todas las pantallas
+const SECCIONES_DISPONIBLES = [
+    'inicio',
+    'sobre-mi',
+    'conocimientos',
+    'curriculum',
+    'certificaciones',
+    'portafolio',
+    'soluciones',
+    'desarrollo-web',
+    'contacto'
+];
+
+const cacheSecciones = new Map();
+
+async function cargarSeccion(idPantalla) {
+    if (!SECCIONES_DISPONIBLES.includes(idPantalla)) return null;
+
+    const existente = document.getElementById(idPantalla);
+    if (existente) return existente;
+
+    if (!cacheSecciones.has(idPantalla)) {
+        const promesa = fetch(`secciones/${idPantalla}.html`)
+            .then(resp => {
+                if (!resp.ok) {
+                    throw new Error(`No se pudo cargar secciones/${idPantalla}.html (${resp.status})`);
+                }
+                return resp.text();
+            })
+            .then(html => {
+                const contenedor = document.getElementById('contenido-dinamico') || document.querySelector('main.content');
+                if (contenedor && !document.getElementById(idPantalla)) {
+                    contenedor.insertAdjacentHTML('beforeend', html);
+                }
+                return document.getElementById(idPantalla);
+            })
+            .catch(err => {
+                cacheSecciones.delete(idPantalla);
+                console.error(err);
+                return null;
+            });
+
+        cacheSecciones.set(idPantalla, promesa);
+    }
+
+    return cacheSecciones.get(idPantalla);
+}
+
+async function cambiarPantalla(idPantalla, botonPresionado, actualizarHash = true) {
+    const pantallaObjetivo = await cargarSeccion(idPantalla);
+    if (!pantallaObjetivo) return;
+
+    // Ocultar todas las pantallas y mostrar la seleccionada
     const pantallas = document.querySelectorAll('.pantalla');
     pantallas.forEach(p => p.classList.remove('activa'));
-    
-    // Mostrar solo la pantalla seleccionada
-    document.getElementById(idPantalla).classList.add('activa');
+    pantallaObjetivo.classList.add('activa');
 
-    // Quitar el estado "marcado" de todos los botones del menú
+    // Actualizar estado activo en los botones del menú
     const botones = document.querySelectorAll('.btn-nav');
     botones.forEach(b => b.classList.remove('active-nav'));
 
-    // Marcar el botón que se acaba de presionar (si es parte del menú)
-    if (botonPresionado && botonPresionado.classList.contains('btn-nav')) {
-        botonPresionado.classList.add('active-nav');
+    let botonActivo = (botonPresionado && botonPresionado.classList.contains('btn-nav'))
+        ? botonPresionado
+        : Array.from(botones).find(b => (b.getAttribute('onclick') || '').includes(`'${idPantalla}'`));
+
+    if (botonActivo) {
+        botonActivo.classList.add('active-nav');
+    }
+
+    // Subir automáticamente al inicio de la página
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Actualizar hash en la URL para permitir enlaces directos y botón "Atrás"
+    if (actualizarHash && window.location.hash !== `#${idPantalla}`) {
+        history.pushState(null, '', `#${idPantalla}`);
     }
 }
+
+// Sincronizar con el botón Atrás / Adelante del navegador
+window.addEventListener('hashchange', () => {
+    const id = window.location.hash.replace('#', '');
+    if (id && SECCIONES_DISPONIBLES.includes(id)) {
+        cambiarPantalla(id, null, false);
+    } else if (!id) {
+        cambiarPantalla('inicio', null, false);
+    }
+});
 
 // ==========================================
 // 2. SISTEMA DE VENTANAS EMERGENTES (MODALES)
 // ==========================================
-
-// Función para abrir la ventana
 function abrirModal(idModal) {
-    document.getElementById(idModal).style.display = 'flex';
-}
-
-// Función para cerrar la ventana con la "X"
-function cerrarModal(idModal) {
-    document.getElementById(idModal).style.display = 'none';
-}
-
-// Función para cerrar la ventana si el usuario da clic en el fondo oscuro
-window.onclick = function(event) {
-    if (event.target.classList.contains('modal-overlay')) {
-        event.target.style.display = 'none';
+    const modal = document.getElementById(idModal);
+    if (modal) {
+        modal.style.display = 'flex';
     }
 }
 
-// ==========================================
-// 3. MENÚ RESPONSIVO (MÓVILES)
-// ==========================================
+function cerrarModal(idModal) {
+    const modal = document.getElementById(idModal);
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
 
+function cerrarTodosLosModales() {
+    document.querySelectorAll('.modal-overlay').forEach(modal => {
+        modal.style.display = 'none';
+    });
+}
+
+// Cerrar modal al hacer clic en el fondo oscuro
+window.addEventListener('click', (event) => {
+    if (event.target.classList.contains('modal-overlay')) {
+        event.target.style.display = 'none';
+    }
+});
+
+// Cerrar modales o menú móvil con la tecla Escape
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        cerrarTodosLosModales();
+        document.querySelector('.sidebar')?.classList.remove('open');
+        document.querySelector('.overlay-menu')?.classList.remove('open');
+    }
+});
+
+// ==========================================
+// 3. MENÚ RESPONSIVO (MÓVILES) E INICIALIZACIÓN
+// ==========================================
 function toggleMenu() {
     document.querySelector('.sidebar').classList.toggle('open');
     document.querySelector('.overlay-menu').classList.toggle('open');
 }
 
-// Esperamos a que todo el HTML cargue antes de asignarle clics a los botones
-document.addEventListener("DOMContentLoaded", () => {
-    // Cierra el menú al hacer clic en cualquier botón de navegación (solo en celulares)
+document.addEventListener('DOMContentLoaded', () => {
+    // Cargar la sección indicada en el #hash o 'inicio' por defecto
+    const hashInicial = window.location.hash.replace('#', '');
+    const seccionInicial = SECCIONES_DISPONIBLES.includes(hashInicial) ? hashInicial : 'inicio';
+    cambiarPantalla(seccionInicial, null, false);
+
+    // Cerrar el menú móvil al hacer clic en cualquier botón de navegación
     document.querySelectorAll('.btn-nav, .btn-contacto').forEach(btn => {
         btn.addEventListener('click', () => {
-            if(window.innerWidth <= 850) {
+            if (window.innerWidth <= 850) {
                 document.querySelector('.sidebar').classList.remove('open');
                 document.querySelector('.overlay-menu').classList.remove('open');
             }
