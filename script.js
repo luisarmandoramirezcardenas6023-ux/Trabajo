@@ -22,7 +22,7 @@ async function cargarSeccion(idPantalla) {
     if (existente) return existente;
 
     if (!cacheSecciones.has(idPantalla)) {
-        const promesa = fetch(`secciones/${idPantalla}.html`)
+        const promesa = fetch(`secciones/${idPantalla}.html`, { cache: 'no-cache' })
             .then(resp => {
                 if (!resp.ok) {
                     throw new Error(`No se pudo cargar secciones/${idPantalla}.html (${resp.status})`);
