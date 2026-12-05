@@ -1,0 +1,14 @@
+# Archivos del sistema Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Archivos temporales y logs
+*.log
+*.tmp
+*.bak
+~$*
+
+# Entornos y dependencias locales
+node_modules/
+.vscode/
