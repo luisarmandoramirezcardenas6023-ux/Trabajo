@@ -184,6 +184,7 @@ function aplicarFiltroActividades() {
         const okTxt = !texto || contenido.includes(texto);
         const mostrar = okCat && okTxt;
         card.classList.toggle('hidden', !mostrar);
+        card.style.display = mostrar ? '' : 'none';
         if (mostrar) visibles++;
     });
 
@@ -194,3 +195,20 @@ function aplicarFiltroActividades() {
             : `Mostrando ${visibles} de ${tarjetas.length} actividades`;
     }
 }
+
+window.seleccionarCategoriaActividad = seleccionarCategoriaActividad;
+window.aplicarFiltroActividades = aplicarFiltroActividades;
+
+// Delegación de eventos (respaldo automático para contenido cargado dinámicamente)
+document.addEventListener('input', (event) => {
+    if (event.target && event.target.id === 'empSearch') {
+        aplicarFiltroActividades();
+    }
+});
+
+document.addEventListener('click', (event) => {
+    const btn = event.target?.closest?.('.emp-filter-btn');
+    if (btn && btn.dataset.filter) {
+        seleccionarCategoriaActividad(btn.dataset.filter, btn);
+    }
+});
