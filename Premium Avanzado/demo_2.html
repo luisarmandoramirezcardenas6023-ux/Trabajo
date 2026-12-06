@@ -4,348 +4,243 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matriz Estratégica | Ajedrez Avanzado Analítico</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
     <style>
-        /* Paleta de 6 Colores: Lujo y Profundidad Analítica */
+        /* Paleta estricta de 6 colores: Paquete Premium Avanzado (6 Secciones) */
         :root {
-            --bg-pizarra: #121418;     /* Negro Pizarra Profundo (Fondo Nuevo) */
-            --bg-panel: #1E2228;      /* Gris Panel Oscuro (Navegación y Tarjetas) */
-            --accent-oro: #C5A059;     /* Oro Viejo (Títulos y Acentos) */
-            --accent-oro-dim: rgba(197, 160, 89, 0.2);
-            --text-crema: #EAE3D2;     /* Crema Suave (Texto Principal) */
-            --text-muted: #A09A8E;     /* Crema Apagado (Texto Secundario) */
-            --ambar-destacado: #9B111E;/* Rojo Burdeos (Badges y Detalles) */
+            --bg-pizarra: #121418;   /* 1. Negro Pizarra */
+            --bg-panel: #1E2228;     /* 2. Gris Panel */
+            --accent-oro: #C5A059;   /* 3. Oro Viejo */
+            --text-crema: #EAE3D2;   /* 4. Crema Suave */
+            --text-muted: #A09A8E;   /* 5. Gris Arena */
+            --burdeos: #9B111E;      /* 6. Rojo Burdeos */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Montserrat', sans-serif; 
-            background-color: var(--bg-pizarra); 
-            color: var(--text-crema);
-            line-height: 1.6;
-        }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg-pizarra); color: var(--text-crema); line-height: 1.65; }
 
-        /* Títulos estilizados para detalles extra */
-        h1, h2, h3 { font-weight: 800; }
-        .historical-note { 
-            font-family: 'Playfair Display', serif; 
-            font-style: italic; 
-            color: var(--accent-oro); 
-            font-size: 1.1rem; 
-            margin-bottom: 20px; 
-            display: block;
-        }
-
-        /* Navegación Superior Estilizada */
         .topbar {
-            background-color: var(--bg-panel); padding: 15px 5%;
-            position: sticky; top: 0; z-index: 1000;
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-            border-bottom: 1px solid var(--accent-oro-dim);
-            overflow-x: auto; white-space: nowrap;
+            background: var(--bg-panel); padding: 14px 5%; position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
         }
-        .topbar::-webkit-scrollbar { display: none; }
-        
+        .brand { font-weight: 800; letter-spacing: 1.5px; color: var(--accent-oro); font-size: 1rem; white-space: nowrap; }
+        .tabs { display: flex; gap: 6px; overflow-x: auto; }
         .tab-btn {
-            background: transparent; color: var(--text-muted); border: none;
-            padding: 12px 25px; margin: 0 5px; font-weight: 600; font-size: 0.95rem;
-            cursor: pointer; transition: 0.3s; border-radius: 30px; 
-            font-family: 'Montserrat', sans-serif;
-            text-transform: uppercase; letter-spacing: 1px;
+            background: transparent; color: var(--text-muted); border: 1px solid transparent;
+            padding: 9px 18px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+            border-radius: 999px; font-family: inherit; text-transform: uppercase; letter-spacing: 1px;
+            white-space: nowrap; transition: 0.25s;
         }
-        .tab-btn:hover { color: var(--accent-oro); }
-        .tab-btn.active {
-            background-color: var(--accent-oro); color: var(--bg-pizarra);
-            box-shadow: 0 0 15px var(--accent-oro-dim);
-        }
+        .tab-btn:hover { color: var(--accent-oro); border-color: rgba(197, 160, 89, 0.3); }
+        .tab-btn.active { background: var(--accent-oro); color: var(--bg-pizarra); }
 
-        /* Área de Contenido */
-        .content-area { max-width: 1300px; margin: 60px auto; padding: 0 5%; padding-bottom: 60px; }
-        
-        .tab-content { display: none; animation: slideFade 0.6s ease-out; }
-        .tab-content.activa { display: block; }
-        @keyframes slideFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .content-area { max-width: 1280px; margin: 42px auto; padding: 0 5% 60px; }
+        .panel-anim { animation: slideFade 0.5s ease; }
+        @keyframes slideFade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Diseño de la Tarjeta Principal Renovada */
         .data-card {
-            background-color: var(--bg-panel); border-radius: 12px; overflow: hidden;
-            display: flex; box-shadow: 0 15px 35px rgba(0,0,0,0.4); margin-bottom: 50px;
-            border: 1px solid rgba(255,255,255,0.03);
+            background: var(--bg-panel); border-radius: 14px; overflow: hidden;
+            display: grid; grid-template-columns: 0.85fr 1.15fr;
+            border: 1px solid rgba(197, 160, 89, 0.22); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            margin-bottom: 34px;
         }
-        .data-img { width: 40%; position: relative; overflow: hidden; border-right: 1px solid var(--accent-oro-dim); }
-        .data-img img { 
-            width: 100%; height: 100%; object-fit: cover; 
-            transition: 0.5s ease; filter: sepia(30%) grayscale(20%); 
-        }
-        .data-card:hover .data-img img { filter: sepia(0%) grayscale(0%); transform: scale(1.02); }
-        
-        .data-info { width: 60%; padding: 60px; display: flex; flex-direction: column; }
-        .data-info h1 { font-size: 3.5rem; margin-bottom: 5px; color: #FFFFFF; letter-spacing: -1px; }
-        .data-info .badge { 
-            display: inline-block; background-color: var(--ambar-destacado); color: #FFFFFF; 
-            padding: 6px 18px; border-radius: 4px; font-size: 0.8rem; font-weight: 800; 
-            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px;
-        }
-        .data-info p.main-desc { font-size: 1.1rem; line-height: 1.8; color: var(--text-crema); margin-bottom: 30px; text-align: justify; }
+        .data-img { position: relative; overflow: hidden; cursor: pointer; border-right: 1px solid rgba(197, 160, 89, 0.22); }
+        .data-img img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; display: block; transition: 0.5s ease; }
+        .data-img:hover img { transform: scale(1.04); }
 
-        /* Nuevos Detalles: Orígenes */
-        .origins-section { margin-bottom: 40px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 8px; }
-        .origins-section h4 { color: #FFFFFF; margin-bottom: 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
-        .origins-section p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+        .data-info { padding: 42px; display: flex; flex-direction: column; }
+        .badge { display: inline-block; background: var(--burdeos); color: var(--text-crema); padding: 5px 14px; border-radius: 4px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+        .data-info h1 { font-size: clamp(2.2rem, 3.8vw, 3.3rem); margin-bottom: 6px; }
+        .historical-note { font-family: 'Playfair Display', serif; font-style: italic; color: var(--accent-oro); font-size: 1.08rem; margin-bottom: 18px; display: block; }
+        .main-desc { font-size: 0.98rem; line-height: 1.8; margin-bottom: 22px; text-align: justify; }
 
-        /* Detalles Estadísticos Renovados */
-        .specs-row { display: flex; gap: 30px; border-top: 1px solid var(--accent-oro-dim); padding-top: 30px; margin-top: auto; }
-        .spec-item { flex: 1; text-align: center; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border: 1px solid transparent; transition: 0.3s; }
-        .spec-item:hover { border-color: var(--accent-oro-dim); background: rgba(0,0,0,0.3); }
-        .spec-item h4 { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
-        .spec-item p { color: var(--accent-oro); font-weight: 800; font-size: 1.3rem; margin: 0; font-family: 'Playfair Display', serif; }
+        .analysis-split { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: center; margin-bottom: 24px; }
+        .origins-box { background: var(--bg-pizarra); padding: 18px; border-radius: 10px; border-left: 3px solid var(--accent-oro); }
+        .origins-box h4 { color: var(--accent-oro); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+        .origins-box p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
 
-        /* Galería Secundaría con Efectos */
-        .secondary-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
-        .gallery-item { position: relative; overflow: hidden; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-        .secondary-gallery img { width: 100%; height: 280px; object-fit: cover; transition: 0.5s ease; filter: brightness(0.8); }
-        .gallery-item:hover img { transform: scale(1.1); filter: brightness(1); }
-        .gallery-item::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); opacity: 0; transition: 0.3s;
-        }
-        .gallery-item:hover::after { opacity: 1; }
+        /* Mini-tablero táctico interactivo 5x5 */
+        .board-wrap { text-align: center; }
+        .board-wrap span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 8px; }
+        .mini-board { display: grid; grid-template-columns: repeat(5, 32px); grid-template-rows: repeat(5, 32px); justify-content: center; border: 2px solid var(--accent-oro); border-radius: 6px; overflow: hidden; width: fit-content; margin: 0 auto; }
+        .sq { display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+        .sq.dark { background: #16191f; }
+        .sq.light { background: #262b33; }
+        .sq.move { background: rgba(197, 160, 89, 0.32); box-shadow: inset 0 0 0 1px var(--accent-oro); }
+        .sq.center { background: var(--burdeos); color: var(--text-crema); font-weight: 800; }
 
-        /* Responsivo Renovado (Celulares) */
-        @media (max-width: 950px) {
-            .data-card { flex-direction: column; }
-            .data-img { width: 100%; height: 350px; border-right: none; border-bottom: 1px solid var(--accent-oro-dim); }
-            .data-info { width: 100%; padding: 40px; }
-            .data-info h1 { font-size: 2.8rem; }
-            .specs-row { flex-direction: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex-wrap: wrap;}
-            .secondary-gallery { grid-template-columns: 1fr; gap: 20px; }
-            .secondary-gallery img { height: 300px; }
-        }
-        @media (max-width: 600px) {
-            .topbar { justify-content: flex-start; padding: 10px 5%; }
-            .tab-btn { padding: 10px 18px; font-size: 0.85rem; }
-            .data-info h1 { font-size: 2.2rem; }
-            .data-info { padding: 30px 20px; }
-            .specs-row .spec-item { flex: 0 0 calc(50% - 8px); }
+        .specs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid rgba(197, 160, 89, 0.22); padding-top: 20px; margin-top: auto; }
+        .spec-item { text-align: center; background: var(--bg-pizarra); padding: 14px; border-radius: 8px; }
+        .spec-item h4 { color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+        .spec-item p { color: var(--accent-oro); font-weight: 800; font-size: 1.15rem; font-family: 'Playfair Display', serif; }
+
+        .secondary-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .gallery-item { border-radius: 10px; overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.2); cursor: pointer; }
+        .gallery-item img { width: 100%; height: 240px; object-fit: cover; display: block; filter: brightness(0.85); transition: 0.45s ease; }
+        .gallery-item:hover img { transform: scale(1.07); filter: brightness(1); }
+
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(18, 20, 24, 0.96); z-index: 2000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90vw; max-height: 82vh; object-fit: contain; border: 2px solid var(--accent-oro); border-radius: 8px; }
+        .lb-btn { position: fixed; background: var(--bg-panel); color: var(--accent-oro); border: 1px solid var(--accent-oro); width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+        .lb-close { top: 20px; right: 24px; font-size: 1.8rem; }
+        .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+        @media (max-width: 960px) {
+            .topbar { flex-direction: column; align-items: stretch; }
+            .data-card, .analysis-split, .secondary-gallery { grid-template-columns: 1fr; }
+            .data-img { border-right: none; border-bottom: 1px solid rgba(197, 160, 89, 0.22); }
+            .data-img img { min-height: 300px; }
+            .data-info { padding: 28px 22px; }
         }
     </style>
 </head>
 <body>
 
     <nav class="topbar">
-        <button class="tab-btn active" onclick="cambiarTab('tab-rey', this)">01. Rey</button>
-        <button class="tab-btn" onclick="cambiarTab('tab-reina', this)">02. Reina</button>
-        <button class="tab-btn" onclick="cambiarTab('tab-torre', this)">03. Torre</button>
-        <button class="tab-btn" onclick="cambiarTab('tab-alfil', this)">04. Alfil</button>
-        <button class="tab-btn" onclick="cambiarTab('tab-caballo', this)">05. Caballo</button>
-        <button class="tab-btn" onclick="cambiarTab('tab-peon', this)">06. Peón</button>
+        <div class="brand">MATRIZ AJEDREZ • PREMIUM AVANZADO (6 SECCIONES)</div>
+        <div class="tabs" id="tabs"></div>
     </nav>
 
-    <main class="content-area">
+    <main class="content-area" id="mainArea"></main>
 
-        <div id="tab-rey" class="tab-content activa">
-            <div class="data-card">
-                <div class="data-img">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/rey_1.jpg" alt="El Rey">
-                </div>
-                <div class="data-info">
-                    <h1>El Rey</h1>
-                    <span class="historical-note">"Nómada en su propio reino, cautivo de su propia corona."</span>
-                    <div><span class="badge">Objetivo Supremo</span></div>
-                    <p class="main-desc">La figura central de la matriz estratégica. La victoria no se logra mediante la aniquilación del ejército enemigo, sino mediante el "Jaque Mate": el atrapamiento ineludible del soberano. Requiere protección absoluta durante la apertura y el medio juego, pero su naturaleza cambia drásticamente en el final, transformándose en una pieza de ataque activa, potente y necesaria para la coronación.</p>
-                    
-                    <div class="origins-section">
-                        <h4>Orígenes y Curiosidades</h4>
-                        <p>Derivado del 'Raja' (Rey) del Chaturanga indio y el 'Shah' del Shatranj persa. De aquí proviene la frase "Jaque Mate", del persa "Shāh Māt", que significa "el Rey está indefenso" o "el Rey ha muerto". Históricamente, su movimiento siempre ha sido limitado para reflejar que el líder no debe exponerse innecesariamente en batalla.</p>
-                    </div>
-
-                    <div class="specs-row">
-                        <div class="spec-item"><h4>Rango</h4><p>1 Casilla</p></div>
-                        <div class="spec-item"><h4>Valor</h4><p>∞ Infinito</p></div>
-                        <div class="spec-item"><h4>Fase Clave</h4><p>Final</p></div>
-                    </div>
-                </div>
-            </div>
-            <div class="secondary-gallery">
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/rey_2.jpg" alt="Detalle Rey 2"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/rey_3.jpg" alt="Detalle Rey 3"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/rey_4.jpg" alt="Detalle Rey 4"></div>
-            </div>
-        </div>
-
-        <div id="tab-reina" class="tab-content">
-            <div class="data-card">
-                <div class="data-img">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/reina_1.jpg" alt="La Reina">
-                </div>
-                <div class="data-info">
-                    <h1>La Reina</h1>
-                    <span class="historical-note">"La furia desatada, el poder absoluto en el tablero de ébano."</span>
-                    <div><span class="badge">Fuerza Táctica de Élite</span></div>
-                    <p class="main-desc">El arma de destrucción masiva en el ajedrez moderno. Con la capacidad combinada de una Torre y un Alfil, la Reina domina filas, columnas y diagonales. Es la pieza más versátil para ataques dobles, clavadas y la ejecución de mates rápidos. Su pérdida sin compensación suele ser catastrófica, redefiniendo instantáneamente la evaluación de la partida.</p>
-                    
-                    <div class="origins-section">
-                        <h4>Orígenes y Curiosidades</h4>
-                        <p>Originalmente el 'Mantri' (Consejero) o 'Visir', una pieza débil que solo movía una casilla en diagonal. Su transformación en la pieza más poderosa ocurrió en Europa a finales del siglo XV (Ajedrez de la dama), posiblemente influenciada por el auge de reinas poderosas como Isabel la Católica. Este cambio aceleró drásticamente el ritmo del juego.</p>
-                    </div>
-
-                    <div class="specs-row">
-                        <div class="spec-item"><h4>Rango</h4><p>Ilimitado</p></div>
-                        <div class="spec-item"><h4>Valor</h4><p>9 Puntos</p></div>
-                        <div class="spec-item"><h4>Fase Clave</h4><p>Medio Juego</p></div>
-                    </div>
-                </div>
-            </div>
-            <div class="secondary-gallery">
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/reina_2.jpg" alt="Detalle Reina 2"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/reina_3.jpg" alt="Detalle Reina 3"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/reina_4.jpg" alt="Detalle Reina 4"></div>
-            </div>
-        </div>
-
-        <div id="tab-torre" class="tab-content">
-            <div class="data-card">
-                <div class="data-img">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/torre_1.jpg" alt="La Torre">
-                </div>
-                <div class="data-info">
-                    <h1>La Torre</h1>
-                    <span class="historical-note">"Columnas de piedra, vigías eternos de la geometría del campo."</span>
-                    <div><span class="badge">Estructura y Poder Lineal</span></div>
-                    <p class="main-desc">Especialistas en la geometría pura de líneas rectas. Las Torres brillan cuando se abren paso entre la estructura de peones, dominando columnas y filas abiertas. Son fundamentales para la maniobra del 'Enroque'. Una torre en la séptima fila (o segunda para las negras) es una pesadilla para el rival, restringiendo al rey y devorando infantería.</p>
-                    
-                    <div class="origins-section">
-                        <h4>Orígenes y Curiosidades</h4>
-                        <p>Proviene del 'Ratha' (Carro de guerra) indio. Al pasar al persa como 'Rukh', los europeos lo confundieron con la palabra italiana 'Rocca' (fortaleza), transformando el carro blindado en una torre de asedio. De ahí su diseño arquitectónico actual y su movimiento pesado pero imparable.</p>
-                    </div>
-
-                    <div class="specs-row">
-                        <div class="spec-item"><h4>Rango</h4><p>Ortogonal</p></div>
-                        <div class="spec-item"><h4>Valor</h4><p>5 Puntos</p></div>
-                        <div class="spec-item"><h4>Fase Clave</h4><p>Final/Apertura</p></div>
-                    </div>
-                </div>
-            </div>
-            <div class="secondary-gallery">
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/torre_2.jpg" alt="Detalle Torre 2"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/torre_3.jpg" alt="Detalle Torre 3"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/torre_4.jpg" alt="Detalle Torre 4"></div>
-            </div>
-        </div>
-
-        <div id="tab-alfil" class="tab-content">
-            <div class="data-card">
-                <div class="data-img">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/alfil_1.jpg" alt="El Alfil">
-                </div>
-                <div class="data-info">
-                    <h1>El Alfil</h1>
-                    <span class="historical-note">"Francotirador de la fe, esclavo de su propio color."</span>
-                    <div><span class="badge">Infantería Ligera Diagonal</span></div>
-                    <p class="main-desc">Dueños de las diagonales. Atados perpetuamente al color de la casilla de su nacimiento, los alfiles operan mejor en pares, donde cubren las debilidades del otro. Son excelentes para "clavar" piezas enemigas de mayor valor y para presionar desde largas distancias. Su valor relativo aumenta en posiciones abiertas sin peones bloqueando su camino.</p>
-                    
-                    <div class="origins-section">
-                        <h4>Orígenes y Curiosidades</h4>
-                        <p>En la India era el 'Gaja' (Elefante de guerra). Los persas lo llamaron 'Pil', y los árabes 'Al-Fil'. En Europa, la forma de la pieza persa (dos colmillos) se confundió con una mitra de obispo, cambiando su nombre a 'Bishop' en inglés o 'Fou' (bufón) en francés. El español conservó el nombre árabe original.</p>
-                    </div>
-
-                    <div class="specs-row">
-                        <div class="spec-item"><h4>Rango</h4><p>Diagonal</p></div>
-                        <div class="spec-item"><h4>Valor</h4><p>3 Puntos</p></div>
-                        <div class="spec-item"><h4>Fase Clave</h4><p>Abierta</p></div>
-                    </div>
-                </div>
-            </div>
-            <div class="secondary-gallery">
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/alfil_2.jpg" alt="Detalle Alfil 2"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/alfil_3.jpg" alt="Detalle Alfil 3"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/alfil_4.jpg" alt="Detalle Alfil 4"></div>
-            </div>
-        </div>
-
-        <div id="tab-caballo" class="tab-content">
-            <div class="data-card">
-                <div class="data-img">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/caballo_1.jpg" alt="El Caballo">
-                </div>
-                <div class="data-info">
-                    <h1>El Caballo</h1>
-                    <span class="historical-note">"Salto de fe, caos asimétrico en la orden geométrica."</span>
-                    <div><span class="badge">Unidad de Infiltración</span></div>
-                    <p class="main-desc">La única unidad capaz de violar la linealidad del tablero saltando sobre otras piezas. Su movimiento en forma de 'L' es difícil de predecir para los principiantes y letal en posiciones cerradas y congestionadas. Son maestros de la "horquilla", atacando múltiples objetivos de alto valor simultáneamente sin poder ser bloqueados.</p>
-                    
-                    <div class="origins-section">
-                        <h4>Orígenes y Curiosidades</h4>
-                        <p>Derivado del 'Ashva' (Caballo) indio. Su movimiento ha permanecido prácticamente inalterado durante más de 1500 años de historia del ajedrez, representando a la caballería y su capacidad de maniobra flanqueando las líneas enemigas o saltando fortificaciones.</p>
-                    </div>
-
-                    <div class="specs-row">
-                        <div class="spec-item"><h4>Rango</h4><p>Salto 'L'</p></div>
-                        <div class="spec-item"><h4>Valor</h4><p>3 Puntos</p></div>
-                        <div class="spec-item"><h4>Fase Clave</h4><p>Cerrada</p></div>
-                    </div>
-                </div>
-            </div>
-            <div class="secondary-gallery">
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/caballo_2.jpg" alt="Detalle Caballo 2"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/cabello_3.jpg" alt="Detalle Caballo 3"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/caballo_4.jpg" alt="Detalle Caballo 4"></div>
-            </div>
-        </div>
-
-        <div id="tab-peon" class="tab-content">
-            <div class="data-card">
-                <div class="data-img">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/peon_1.jpg" alt="El Peón">
-                </div>
-                <div class="data-info">
-                    <h1>El Peón</h1>
-                    <span class="historical-note">"Infantería del sacrificio, alma y estructura del orden mortal."</span>
-                    <div><span class="badge">Infantería de Estructura</span></div>
-                    <p class="main-desc">"Los peones son el alma del ajedrez", dijo Philidor. Ellos dictan la estructura, el espacio y el ritmo de la partida. Aunque débiles individualmente, en falange son una defensa inexpugnable. Su mayor gloria es la perseverancia: si alcanzan la octava fila, se transforman (promocionan) en cualquier pieza mayor, usualmente una segunda Reina.</p>
-                    
-                    <div class="origins-section">
-                        <h4>Orígenes y Curiosidades</h4>
-                        <p>Del 'Padati' (Soldado de infantería) indio. Históricamente, representaban a la clase baja o campesinado en el tablero-reino. Su movimiento limitado y captura diagonal reflejan la lucha cuerpo a cuerpo de la infantería antigua. La regla del doble paso inicial se añadió en Europa para acelerar el inicio del juego.</p>
-                    </div>
-
-                    <div class="specs-row">
-                        <div class="spec-item"><h4>Rango</h4><p>1 Paso</p></div>
-                        <div class="spec-item"><h4>Valor</h4><p>1 Punto</p></div>
-                        <div class="spec-item"><h4>Potencial</h4><p>Promoción</p></div>
-                    </div>
-                </div>
-            </div>
-            <div class="secondary-gallery">
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/peon_2.jpg" alt="Detalle Peón 2"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/peon_3.jpg" alt="Detalle Peón 3"></div>
-                <div class="gallery-item"><img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Avanzado/peon_4.jpg" alt="Detalle Peón 4"></div>
-            </div>
-        </div>
-
-    </main>
+    <div id="lightbox" class="lightbox" onclick="if(event.target===this) cerrarLB()">
+        <button class="lb-btn lb-close" onclick="cerrarLB()">&times;</button>
+        <button class="lb-btn lb-prev" onclick="moverLB(-1)">&#8249;</button>
+        <img id="lbImg" src="" alt="Vista ampliada">
+        <button class="lb-btn lb-next" onclick="moverLB(1)">&#8250;</button>
+    </div>
 
     <script>
-        function cambiarTab(id, btnElement) {
-            // Ocultar contenidos con animación de salida suave si se desea (opcional)
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.remove('activa');
-            });
-            
-            // Desmarcar botones
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            
-            // Mostrar contenido actual
-            const targetTab = document.getElementById(id);
-            targetTab.classList.add('activa');
-            
-            // Marcar botón actual
-            btnElement.classList.add('active');
-            
-            // Scroll suave hacia arriba para mejorar UX en móvil
+        const piezas = [
+            {
+                id: '01. Rey', icon: '♔', titulo: 'El Rey', badge: 'Objetivo Supremo', cita: '"Nómada en su propio reino, cautivo de su propia corona."',
+                desc: 'La figura central de la matriz estratégica. La victoria se logra mediante el Jaque Mate: el atrapamiento ineludible del soberano. Protegido en apertura y medio juego, se convierte en una pieza decisiva de ataque en el final.',
+                origen: 'Derivado del "Raja" del Chaturanga indio y el "Shah" del Shatranj persa, de donde proviene "Shāh Māt" (Jaque Mate).',
+                rango: '1 Casilla', valor: '∞ Infinito', fase: 'Final',
+                moves: [[1,1],[1,2],[1,3],[2,1],[2,3],[3,1],[3,2],[3,3]],
+                imgs: ['rey_1.jpg', 'rey_2.jpg', 'rey_3.jpg', 'rey_4.jpg']
+            },
+            {
+                id: '02. Reina', icon: '♕', titulo: 'La Reina', badge: 'Fuerza Total', cita: '"La mente táctica sin fronteras sobre las 64 casillas."',
+                desc: 'Combina el desplazamiento lineal de la torre con las diagonales del alfil. Es la pieza de mayor potencia ofensiva y defensiva, capaz de coordinar ataques relámpago en ambos flancos.',
+                origen: 'Evolucionó del "Visir" persa, que solo movía una casilla en diagonal, hasta convertirse en la pieza dominante del ajedrez moderno en el siglo XV.',
+                rango: 'Todo el Tablero', valor: '9 Puntos', fase: 'Medio Juego',
+                moves: [[0,2],[1,2],[3,2],[4,2],[2,0],[2,1],[2,3],[2,4],[0,0],[1,1],[3,3],[4,4],[0,4],[1,3],[3,1],[4,0]],
+                imgs: ['reina_1.jpg', 'reina_2.jpg', 'reina_3.jpg', 'reina_4.jpg']
+            },
+            {
+                id: '03. Torre', icon: '♖', titulo: 'La Torre', badge: 'Dominio Lineal', cita: '"Arquitectura pura que conquista columnas abiertas."',
+                desc: 'Su poder se multiplica a medida que se despeja el tablero. Especialista en el enroque defensivo y en controlar filas y columnas estratégicas hacia el final de la partida.',
+                origen: 'Originalmente representaba un carro de guerra indio ("Ratha") y más tarde una fortaleza móvil ("Rukh" en persa).',
+                rango: 'Ortogonal', valor: '5 Puntos', fase: 'Final',
+                moves: [[0,2],[1,2],[3,2],[4,2],[2,0],[2,1],[2,3],[2,4]],
+                imgs: ['torre_1.jpg', 'torre_2.jpg', 'torre_3.jpg', 'torre_4.jpg']
+            },
+            {
+                id: '04. Alfil', icon: '♗', titulo: 'El Alfil', badge: 'Precisión Diagonal', cita: '"Un corte silencioso desde el extremo opuesto del tablero."',
+                desc: 'Domina las grandes diagonales con elegancia. En pareja complementaria controla casillas claras y oscuras simultáneamente, siendo letal en posiciones abiertas.',
+                origen: 'Proviene del árabe "Al-Fil" (el elefante de guerra), transformado posteriormente en figura cortesana y eclesiástica en Europa.',
+                rango: 'Diagonales', valor: '3 Puntos', fase: 'Abierta',
+                moves: [[0,0],[1,1],[3,3],[4,4],[0,4],[1,3],[3,1],[4,0]],
+                imgs: ['alfil_1.jpg', 'alfil_2.jpg', 'alfil_3.jpg', 'alfil_4.jpg']
+            },
+            {
+                id: '05. Caballo', icon: '♘', titulo: 'El Caballo', badge: 'Salto Táctico', cita: '"Donde las murallas detienen a todos, el salto encuentra salida."',
+                desc: 'Única pieza capaz de saltar sobre otras unidades. Su patrón asimétrico en "L" lo convierte en el especialista indiscutible en posiciones cerradas y ataques dobles.',
+                origen: 'Derivado del "Ashva" indio; su movimiento en L se ha mantenido intacto por más de 1,500 años de historia.',
+                rango: 'Salto en L', valor: '3 Puntos', fase: 'Cerrada',
+                moves: [[0,1],[0,3],[1,0],[1,4],[3,0],[3,4],[4,1],[4,3]],
+                imgs: ['caballo_1.jpg', 'caballo_2.jpg', 'cabello_3.jpg', 'caballo_4.jpg']
+            },
+            {
+                id: '06. Peón', icon: '♙', titulo: 'El Peón', badge: 'Estructura y Promoción', cita: '"El soldado humilde que porta la corona en su mochila."',
+                desc: 'Define la estructura y los puntos fuertes del tablero. Pese a su avance corto, su potencial de coronación en la octava fila lo transforma en factor decisivo en cualquier final.',
+                origen: 'Representa la infantería ("Padati" en sánscrito). La regla del doble paso inicial y la captura al paso modernizaron las aperturas.',
+                rango: '1–2 Casillas', valor: '1 Punto', fase: 'Todas',
+                moves: [[1,2],[1,1],[1,3]],
+                imgs: ['peon_1.jpg', 'peon_2.jpg', 'peon_3.jpg', 'peon_4.jpg']
+            }
+        ];
+
+        let cur = 0, lbIdx = 0;
+
+        function renderBoard(p) {
+            let html = '<div class="mini-board">';
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const isCenter = r === 2 && c === 2;
+                    const isMove = p.moves.some(m => m[0] === r && m[1] === c);
+                    const tone = (r + c) % 2 === 0 ? 'light' : 'dark';
+                    html += `<div class="sq ${tone} ${isCenter ? 'center' : (isMove ? 'move' : '')}">${isCenter ? p.icon : (isMove ? '•' : '')}</div>`;
+                }
+            }
+            return html + '</div>';
+        }
+
+        function mostrar(idx) {
+            cur = idx;
+            const p = piezas[idx];
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+            document.getElementById('mainArea').innerHTML = `
+                <div class="panel-anim">
+                    <div class="data-card">
+                        <div class="data-img" onclick="abrirLB(0)"><img src="${p.imgs[0]}" alt="${p.titulo}"></div>
+                        <div class="data-info">
+                            <div><span class="badge">Sección 0${idx + 1}/06 • ${p.badge}</span></div>
+                            <h1>${p.titulo}</h1>
+                            <span class="historical-note">${p.cita}</span>
+                            <p class="main-desc">${p.desc}</p>
+                            <div class="analysis-split">
+                                <div class="origins-box">
+                                    <h4>Orígenes Históricos</h4>
+                                    <p>${p.origen}</p>
+                                </div>
+                                <div class="board-wrap">
+                                    <span>Patrón de Movimiento</span>
+                                    ${renderBoard(p)}
+                                </div>
+                            </div>
+                            <div class="specs-row">
+                                <div class="spec-item"><h4>Rango</h4><p>${p.rango}</p></div>
+                                <div class="spec-item"><h4>Valor</h4><p>${p.valor}</p></div>
+                                <div class="spec-item"><h4>Fase Clave</h4><p>${p.fase}</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="secondary-gallery">
+                        <div class="gallery-item" onclick="abrirLB(1)"><img src="${p.imgs[1]}" alt="${p.titulo} 2"></div>
+                        <div class="gallery-item" onclick="abrirLB(2)"><img src="${p.imgs[2]}" alt="${p.titulo} 3"></div>
+                        <div class="gallery-item" onclick="abrirLB(3)"><img src="${p.imgs[3]}" alt="${p.titulo} 4"></div>
+                    </div>
+                </div>
+            `;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        function abrirLB(i) {
+            lbIdx = i;
+            document.getElementById('lbImg').src = piezas[cur].imgs[lbIdx];
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function moverLB(d) {
+            const arr = piezas[cur].imgs;
+            lbIdx = (lbIdx + d + arr.length) % arr.length;
+            document.getElementById('lbImg').src = arr[lbIdx];
+        }
+        function cerrarLB() { document.getElementById('lightbox').classList.remove('active'); }
+
+        document.getElementById('tabs').innerHTML = piezas.map((p, i) => `<button class="tab-btn ${i===0?'active':''}" onclick="mostrar(${i})">${p.id}</button>`).join('');
+        mostrar(0);
+
+        document.addEventListener('keydown', e => {
+            const open = document.getElementById('lightbox').classList.contains('active');
+            if (e.key === 'Escape' && open) cerrarLB();
+            else if (open && e.key === 'ArrowRight') moverLB(1);
+            else if (open && e.key === 'ArrowLeft') moverLB(-1);
+        });
     </script>
 </body>
 </html>
