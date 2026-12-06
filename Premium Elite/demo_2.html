@@ -6,277 +6,267 @@
     <title>Monte Olimpo | Experiencia Cinematográfica Épica</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Paleta de 8 Colores Cinematográficos */
+        /* Paleta estricta de 8 colores: Paquete Premium Elite (12 Secciones) */
         :root {
-            --c-vacio: #030305;      /* Vacío Espacial Profundo */
-            --c-carbon: #121418;     /* Gris Carbón Base */
-            --c-tormenta: #0F1B29;   /* Azul Tormenta (Tarjetas) */
-            --c-oro-etereo: #FADB5F; /* Oro Etereo Luminoso */
-            --c-plata: #E2E8F0;      /* Plata (Textos Principales) */
-            --c-olivo: #3F4A2E;      /* Verde Olivo Apagado */
-            --c-sangre: #991B1B;     /* Rojo Sangre Oscuro */
-            --c-magia: #00E5FF;      /* Cian Neón Mágico */
+            --c-vacio: #030305;      /* 1. Vacío Profundo */
+            --c-carbon: #121418;     /* 2. Gris Carbón */
+            --c-tormenta: #0F1B29;   /* 3. Azul Tormenta */
+            --c-oro: #FADB5F;        /* 4. Oro Etéreo */
+            --c-plata: #E2E8F0;      /* 5. Plata Luminosa */
+            --c-olivo: #3F4A2E;      /* 6. Verde Olivo */
+            --c-sangre: #991B1B;     /* 7. Rojo Sangre */
+            --c-magia: #00E5FF;      /* 8. Cian Mágico */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Montserrat', sans-serif; background-color: var(--c-vacio); color: var(--c-plata); line-height: 1.7; overflow-x: hidden; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--c-vacio); color: var(--c-plata); line-height: 1.7; overflow-x: hidden; }
         h1, h2, h3, .logo { font-family: 'Cinzel Decorative', serif; }
 
-        /* Navegación Superior Sticky Mejorada */
         nav {
-            background-color: rgba(3, 3, 5, 0.95);
-            padding: 20px 5%; border-bottom: 1px solid rgba(250, 219, 95, 0.15);
-            position: sticky; top: 0; z-index: 1000;
-            display: flex; align-items: center; justify-content: space-between; gap: 30px;
-            backdrop-filter: blur(15px); box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            background: rgba(3, 3, 5, 0.94); padding: 16px 5%;
+            border-bottom: 1px solid rgba(250, 219, 95, 0.22); position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
         }
-        .logo { font-size: 1.8rem; color: #FFF; text-transform: uppercase; letter-spacing: 3px; white-space: nowrap; }
-        .logo span { color: var(--c-oro-etereo); text-shadow: 0 0 15px rgba(250, 219, 95, 0.4); }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+        .logo { font-size: 1.55rem; letter-spacing: 3px; text-transform: uppercase; }
+        .logo span { color: var(--c-oro); text-shadow: 0 0 16px rgba(250, 219, 95, 0.35); }
 
-        .nav-scroller { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; width: 100%; scroll-behavior: smooth; }
+        .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .tools input {
+            background: var(--c-carbon); color: var(--c-plata); border: 1px solid rgba(250, 219, 95, 0.3);
+            padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: 0.82rem; width: 190px; outline: none;
+        }
+        .tools input:focus { border-color: var(--c-magia); }
+        .tool-btn {
+            background: var(--c-tormenta); color: var(--c-oro); border: 1px solid rgba(250, 219, 95, 0.4);
+            padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: 0.78rem; font-weight: 700;
+            cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .tool-btn:hover, .tool-btn.playing { background: var(--c-oro); color: var(--c-vacio); }
+
+        .nav-scroller { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-behavior: smooth; }
         .nav-scroller::-webkit-scrollbar { height: 4px; }
-        .nav-scroller::-webkit-scrollbar-thumb { background: var(--c-oro-etereo); border-radius: 10px; }
-        
+        .nav-scroller::-webkit-scrollbar-thumb { background: var(--c-oro); border-radius: 10px; }
         .tab-btn {
-            background: transparent; color: #94A3B8; border: 1px solid rgba(255,255,255,0.1);
-            padding: 12px 25px; border-radius: 30px; font-family: 'Montserrat', sans-serif;
-            font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.3s;
-            text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+            background: transparent; color: rgba(226, 232, 240, 0.7); border: 1px solid rgba(226, 232, 240, 0.14);
+            padding: 9px 18px; border-radius: 999px; font-family: inherit; font-size: 0.78rem; font-weight: 700;
+            cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
         }
-        .tab-btn:hover { border-color: var(--c-oro-etereo); color: var(--c-plata); }
-        .tab-btn.active {
-            background: var(--c-oro-etereo); color: var(--c-vacio); border-color: var(--c-oro-etereo);
-            box-shadow: 0 0 20px rgba(250, 219, 95, 0.3);
-        }
+        .tab-btn.hidden { display: none; }
+        .tab-btn:hover { border-color: var(--c-oro); color: var(--c-plata); }
+        .tab-btn.active { background: var(--c-oro); color: var(--c-vacio); border-color: var(--c-oro); box-shadow: 0 0 18px rgba(250, 219, 95, 0.35); }
 
-        /* Contenedor Principal */
-        .epic-container { max-width: 1500px; margin: 50px auto; padding: 0 5%; }
-        
-        .myth-view { display: none; animation: epicScale 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .myth-view.active { display: block; }
-        @keyframes epicScale { 
-            0% { opacity: 0; transform: scale(0.97) translateY(20px); filter: blur(3px); } 
-            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); } 
-        }
+        .epic-container { max-width: 1460px; margin: 36px auto; padding: 0 5% 60px; }
+        .myth-view { animation: epicScale 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes epicScale { from { opacity: 0; transform: scale(0.98) translateY(18px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
-        /* Grid Asimétrico */
-        .cinema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: stretch; }
-        
-        /* Panel de Texto de Alto Contraste */
-        .text-panel { 
-            background: linear-gradient(160deg, var(--c-carbon), var(--c-tormenta)); 
-            padding: 50px; border-radius: 16px; border-left: 5px solid var(--c-oro-etereo); 
-            position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8); 
-            display: flex; flex-direction: column;
+        .cinema-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: stretch; }
+        .text-panel {
+            background: linear-gradient(155deg, var(--c-carbon), var(--c-tormenta));
+            padding: 42px; border-radius: 16px; border-left: 5px solid var(--c-oro);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); display: flex; flex-direction: column;
         }
-        .text-panel::before { content: ''; position: absolute; top:0; left:0; width:100%; height:1px; background: linear-gradient(90deg, var(--c-oro-etereo), transparent); }
-        
-        .title-area { margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px; }
-        .title-area h1 { font-size: 4.5rem; color: #FFF; margin-bottom: 5px; text-shadow: 0 0 20px rgba(250, 219, 95, 0.2); line-height: 1; letter-spacing: -2px; }
-        .title-area .roman-name { color: var(--c-sangre); font-weight: 700; font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; }
-        
-        .lore-columns { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .lore-columns p { font-size: 1.1rem; color: #CBD5E1; text-align: justify; font-weight: 300; }
-        .lore-columns h3 { color: var(--c-magia); font-size: 1.2rem; margin: 15px 0 5px; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+        .kicker-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--c-magia); font-weight: 700; }
+        .title-area { margin-bottom: 24px; border-bottom: 1px solid rgba(250, 219, 95, 0.16); padding-bottom: 16px; }
+        .title-area h1 { font-size: clamp(2.6rem, 4.5vw, 4.2rem); color: var(--c-plata); line-height: 1.05; margin-bottom: 6px; }
+        .roman-name { color: var(--c-oro); font-weight: 700; font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; }
 
-        .attribute-tags { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 30px; }
-        .attr-tag { background: rgba(250, 219, 95, 0.05); border: 1px solid var(--c-oro-etereo); color: var(--c-oro-etereo); padding: 8px 18px; border-radius: 30px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-        .attr-tag.enemy { border-color: var(--c-sangre); color: var(--c-sangre); background: rgba(153, 27, 27, 0.05); }
+        .lore-block h3 { color: var(--c-magia); font-size: 0.95rem; margin: 16px 0 6px; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+        .lore-block p { font-size: 0.98rem; opacity: 0.9; text-align: justify; margin-bottom: 10px; font-weight: 300; }
 
-        /* Mosaico Cinematográfico */
-        .collage-panel { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 2fr 1fr; gap: 20px; }
-        .collage-item { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.6); cursor: pointer; }
-        /* object-position: center top evita que se corten mal los rostros en el grid */
-        .collage-item img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); filter: brightness(0.85); }
-        .collage-item:hover img { transform: scale(1.08); filter: brightness(1.1); }
-        
-        .img-hero { grid-column: 1 / -1; grid-row: 1 / 2; }
-        .img-hero img { border-bottom: 3px solid var(--c-oro-etereo); }
+        .power-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0; background: rgba(3, 3, 5, 0.45); padding: 16px; border-radius: 10px; border: 1px solid rgba(0, 229, 255, 0.16); }
+        .p-stat span { display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+        .p-track { height: 6px; background: var(--c-carbon); border-radius: 999px; overflow: hidden; }
+        .p-fill { height: 100%; background: linear-gradient(90deg, var(--c-magia), var(--c-oro)); border-radius: 999px; }
 
-        /* Estilos del Lightbox Cinematográfico */
-        .lightbox {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(3, 3, 5, 0.98); z-index: 9999;
-            justify-content: center; align-items: center; opacity: 0; transition: opacity 0.4s ease;
-        }
-        .lightbox.active { display: flex; opacity: 1; }
-        /* object-fit: contain muestra la foto COMPLETA en pantalla grande */
-        .lightbox img { max-width: 95vw; max-height: 90vh; object-fit: contain; box-shadow: 0 0 50px rgba(0,229,255,0.2); border-radius: 4px; border: 1px solid var(--c-oro-etereo); }
-        .lightbox-close { position: absolute; top: 20px; right: 40px; color: var(--c-plata); font-size: 3rem; cursor: pointer; transition: 0.3s; line-height: 1; }
-        .lightbox-close:hover { color: var(--c-sangre); transform: scale(1.2); }
-        
-        /* Ajustes Responsivos */
-        @media (max-width: 1200px) {
-            .cinema-grid { grid-template-columns: 1fr; gap: 40px; }
-            .collage-panel { grid-template-rows: 400px 250px; }
-            .lore-columns { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 800px) {
-            nav { flex-direction: column; gap: 15px; padding: 20px 5%; }
-            .lore-columns { grid-template-columns: 1fr; }
-            .title-area h1 { font-size: 3.5rem; }
-            .collage-panel { grid-template-rows: 300px 200px; }
-            .text-panel { padding: 30px; }
+        .attribute-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 14px; }
+        .attr-tag { background: rgba(63, 74, 46, 0.35); border: 1px solid var(--c-olivo); color: var(--c-oro); padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .attr-tag.enemy { border-color: var(--c-sangre); color: var(--c-plata); background: rgba(153, 27, 27, 0.35); }
+
+        .collage-panel { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.85fr 1fr; gap: 16px; }
+        .collage-item { border-radius: 12px; overflow: hidden; border: 1px solid rgba(250, 219, 95, 0.2); position: relative; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6); cursor: pointer; }
+        .collage-item img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: center top; display: block; transition: 0.7s ease; filter: brightness(0.88); }
+        .collage-item:hover img { transform: scale(1.07); filter: brightness(1.06); }
+        .img-hero { grid-column: 1 / -1; }
+        .img-hero img { min-height: 360px; border-bottom: 3px solid var(--c-oro); }
+
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(3, 3, 5, 0.96); z-index: 3000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 92vw; max-height: 84vh; object-fit: contain; border: 2px solid var(--c-oro); border-radius: 6px; box-shadow: 0 0 50px rgba(0, 229, 255, 0.2); }
+        .lb-btn { position: fixed; background: var(--c-tormenta); color: var(--c-oro); border: 1px solid var(--c-oro); width: 46px; height: 46px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+        .lb-close { top: 20px; right: 26px; font-size: 1.9rem; }
+        .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+        @media (max-width: 1120px) { .cinema-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 720px) {
+            .power-bars { grid-template-columns: 1fr; }
+            .text-panel { padding: 26px 20px; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">Olimpo <span>DataCore</span></div>
-        <div class="nav-scroller" id="tab-menu">
+        <div class="nav-top">
+            <div class="logo">Olimpo <span>DataCore</span></div>
+            <div class="tools">
+                <input id="filterInput" type="text" placeholder="Buscar deidad..." oninput="filtrarTabs()">
+                <button class="tool-btn" onclick="deidadAleatoria()">🎲 Aleatorio</button>
+                <button id="playBtn" class="tool-btn" onclick="toggleAutoPlay()">▶ Auto-Recorrido</button>
             </div>
+        </div>
+        <div class="nav-scroller" id="tab-menu"></div>
     </nav>
 
-    <main class="epic-container" id="cinema-container">
-        </main>
+    <main class="epic-container" id="cinema-container"></main>
 
-    <div id="lightbox" class="lightbox">
-        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-        <img id="lightbox-img" src="" alt="Zoom Foto">
+    <div id="lightbox" class="lightbox" onclick="if(event.target===this) cerrarLB()">
+        <button class="lb-btn lb-close" onclick="cerrarLB()">&times;</button>
+        <button class="lb-btn lb-prev" onclick="moverLB(-1)">&#8249;</button>
+        <img id="lbImg" src="" alt="Zoom Cinematográfico">
+        <button class="lb-btn lb-next" onclick="moverLB(1)">&#8250;</button>
     </div>
 
     <script>
         const epicData = [
-            { id: 'zeus', name: 'Zeus', roman: 'Dios del Cielo • Júpiter', tags: ['Rayo', 'Justicia', 'Águila', 'Soberano'], enemies: ['Cronos', 'Tifón', 'Gigantes'], 
-              historia: "El gobernante absoluto del Olimpo. Zeus lideró la rebelión contra su padre, el titán Cronos, liberando a sus hermanos tragados y forjando una nueva era cósmica tras la Titanomaquia. Desde su trono, observa y juzga las acciones de dioses y hombres.", 
-              mito: "A pesar de ser el portador de la justicia divina, las leyendas relatan incontables infidelidades hacia Hera, metamorfoseándose en lluvia de oro, un toro blanco o un majestuoso cisne para seducir mortales. Sus decisiones forjaron la Edad Heroica, siendo padre de Heracles, Perseo y Helena de Troya.",
-              imgs: ['zeus_1.jpg', 'zeus_2.jpg', 'zeus_3.jpg'] },
-            { id: 'hera', name: 'Hera', roman: 'Reina Majestuosa • Juno', tags: ['Matrimonio', 'Pavo Real', 'Lealtad', 'Venganza'], enemies: ['Amantes de Zeus', 'Heracles', 'Paris'], 
-              historia: "La más suprema de las diosas femeninas, compartiendo el trono celestial. Como patrona sagrada de la familia y el parto, encarna la fuerza de los vínculos legítimos. Exigía reverencia absoluta, y ciudades enteras como Argos estaban dedicadas a su culto inquebrantable.", 
-              mito: "Gran parte de su mitología está definida por su cólera implacable contra la descendencia ilegítima de Zeus. Envió dos serpientes a la cuna de Heracles, castigó a la ninfa Eco quitándole la voz, y su furia hacia el troyano Paris fue decisiva para la destrucción de Troya.",
-              imgs: ['hera_1.jpg', 'hera_2.jpg', 'hera_3.jpg'] },
-            { id: 'poseidon', name: 'Poseidón', roman: 'Señor del Abismo • Neptuno', tags: ['Océanos', 'Terremotos', 'Tridente', 'Caballos'], enemies: ['Odiseo', 'Atenea (Rivalidad)'], 
-              historia: "El temperamental y colérico soberano de las aguas. Tras echar suertes con sus hermanos, obtuvo el dominio del vasto océano. Con un golpe de su tridente forjado por los Cíclopes, puede fragmentar la tierra misma o invocar tempestades capaces de devorar flotas enteras.", 
-              mito: "Fue el creador del primer caballo, formándolo de la espuma del mar en un intento por impresionar a Deméter. Su ira contra Odiseo por cegar a su hijo, el cíclope Polifemo, provocó que el héroe vagara por diez años intentando regresar a Ítaca.",
-              imgs: ['poseidon_1.jpg', 'poseidon_2.jpg', 'poseidon_3.jpg'] },
-            { id: 'demeter', name: 'Deméter', roman: 'Madre Cosecha • Ceres', tags: ['Agricultura', 'Estaciones', 'Vida', 'Misterios'], enemies: ['Hades', 'Erisicton'], 
-              historia: "La fuerza nutricia que mantiene con vida a la humanidad. Sin su bendición, la tierra se vuelve estéril. Enseñó a la humanidad el arte de sembrar el trigo y presidía los Misterios Eleusinos, ritos que prometían a los iniciados recompensas en la vida después de la muerte.", 
-              mito: "El mito central de Deméter es el secuestro de su hija Perséfone por Hades. En su inconsolable duelo, abandonó sus deberes, causando hambruna global (el primer invierno). Tras un pacto con el inframundo, el ciclo de tristeza y alegría de Deméter dictó las estaciones eternamente.",
-              imgs: ['demeter_1.jpg', 'demeter_2.jpg', 'demeter_3.jpg'] },
-            { id: 'atenea', name: 'Atenea', roman: 'Estratega Divina • Minerva', tags: ['Sabiduría', 'Estrategia', 'Justicia', 'Búho'], enemies: ['Ares', 'Medusa', 'Poseidón'], 
-              historia: "Nacida armada y adulta directamente de la frente de Zeus, Atenea es la diosa de la razón, la civilización, la artesanía y la guerra justa. Nunca fue vencida en batalla, pues su mente analítica siempre supera a la fuerza bruta.", 
-              mito: "Compitió contra Poseidón por el dominio de Atenas. Mientras él ofreció una fuente de agua salada, ella plantó el primer olivo, un símbolo de paz y prosperidad, ganando el fervor de la ciudad. Asistió a Perseo, Belerofonte y fue la protectora constante de Odiseo.",
-              imgs: ['atenea_1.jpg', 'atenea_2.jpg', 'atenea_3.jpg'] },
-            { id: 'apolo', name: 'Apolo', roman: 'Luz Incorruptible • Apolo', tags: ['Sol', 'Música', 'Oráculo', 'Medicina'], enemies: ['La Serpiente Pitón', 'Níobe'], 
-              historia: "El más complejo y griego de todos los dioses. Personifica el equilibrio, la armonía (Kouros) y la civilización. A través del oráculo en su santuario de Delfos, era la conexión principal entre la voluntad de los dioses y el destino de los mortales.", 
-              mito: "Al igual que el sol que representa, puede ser vivificante o letal. Erradicó a la monstruosa serpiente Pitón, pero también masacró a los catorce hijos de Níobe porque ella se burló de su madre Leto. Su amor no correspondido por Dafne culminó con ella convertida en el árbol de laurel sagrado.",
-              imgs: ['apolo_1.jpg', 'apolo_2.jpg', 'apolo_3.jpg'] },
-            { id: 'artemisa', name: 'Artemisa', roman: 'Cazadora Salvaje • Diana', tags: ['Naturaleza', 'Arco', 'Luna', 'Virginidad'], enemies: ['Acteón', 'Orión', 'Agamenón'], 
-              historia: "Señora de las bestias y de todo terreno inexplorado. Hermana gemela de Apolo, Artemisa solicitó a Zeus permanecer soltera por la eternidad y liderar un séquito de ninfas cazadoras. Castiga con brutalidad a quienes invaden o profanan sus sagrados bosques.", 
-              mito: "Su ferocidad en la protección de la inocencia es legendaria. Exigió el sacrificio de Ifigenia cuando el rey Agamenón mató a uno de sus ciervos sagrados, y transformó al príncipe Acteón en una presa para sus propios sabuesos por haberla visto bañándose desnuda.",
-              imgs: ['artemisa_1.jpg', 'artemisa_2.jpg', 'artemisa_3.jpg'] },
-            { id: 'ares', name: 'Ares', roman: 'Furia de Sangre • Marte', tags: ['Guerra', 'Destrucción', 'Lanza', 'Caos'], enemies: ['Atenea', 'Heracles', 'Diomedes'], 
-              historia: "La deidad del conflicto bélico en su estado más primitivo y sangriento. Mientras Atenea rige la nobleza de la táctica defensiva, Ares personifica la violencia, el terror de la batalla y el frenesí destructivo. Fue venerado predominantemente por los espartanos.", 
-              mito: "A pesar de su terrible reputación y fuerza bruta, sufrió humillaciones en los mitos. Fue herido en la Guerra de Troya por un mortal (Diomedes, guiado por Atenea) y atrapado en una red de cadenas mágicas y transparentes por el herrero Hefesto tras descubrir su romance con Afrodita.",
-              imgs: ['ares_1.jpg', 'ares_2.jpg', 'ares_3.jpg'] },
-            { id: 'afrodita', name: 'Afrodita', roman: 'Perfección Deseada • Venus', tags: ['Amor', 'Belleza', 'Pasión', 'Paloma'], enemies: ['Psique', 'Hipólito'], 
-              historia: "Nacida de la espuma del mar, Afrodita es la fuerza abrumadora del deseo, la belleza estética y la pasión reproductiva. Su encanto puede doblegar la mente tanto de dioses sabios como de mortales reyes.", 
-              mito: "Poseía un cinturón mágico que hacía irresistible a quien lo portara. Su intervención en el Juicio de Paris, donde sobornó al príncipe ofreciéndole a Helena, fue el catalizador directo de la Guerra de Troya. Fue la eterna amante secreta del dios de la guerra, Ares.",
-              imgs: ['afrodita_1.jpg', 'afrodita_2.jpg', 'afrodita_3.jpg'] },
-            { id: 'hefesto', name: 'Hefesto', roman: 'Fuego Creador • Vulcano', tags: ['Forja', 'Volcanes', 'Metalurgia', 'Ingeniería'], enemies: ['Hera (Rencor)'], 
-              historia: "El maestro artesano del cosmos. Siendo el único dios físicamente deforme, fue arrojado del Olimpo al nacer. Superó el rechazo mediante su trabajo inigualable, regresando al Olimpo tras atrapar a Hera en un trono mágico del que solo él conocía el mecanismo de liberación.", 
-              mito: "Trabaja en inmensas forjas bajo volcanes activos, asistido por Cíclopes y mujeres autómatas de oro que él mismo construyó y dotó de inteligencia. Forjó el escudo de Aquiles, la armadura de Eneas, y creó a la primera mujer humana, Pandora, por orden de Zeus.",
-              imgs: ['hefesto_1.jpg', 'hefesto_2.jpg', 'hefesto_3.jpg'] },
-            { id: 'hermes', name: 'Hermes', roman: 'Guía de Caminos • Mercurio', tags: ['Velocidad', 'Comercio', 'Astucia', 'Ladrones'], enemies: ['Ninguno (Neutral)'], 
-              historia: "El heraldo celestial de los dioses y protector de los viajeros. Ingenioso, rápido y engañoso, Hermes cruza fronteras invisibles. Es el inventor del fuego por fricción, del alfabeto y de la lira, instrumento que cedió a Apolo para redimir el robo de su ganado.", 
-              mito: "Su rol más oscuro e importante es el de 'Psicopompo', el guía inquebrantable de los muertos. Es la única deidad olímpica autorizada por Hades para entrar y salir del inframundo repetidamente, guiando las almas recién fallecidas hacia las orillas del río Estigia.",
-              imgs: ['hermes_1.jpg', 'hermes_2.jpg', 'hermes_3.jpg'] },
-            { id: 'dioniso', name: 'Dioniso', roman: 'El Liberador • Baco', tags: ['Vino', 'Éxtasis', 'Teatro', 'Locura'], enemies: ['Penteo', 'Licurgo', 'Los Piratas Tirrenos'], 
-              historia: "El dios vagabundo. Nacido de una mortal fulminada por el resplandor de Zeus y cosido en el muslo del dios para terminar su gestación. Dioniso representa el caos necesario de la naturaleza, disolviendo las fronteras del ego humano mediante el vino, la danza y el teatro.", 
-              mito: "Viajó hasta la India y Egipto acompañado de las Ménades y los Sátiros. Quienes le rendían tributo obtenían alegría divina; quienes rechazaban su divinidad o intentaban encadenarlo, eran castigados con una locura destructiva, como el rey Penteo, quien fue despedazado por su propia madre bajo el frenesí dionisíaco.",
-              imgs: ['dioniso_1.jpg', 'dioniso_2.jpg', 'dioniso_3.jpg'] }
+            { name: 'Zeus', roman: 'Dios del Cielo • Júpiter', stats: [99, 88, 98], tags: ['Rayo', 'Justicia', 'Águila', 'Soberano'], enemies: ['Cronos', 'Tifón'],
+              historia: 'Gobernante absoluto del Olimpo tras liderar la rebelión contra los Titanes. Desde la cumbre cósmica juzga a dioses y mortales.',
+              mito: 'Sus decisiones moldearon la Edad Heroica, dando origen a héroes como Heracles y Perseo y manteniendo el equilibrio de los cielos.', imgs: ['zeus_1.jpg', 'zeus_2.jpg', 'zeus_3.jpg'] },
+            { name: 'Hera', roman: 'Reina Majestuosa • Juno', stats: [90, 92, 95], tags: ['Matrimonio', 'Pavo Real', 'Soberanía'], enemies: ['Heracles', 'Paris'],
+              historia: 'Soberana del trono celestial y guardiana de los juramentos legítimos y el linaje sagrado.',
+              mito: 'Su determinación y orgullo regio fueron decisivos en el destino de los héroes griegos y en la Guerra de Troya.', imgs: ['hera_1.jpg', 'hera_2.jpg', 'hera_3.jpg'] },
+            { name: 'Poseidón', roman: 'Señor del Abismo • Neptuno', stats: [97, 80, 91], tags: ['Océanos', 'Terremotos', 'Tridente'], enemies: ['Odiseo', 'Atenea'],
+              historia: 'Soberano temperamental de los océanos. Con un golpe de su tridente desata maremotos o fractura la corteza terrestre.',
+              mito: 'Su cólera contra Odiseo por cegar a Polifemo obligó al héroe a navegar diez años antes de regresar a Ítaca.', imgs: ['poseidon_1.jpg', 'poseidon_2.jpg', 'poseidon_3.jpg'] },
+            { name: 'Deméter', roman: 'Madre Cosecha • Ceres', stats: [89, 86, 94], tags: ['Agricultura', 'Estaciones', 'Vida'], enemies: ['Hades'],
+              historia: 'Fuerza nutricia que sostiene la vida humana y preside los sagrados Misterios Eleusinos.',
+              mito: 'El ciclo de duelo y reencuentro con su hija Perséfone instauró para siempre las cuatro estaciones del año.', imgs: ['demeter_1.jpg', 'demeter_2.jpg', 'demeter_3.jpg'] },
+            { name: 'Atenea', roman: 'Estratega Divina • Minerva', stats: [93, 99, 96], tags: ['Sabiduría', 'Estrategia', 'Búho', 'Olivo'], enemies: ['Ares', 'Medusa'],
+              historia: 'Nacida armada de la frente de Zeus, representa la razón, la civilización y la victoria mediante inteligencia táctica.',
+              mito: 'Ganó el patronazgo de Atenas al obsequiar el primer olivo y asistió a Perseo y Odiseo en sus hazañas.', imgs: ['atenea_1.jpg', 'atenea_2.jpg', 'atenea_3.jpg'] },
+            { name: 'Apolo', roman: 'Luz Incorruptible • Apolo', stats: [94, 91, 93], tags: ['Sol', 'Música', 'Oráculo', 'Medicina'], enemies: ['Pitón'],
+              historia: 'Símbolo de armonía, artes y profecía. Su santuario de Delfos era el eje espiritual del mundo helénico.',
+              mito: 'Venció a la serpiente Pitón y adoptó el laurel como emblema eterno de la gloria artística y atlética.', imgs: ['apolo_1.jpg', 'apolo_2.jpg', 'apolo_3.jpg'] },
+            { name: 'Artemisa', roman: 'Cazadora Salvaje • Diana', stats: [91, 93, 88], tags: ['Naturaleza', 'Arco', 'Luna'], enemies: ['Acteón', 'Orión'],
+              historia: 'Guardiana indomable de bosques vírgenes y fauna salvaje, líder eterna de su séquito de cazadoras.',
+              mito: 'Su puntería infalible y defensa estricta de lo sagrado la convirtieron en una de las deidades más temidas y respetadas.', imgs: ['artemisa_1.jpg', 'artemisa_2.jpg', 'artemisa_3.jpg'] },
+            { name: 'Ares', roman: 'Furia de Sangre • Marte', stats: [95, 72, 85], tags: ['Guerra', 'Lanza', 'Valor', 'Caos'], enemies: ['Atenea', 'Heracles'],
+              historia: 'Encarnación del combate directo y la fuerza desencadenada, reverenciado especialmente por los guerreros espartanos.',
+              mito: 'Su historia mezcla la furia del campo de batalla con su legendario romance clandestino con Afrodita.', imgs: ['ares_1.jpg', 'ares_2.jpg', 'ares_3.jpg'] },
+            { name: 'Afrodita', roman: 'Perfección Deseada • Venus', stats: [86, 90, 99], tags: ['Amor', 'Belleza', 'Pasión', 'Paloma'], enemies: ['Psique'],
+              historia: 'Nacida de la espuma marina, domina la atracción, el deseo y la estética por encima de mortales e inmortales.',
+              mito: 'Su promesa en el Juicio de Paris detonó el conflicto más famoso de la antigüedad: la Guerra de Troya.', imgs: ['afrodita_1.jpg', 'afrodita_2.jpg', 'afrodita_3.jpg'] },
+            { name: 'Hefesto', roman: 'Fuego Creador • Vulcano', stats: [92, 97, 87], tags: ['Forja', 'Volcanes', 'Ingeniería'], enemies: ['Rechazo Olímpico'],
+              historia: 'Genio metalúrgico y creador de las armas, tronos y autómatas divinos desde sus fraguas volcánicas.',
+              mito: 'Forjó el escudo de Aquiles, la armadura de Eneas y diseñó mecanismos imposibles junto a los Cíclopes.', imgs: ['hefesto_1.jpg', 'hefesto_2.jpg', 'hefesto_3.jpg'] },
+            { name: 'Hermes', roman: 'Guía de Caminos • Mercurio', stats: [88, 96, 92], tags: ['Velocidad', 'Comercio', 'Astucia'], enemies: ['Neutral'],
+              historia: 'Heraldo alado de los dioses, inventor de la lira y protector de viajeros, comerciantes y diplomáticos.',
+              mito: 'Como Psicopompo es el único olímpico autorizado a cruzar libremente hacia el Inframundo escoltando almas.', imgs: ['hermes_1.jpg', 'hermes_2.jpg', 'hermes_3.jpg'] },
+            { name: 'Dioniso', roman: 'El Liberador • Baco', stats: [90, 84, 93], tags: ['Vino', 'Teatro', 'Éxtasis'], enemies: ['Penteo', 'Licurgo'],
+              historia: 'Deidad del vino, la metamorfosis artística y el teatro, símbolo de la liberación creativa del espíritu.',
+              mito: 'Extendió el cultivo de la vid hasta tierras lejanas acompañado de su cortejo festivo e indomable.', imgs: ['dioniso_1.jpg', 'dioniso_2.jpg', 'dioniso_3.jpg'] }
         ];
 
-        const baseLink = "https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Elite/";
-        const tabMenu = document.getElementById('tab-menu');
-        const cinemaBox = document.getElementById('cinema-container');
+        let cur = 0, lbIdx = 0, autoTimer = null;
 
-        // Lógica del Lightbox
-        function openLightbox(src) {
-            const lb = document.getElementById('lightbox');
-            document.getElementById('lightbox-img').src = src;
-            lb.classList.add('active');
+        function init() {
+            document.getElementById('tab-menu').innerHTML = epicData.map((g, i) => `
+                <button class="tab-btn ${i===0?'active':''}" data-name="${(g.name+' '+g.roman+' '+g.tags.join(' ')).toLowerCase()}" onclick="openMyth(${i})">
+                    ${String(i + 1).padStart(2, '0')}. ${g.name}
+                </button>
+            `).join('');
+            openMyth(0);
         }
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
+
+        function filtrarTabs() {
+            const q = document.getElementById('filterInput').value.trim().toLowerCase();
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('hidden', q && !b.dataset.name.includes(q)));
         }
-        document.getElementById('lightbox').addEventListener('click', function(e) {
-            if(e.target === this) closeLightbox();
-        });
-        document.addEventListener('keydown', function(e) {
-            if(e.key === 'Escape') closeLightbox();
-        });
 
-        function initApp() {
-            epicData.forEach((god, index) => {
-                const btn = document.createElement('button');
-                btn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
-                btn.innerText = `0${index+1}. ${god.name}`;
-                btn.onclick = (e) => openMyth(god.id, e.target);
-                tabMenu.appendChild(btn);
-
-                const regularTags = god.tags.map(t => `<span class="attr-tag">${t}</span>`).join('');
-                const enemyTags = god.enemies.map(e => `<span class="attr-tag enemy">Enemigo: ${e}</span>`).join('');
-
-                const section = document.createElement('div');
-                section.className = `myth-view ${index === 0 ? 'active' : ''}`;
-                section.id = `myth-${god.id}`;
-                section.innerHTML = `
+        function openMyth(idx) {
+            cur = idx;
+            const g = epicData[idx];
+            document.querySelectorAll('.tab-btn').forEach((b, i) => {
+                b.classList.toggle('active', i === idx);
+                if (i === idx) b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            });
+            document.getElementById('cinema-container').innerHTML = `
+                <div class="myth-view">
                     <div class="cinema-grid">
                         <div class="text-panel">
-                            <div class="title-area">
-                                <h1>${god.name}</h1>
-                                <span class="roman-name">${god.roman}</span>
+                            <div class="kicker-row">
+                                <span>PREMIUM ELITE • SECCIÓN ${String(idx + 1).padStart(2, '0')} / 12</span>
+                                <span>8 COLORES</span>
                             </div>
-                            <div class="lore-columns">
-                                <div>
-                                    <h3>Historia Divina</h3>
-                                    <p>${god.historia}</p>
-                                </div>
-                                <div>
-                                    <h3>El Mito Central</h3>
-                                    <p>${god.mito}</p>
-                                </div>
+                            <div class="title-area">
+                                <h1>${g.name}</h1>
+                                <span class="roman-name">${g.roman}</span>
+                            </div>
+                            <div class="lore-block">
+                                <h3>Historia Divina</h3>
+                                <p>${g.historia}</p>
+                                <h3>El Mito Central</h3>
+                                <p>${g.mito}</p>
+                            </div>
+                            <div class="power-bars">
+                                <div class="p-stat"><span><b>Poder</b><b>${g.stats[0]}</b></span><div class="p-track"><div class="p-fill" style="width:${g.stats[0]}%"></div></div></div>
+                                <div class="p-stat"><span><b>Estrategia</b><b>${g.stats[1]}</b></span><div class="p-track"><div class="p-fill" style="width:${g.stats[1]}%"></div></div></div>
+                                <div class="p-stat"><span><b>Influencia</b><b>${g.stats[2]}</b></span><div class="p-track"><div class="p-fill" style="width:${g.stats[2]}%"></div></div></div>
                             </div>
                             <div class="attribute-tags">
-                                ${regularTags}
-                                ${enemyTags}
+                                ${g.tags.map(t => `<span class="attr-tag">${t}</span>`).join('')}
+                                ${g.enemies.map(e => `<span class="attr-tag enemy">Rival: ${e}</span>`).join('')}
                             </div>
                         </div>
                         <div class="collage-panel">
-                            <div class="collage-item img-hero" onclick="openLightbox('${baseLink}${god.imgs[0]}')">
-                                <img src="${baseLink}${god.imgs[0]}" alt="${god.name} Principal">
-                            </div>
-                            <div class="collage-item img-small-1" onclick="openLightbox('${baseLink}${god.imgs[1]}')">
-                                <img src="${baseLink}${god.imgs[1]}" alt="${god.name} Secundario 1">
-                            </div>
-                            <div class="collage-item img-small-2" onclick="openLightbox('${baseLink}${god.imgs[2]}')">
-                                <img src="${baseLink}${god.imgs[2]}" alt="${god.name} Secundario 2">
-                            </div>
+                            <div class="collage-item img-hero" onclick="abrirLB(0)"><img src="${g.imgs[0]}" alt="${g.name} Principal"></div>
+                            <div class="collage-item" onclick="abrirLB(1)"><img src="${g.imgs[1]}" alt="${g.name} 2"></div>
+                            <div class="collage-item" onclick="abrirLB(2)"><img src="${g.imgs[2]}" alt="${g.name} 3"></div>
                         </div>
                     </div>
-                `;
-                cinemaBox.appendChild(section);
-            });
+                </div>
+            `;
         }
 
-        function openMyth(id, btnElement) {
-            document.querySelectorAll('.myth-view').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            
-            const target = document.getElementById(`myth-${id}`);
-            target.classList.remove('active');
-            void target.offsetWidth; 
-            
-            target.classList.add('active');
-            btnElement.classList.add('active');
-            
-            btnElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function deidadAleatoria() {
+            let next = cur;
+            while (next === cur) next = Math.floor(Math.random() * epicData.length);
+            openMyth(next);
         }
 
-        initApp();
+        function toggleAutoPlay() {
+            const btn = document.getElementById('playBtn');
+            if (autoTimer) {
+                clearInterval(autoTimer); autoTimer = null;
+                btn.textContent = '▶ Auto-Recorrido'; btn.classList.remove('playing');
+            } else {
+                btn.textContent = '⏸ Pausar'; btn.classList.add('playing');
+                autoTimer = setInterval(() => openMyth((cur + 1) % epicData.length), 5000);
+            }
+        }
+
+        function abrirLB(i) {
+            lbIdx = i;
+            document.getElementById('lbImg').src = epicData[cur].imgs[lbIdx];
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function moverLB(d) {
+            lbIdx = (lbIdx + d + 3) % 3;
+            document.getElementById('lbImg').src = epicData[cur].imgs[lbIdx];
+        }
+        function cerrarLB() { document.getElementById('lightbox').classList.remove('active'); }
+
+        document.addEventListener('keydown', e => {
+            const open = document.getElementById('lightbox').classList.contains('active');
+            if (e.key === 'Escape' && open) cerrarLB();
+            else if (open && e.key === 'ArrowRight') moverLB(1);
+            else if (open && e.key === 'ArrowLeft') moverLB(-1);
+            else if (!open && document.activeElement.tagName !== 'INPUT' && e.key === 'ArrowRight') openMyth((cur + 1) % 12);
+            else if (!open && document.activeElement.tagName !== 'INPUT' && e.key === 'ArrowLeft') openMyth((cur + 11) % 12);
+        });
+
+        init();
     </script>
 </body>
 </html>
