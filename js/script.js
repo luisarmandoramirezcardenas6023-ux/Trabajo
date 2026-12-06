@@ -157,6 +157,13 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 let categoriaActividadActiva = 'todas';
 
+function normalizarTexto(str) {
+    return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+}
+
 function seleccionarCategoriaActividad(categoria, boton) {
     categoriaActividadActiva = categoria;
     document.querySelectorAll('.emp-filter-btn').forEach(b => b.classList.remove('active'));
@@ -166,13 +173,13 @@ function seleccionarCategoriaActividad(categoria, boton) {
 
 function aplicarFiltroActividades() {
     const input = document.getElementById('empSearch');
-    const texto = input ? input.value.trim().toLowerCase() : '';
+    const texto = normalizarTexto(input ? input.value.trim() : '');
     const tarjetas = document.querySelectorAll('.emp-card');
     let visibles = 0;
 
     tarjetas.forEach(card => {
         const cat = card.getAttribute('data-cat') || '';
-        const contenido = card.textContent.toLowerCase();
+        const contenido = normalizarTexto(card.textContent);
         const okCat = categoriaActividadActiva === 'todas' || cat === categoriaActividadActiva;
         const okTxt = !texto || contenido.includes(texto);
         const mostrar = okCat && okTxt;
@@ -182,6 +189,8 @@ function aplicarFiltroActividades() {
 
     const contador = document.getElementById('empCount');
     if (contador) {
-        contador.textContent = `Mostrando ${visibles} de ${tarjetas.length} actividades`;
+        contador.textContent = visibles === 0
+            ? 'Sin resultados para esa búsqueda'
+            : `Mostrando ${visibles} de ${tarjetas.length} actividades`;
     }
 }

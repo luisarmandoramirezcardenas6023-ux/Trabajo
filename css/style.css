@@ -605,7 +605,7 @@ input:focus, textarea:focus { border-color: #ffffff; }
     transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 .emp-card.hidden {
-    display: none;
+    display: none !important;
 }
 .emp-card:hover {
     transform: translateY(-5px);
