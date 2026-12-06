@@ -485,6 +485,45 @@ input:focus, textarea:focus { border-color: #ffffff; }
 }
 
 /* =========================================
+   PAQUETES COMPACTOS (DESARROLLO WEB)
+   ========================================= */
+#desarrollo-web .grid-portafolio {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+#desarrollo-web .card-portafolio {
+    padding: 20px 16px;
+    border-radius: 12px;
+}
+#desarrollo-web .icon-portafolio {
+    width: 42px;
+    height: 42px;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+#desarrollo-web .card-portafolio h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+#desarrollo-web .card-portafolio p {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    text-align: left;
+}
+#desarrollo-web .price {
+    font-size: 0.98rem;
+    margin-top: 6px;
+    margin-bottom: 6px !important;
+}
+#desarrollo-web .click-hint {
+    font-size: 0.74rem;
+    margin-top: 4px;
+}
+
+/* =========================================
    AJUSTES FINOS PARA CELULARES (<= 850px)
    ========================================= */
 @media screen and (max-width: 850px) {
