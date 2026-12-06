@@ -149,10 +149,10 @@ p { font-size: 1.05rem; line-height: 1.6; color: var(--text-dim); margin-bottom:
 
 /* Encabezados del inicio */
 .inicio-header { text-align: center; border-bottom: 1px solid var(--border-gray); padding-bottom: 30px; margin-bottom: 30px; }
-.inicio-header h2 { font-size: 2.8rem; margin-bottom: 10px; }
-.inicio-header h3 { color: #ffffff; font-size: 1.2rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; font-family: 'Orbitron', sans-serif; }
-.uabc-info { color: #d4d4d4; font-size: 1rem; font-weight: 600; margin: 5px 0; }
-.facultad-info { color: #9e9e9e; font-size: 0.9rem; margin-bottom: 25px; }
+.inicio-header h2 { font-size: 3.6rem; margin-bottom: 12px; }
+.inicio-header h3 { color: #ffffff; font-size: 1.6rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 16px; font-family: 'Orbitron', sans-serif; }
+.uabc-info { color: #d4d4d4; font-size: 1.25rem; font-weight: 600; margin: 6px 0; }
+.facultad-info { color: #9e9e9e; font-size: 1.1rem; margin-bottom: 25px; }
 .intro-text { text-align: center; font-size: 1.1rem; line-height: 1.8; color: #ffffff; max-width: 850px; margin: 0 auto 40px auto; }
 .hero-actions { text-align: center; }
 
