@@ -63,8 +63,16 @@ body {
 .sidebar {
     width: 280px;
     height: 100vh;
-    background-color: var(--sidebar-bg);
-    border-right: 1px solid var(--border-gray);
+    background-color: #0b0b0b;
+    background-image:
+        linear-gradient(180deg, rgba(12, 12, 12, 0.86) 0%, rgba(16, 16, 16, 0.82) 55%, rgba(8, 8, 8, 0.92) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23222222'/%3E%3Cstop offset='100%25' stop-color='%23090909'/%3E%3C/linearGradient%3E%3ClinearGradient id='e1' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.08'/%3E%3Cstop offset='50%25' stop-color='%23ffffff' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23999999' stop-opacity='0.12'/%3E%3C/linearGradient%3E%3Cpattern id='p1' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cline x1='0' y1='0' x2='0' y2='8' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='280' height='900' fill='%230c0c0c'/%3E%3Cpolygon points='0,0 190,0 0,210' fill='url(%23p1)'/%3E%3Cline x1='190' y1='0' x2='0' y2='210' stroke='url(%23e1)' stroke-width='1.2'/%3E%3Cpath d='M-20,340 C80,290 190,260 300,190 L300,440 C190,480 80,520 -20,580 Z' fill='url(%23g1)' opacity='0.8'/%3E%3Cpath d='M-20,340 C80,290 190,260 300,190' fill='none' stroke='url(%23e1)' stroke-width='1.5'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='0.8'%3E%3Cpath d='M-10,690 C90,640 190,590 295,520'/%3E%3Cpath d='M-10,702 C90,652 190,602 295,532'/%3E%3Cpath d='M-10,714 C90,664 190,614 295,544'/%3E%3Cpath d='M-10,726 C90,676 190,626 295,556'/%3E%3C/g%3E%3Cpath d='M-20,820 C90,770 190,740 300,670 L300,900 L-20,900 Z' fill='%23161616' opacity='0.85'/%3E%3Cpath d='M-20,820 C90,770 190,740 300,670' fill='none' stroke='url(%23e1)' stroke-width='1.4'/%3E%3Cpolygon points='242,842 252,852 242,862 232,852' fill='%23d4d4d4' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 6px 0 28px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     position: fixed;
     left: 0;
     top: 0;
