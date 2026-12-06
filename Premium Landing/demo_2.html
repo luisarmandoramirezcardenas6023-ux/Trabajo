@@ -3,250 +3,271 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klima AI | Inteligencia Climática</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
+    <title>Klima AI | Inteligencia Climática Predictiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
-        /* Variables de Paleta de Colores (4 Colores) */
+        /* Paleta estricta de 4 colores: Paquete Premium Landing */
         :root {
-            --bg-dark: #0D1117;       /* Azul Espacial Muy Oscuro */
-            --card-gray: #161B22;     /* Gris Carbón Oscuro */
-            --accent-cyan: #00E5FF;   /* Cian Neón */
-            --text-white: #C9D1D9;    /* Blanco/Gris Claro */
+            --bg-dark: #0D1117;     /* 1. Negro Espacial */
+            --card-gray: #161B22;   /* 2. Gris Carbón */
+            --accent: #00E5FF;      /* 3. Cian Tecnológico */
+            --text-white: #E6EDF3;  /* 4. Blanco Humo */
         }
 
-        /* Reset y Ajustes Base */
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-white);
-            line-height: 1.6;
-            scroll-behavior: smooth;
+            line-height: 1.65;
+            overflow-x: hidden;
         }
 
-        /* Navegación Pegajosa */
+        #scrollBar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 2000; }
+
         nav {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            transition: all 0.3s ease;
+            position: fixed; top: 0; width: 100%; padding: 20px 7%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.3s ease;
         }
         nav.scrolled {
-            background-color: rgba(13, 17, 23, 0.95);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
-            padding: 15px 8%;
-            backdrop-filter: blur(10px);
+            background: rgba(13, 17, 23, 0.92); padding: 14px 7%;
+            backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0, 229, 255, 0.22);
         }
-        .logo { font-weight: 800; font-size: 1.5rem; color: #FFFFFF; letter-spacing: 1px; }
-        .logo span { color: var(--accent-cyan); }
+        .logo { font-weight: 800; font-size: 1.45rem; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .demo-tag {
+            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px;
+            padding: 6px 12px; border-radius: 999px; color: var(--accent);
+            border: 1px solid rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.08);
+        }
         .btn-nav {
-            background-color: transparent;
-            color: var(--accent-cyan);
-            border: 1px solid var(--accent-cyan);
-            padding: 10px 25px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
+            background: transparent; color: var(--accent); border: 1px solid var(--accent);
+            padding: 9px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.25s;
         }
-        .btn-nav:hover {
-            background-color: var(--accent-cyan);
-            color: var(--bg-dark);
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
-        }
+        .btn-nav:hover { background: var(--accent); color: var(--bg-dark); box-shadow: 0 0 18px rgba(0, 229, 255, 0.4); }
 
-        /* Sección Hero */
+        /* Hero tech con cuadrícula sutil */
         .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 5%;
-            background: radial-gradient(circle at center top, #1f2937 0%, var(--bg-dark) 80%);
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 120px 6% 80px;
+            background:
+                radial-gradient(circle at 50% 15%, rgba(0, 229, 255, 0.14), transparent 55%),
+                linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px, 44px 44px;
         }
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            line-height: 1.2;
-            color: #FFFFFF;
+        .status-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--card-gray); border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; color: var(--accent);
+            margin-bottom: 24px; font-weight: 600;
         }
-        .hero h1 span { color: var(--accent-cyan); }
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 650px;
-            margin-bottom: 40px;
-            font-weight: 300;
-        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+        .hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-weight: 800; line-height: 1.12; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 1.15rem; max-width: 680px; opacity: 0.84; margin-bottom: 36px; font-weight: 300; }
         .btn-primary {
-            background-color: var(--accent-cyan);
-            color: var(--bg-dark);
-            padding: 18px 40px;
-            text-decoration: none;
-            font-weight: 800;
-            border-radius: 30px;
-            font-size: 1.1rem;
-            transition: transform 0.3s, box-shadow 0.3s;
+            background: var(--accent); color: var(--bg-dark); padding: 15px 36px;
+            text-decoration: none; font-weight: 800; border-radius: 999px; border: none;
+            font-size: 0.98rem; cursor: pointer; transition: 0.3s; display: inline-block;
         }
-        .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3);
-        }
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 229, 255, 0.35); }
 
-        /* Sección Características (Grid de Estaciones) */
-        .features { padding: 100px 8%; text-align: center; }
-        .features h2 { font-size: 2.5rem; margin-bottom: 15px; color: #FFFFFF; }
-        .features > p { margin-bottom: 60px; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-        .card {
-            background-color: var(--card-gray);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.05);
-            text-align: left;
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
-        }
-        .card-img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-bottom: 3px solid var(--accent-cyan);
-            filter: grayscale(40%);
-            transition: 0.3s;
-        }
-        .card:hover .card-img { filter: grayscale(0%); }
-        
-        .card-body { padding: 30px; }
-        .card-body h3 { color: #FFFFFF; margin-bottom: 10px; font-size: 1.4rem; }
-        .card-body p { font-size: 0.95rem; margin-bottom: 20px; }
-        
-        /* Simulación de una barra de progreso / métrica */
-        .metric {
-            width: 100%;
-            background-color: #0D1117;
-            border-radius: 10px;
-            height: 8px;
-            margin-top: 15px;
-            overflow: hidden;
-        }
-        .metric-fill {
-            height: 100%;
-            background-color: var(--accent-cyan);
-        }
+        /* Consola interactiva en vivo (Q1-Q4) */
+        .console-wrap { max-width: 1120px; margin: 0 auto; padding: 90px 6%; }
+        .section-head { text-align: center; margin-bottom: 45px; }
+        .section-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 12px; }
+        .section-head p { opacity: 0.78; max-width: 660px; margin: 0 auto; }
 
-        /* Footer / CTA Final */
-        .footer-cta {
-            background-color: var(--card-gray);
-            padding: 80px 5%;
-            text-align: center;
-            border-top: 1px solid #222;
+        .q-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+        .q-btn {
+            background: var(--card-gray); color: var(--text-white);
+            border: 1px solid rgba(230, 237, 243, 0.14); padding: 11px 22px;
+            border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.25s;
         }
-        .footer-cta h2 { margin-bottom: 20px; color: #FFFFFF; font-size: 2.2rem; }
+        .q-btn:hover, .q-btn.active { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
 
-        /* Responsivo */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.8rem; }
-            nav { padding: 15px 5%; }
-            .btn-nav { display: none; }
+        .live-panel {
+            background: var(--card-gray); border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 16px; overflow: hidden;
+            display: grid; grid-template-columns: 1fr 1.15fr; gap: 0;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+        }
+        .live-img-box { position: relative; min-height: 340px; }
+        .live-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s ease; }
+        .live-badge {
+            position: absolute; top: 18px; left: 18px; background: rgba(13, 17, 23, 0.88);
+            border: 1px solid var(--accent); color: var(--accent); padding: 6px 14px;
+            border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+        }
+        .live-body { padding: 38px; display: flex; flex-direction: column; justify-content: center; }
+        .live-body h3 { font-size: 1.8rem; margin-bottom: 12px; }
+        .live-body p { opacity: 0.84; margin-bottom: 24px; font-size: 0.98rem; }
+
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+        .kpi { background: var(--bg-dark); padding: 14px; border-radius: 10px; border: 1px solid rgba(230, 237, 243, 0.08); }
+        .kpi span { display: block; font-size: 0.74rem; opacity: 0.68; text-transform: uppercase; }
+        .kpi strong { font-size: 1.25rem; color: var(--accent); }
+
+        .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; }
+        .metric { width: 100%; background: var(--bg-dark); border-radius: 999px; height: 10px; overflow: hidden; }
+        .metric-fill { height: 100%; background: var(--accent); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Grid resumen de los 4 módulos */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-top: 34px; }
+        .mini-card {
+            background: var(--card-gray); border: 1px solid rgba(230, 237, 243, 0.08);
+            border-radius: 12px; padding: 22px; cursor: pointer; transition: 0.25s;
+        }
+        .mini-card:hover, .mini-card.active { border-color: var(--accent); transform: translateY(-4px); }
+        .mini-card strong { color: var(--accent); font-size: 0.82rem; display: block; margin-bottom: 6px; }
+        .mini-card h4 { font-size: 1.08rem; margin-bottom: 6px; }
+        .mini-card p { font-size: 0.86rem; opacity: 0.76; }
+
+        /* CTA + Modal */
+        .footer-cta { background: var(--card-gray); padding: 75px 6%; text-align: center; border-top: 1px solid rgba(0, 229, 255, 0.2); }
+        .footer-cta h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 14px; }
+        .footer-cta p { opacity: 0.78; margin-bottom: 28px; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(13, 17, 23, 0.9); z-index: 3000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
+        .modal.active { display: flex; }
+        .modal-card { background: var(--card-gray); border: 1px solid var(--accent); border-radius: 14px; padding: 34px; max-width: 460px; width: 100%; position: relative; }
+        .modal-card h3 { color: var(--accent); margin-bottom: 8px; }
+        .modal-card input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; background: var(--bg-dark); border: 1px solid rgba(230, 237, 243, 0.18); color: var(--text-white); font-family: inherit; }
+        .close-x { position: absolute; top: 14px; right: 18px; background: none; border: none; color: var(--text-white); font-size: 1.8rem; cursor: pointer; }
+        .api-ok { display: none; margin-top: 14px; padding: 12px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); font-size: 0.88rem; }
+
+        @media (max-width: 860px) {
+            .demo-tag { display: none; }
+            .live-panel { grid-template-columns: 1fr; }
+            .kpi-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
+    <div id="scrollBar"></div>
 
     <nav id="navbar">
         <div class="logo">Klima <span>AI</span></div>
-        <button class="btn-nav" onclick="document.getElementById('features').scrollIntoView();">Ver Módulos</button>
+        <div class="nav-right">
+            <span class="demo-tag">Premium Landing • 1 Página • 4 Colores</span>
+            <button class="btn-nav" onclick="abrirModal()">Solicitar API</button>
+        </div>
     </nav>
 
     <header class="hero">
-        <h1>Análisis Climático <br><span>Predictivo</span></h1>
-        <p>Procesa petabytes de datos estacionales en tiempo real. Optimiza la logística, agricultura y gestión de riesgos de tu empresa con nuestros algoritmos de IA.</p>
-        <a href="#features" class="btn-primary">Solicitar Demo Técnica</a>
+        <div class="status-chip"><span class="dot"></span> Telemetría satelital activa • Latencia 18 ms</div>
+        <h1>Análisis Climático<br><span>Predictivo</span></h1>
+        <p>Procesa petabytes de datos estacionales en tiempo real. Optimiza logística, agricultura y gestión de riesgos con modelos de inteligencia artificial de alta precisión.</p>
+        <a href="#simulador" class="btn-primary">Explorar Consola Estacional</a>
     </header>
 
-    <section id="features" class="features">
-        <h2>Módulos de Monitoreo Estacional</h2>
-        <p>Nuestro software divide el año fiscal en cuadrantes meteorológicos para darte métricas exactas y proyecciones de rendimiento según la temporada.</p>
-        
+    <section id="simulador" class="console-wrap">
+        <div class="section-head">
+            <h2>Módulos de Monitoreo Estacional</h2>
+            <p>Selecciona un cuadrante fiscal para inspeccionar en vivo las métricas predictivas del modelo.</p>
+        </div>
+
+        <div class="q-tabs">
+            <button class="q-btn active" onclick="seleccionarQ(0)">Q1 • Primavera</button>
+            <button class="q-btn" onclick="seleccionarQ(1)">Q2 • Verano</button>
+            <button class="q-btn" onclick="seleccionarQ(2)">Q3 • Otoño</button>
+            <button class="q-btn" onclick="seleccionarQ(3)">Q4 • Invierno</button>
+        </div>
+
+        <div class="live-panel">
+            <div class="live-img-box">
+                <img id="qImg" src="primavera.jpg" alt="Módulo climático">
+                <span id="qBadge" class="live-badge">Q1 • DESHIELO</span>
+            </div>
+            <div class="live-body">
+                <h3 id="qTitle">Q1 — Ciclo de Deshielo</h3>
+                <p id="qDesc">Monitoreo de biomasa y niveles hídricos. Predice inundaciones tempranas y analiza la humedad del suelo para el sector agroindustrial.</p>
+                <div class="kpi-row">
+                    <div class="kpi"><span>Sector Clave</span><strong id="qSector">Agro</strong></div>
+                    <div class="kpi"><span>Horizonte</span><strong id="qHoriz">14 días</strong></div>
+                    <div class="kpi"><span>Riesgo Detectado</span><strong id="qRiesgo">Moderado</strong></div>
+                </div>
+                <div class="bar-label">
+                    <span>Precisión del Modelo</span>
+                    <span id="qPctText" style="color: var(--accent);">94%</span>
+                </div>
+                <div class="metric"><div id="qBar" class="metric-fill" style="width: 94%;"></div></div>
+            </div>
+        </div>
+
         <div class="grid">
-            <div class="card">
-                <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/primavera.jpg" alt="Dashboard Primavera" class="card-img">
-                <div class="card-body">
-                    <h3>Q1 - Ciclo de Deshielo</h3>
-                    <p>Monitoreo de biomasa y niveles hídricos. Predice inundaciones tempranas y analiza la humedad del suelo para el sector agroindustrial.</p>
-                    <small style="color: var(--accent-cyan); font-weight: bold;">Precisión del Modelo: 94%</small>
-                    <div class="metric"><div class="metric-fill" style="width: 94%;"></div></div>
-                </div>
-            </div>
-
-            <div class="card">
-                <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/verano.jpg" alt="Dashboard Verano" class="card-img">
-                <div class="card-body">
-                    <h3>Q2 - Alertas Térmicas</h3>
-                    <p>Mapeo de zonas de calor extremo y rutas de huracanes. Protege tu cadena de suministro anticipando disrupciones climáticas severas.</p>
-                    <small style="color: var(--accent-cyan); font-weight: bold;">Precisión del Modelo: 91%</small>
-                    <div class="metric"><div class="metric-fill" style="width: 91%;"></div></div>
-                </div>
-            </div>
-
-            <div class="card">
-                <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/oto%C3%B1o.jpg" alt="Dashboard Otoño" class="card-img">
-                <div class="card-body">
-                    <h3>Q3 - Transición Eólica</h3>
-                    <p>Análisis de vientos y calidad del aire. Datos vitales para empresas de energía renovable buscando maximizar la recolección en parques eólicos.</p>
-                    <small style="color: var(--accent-cyan); font-weight: bold;">Precisión del Modelo: 88%</small>
-                    <div class="metric"><div class="metric-fill" style="width: 88%;"></div></div>
-                </div>
-            </div>
-
-            <div class="card">
-                <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/invierno.jpg" alt="Dashboard Invierno" class="card-img">
-                <div class="card-body">
-                    <h3>Q4 - Proyecciones Gélidas</h3>
-                    <p>Modelado de tormentas invernales y bloqueos de rutas marítimas/terrestres. Optimiza tus inventarios de fin de año con datos seguros.</p>
-                    <small style="color: var(--accent-cyan); font-weight: bold;">Precisión del Modelo: 96%</small>
-                    <div class="metric"><div class="metric-fill" style="width: 96%;"></div></div>
-                </div>
-            </div>
+            <div class="mini-card active" onclick="seleccionarQ(0)"><strong>Q1 • 94% Precisión</strong><h4>Ciclo de Deshielo</h4><p>Niveles hídricos y humedad agrícola.</p></div>
+            <div class="mini-card" onclick="seleccionarQ(1)"><strong>Q2 • 91% Precisión</strong><h4>Alertas Térmicas</h4><p>Calor extremo y rutas de huracanes.</p></div>
+            <div class="mini-card" onclick="seleccionarQ(2)"><strong>Q3 • 88% Precisión</strong><h4>Transición Eólica</h4><p>Vientos y rendimiento en parques eólicos.</p></div>
+            <div class="mini-card" onclick="seleccionarQ(3)"><strong>Q4 • 96% Precisión</strong><h4>Proyecciones Gélidas</h4><p>Tormentas invernales y rutas marítimas.</p></div>
         </div>
     </section>
 
     <footer class="footer-cta">
         <h2>Tus datos. Nuestro análisis. Mejores decisiones.</h2>
-        <p style="margin-bottom: 30px;">Conecta tu base de datos a nuestra API hoy mismo.</p>
-        <a href="#" class="btn-primary" style="padding: 12px 30px; font-size: 1rem;">Documentación API</a>
-        
-        <p style="margin-top: 60px; font-size: 0.85rem; opacity: 0.5;">
-            &copy; 2026 Klima AI Data Systems. Operando desde Tijuana, B.C.<br>
-            Seguridad AES-256 | Cumplimiento GDPR
-        </p>
+        <p>Conecta tu ERP o Data Warehouse a la API de Klima AI en minutos.</p>
+        <button class="btn-primary" onclick="abrirModal()">Generar Clave Sandbox</button>
+        <p style="margin-top: 40px; font-size: 0.82rem; opacity: 0.55;">© 2026 Klima AI Data Systems • Tijuana, B.C. • Demo Premium Landing (1 Página • 4 Colores • HTML, CSS y JS)</p>
     </footer>
 
+    <div id="apiModal" class="modal" onclick="if(event.target===this) cerrarModal()">
+        <div class="modal-card">
+            <button class="close-x" onclick="cerrarModal()">&times;</button>
+            <h3>Acceso Sandbox API</h3>
+            <p style="font-size:0.9rem; opacity:0.8; margin-bottom:14px;">Ingresa tu correo corporativo para simular la generación de credenciales.</p>
+            <form onsubmit="generarKey(event)">
+                <input id="emailApi" type="email" required placeholder="nombre@empresa.com">
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Generar Token Demo</button>
+                <div id="apiOk" class="api-ok"></div>
+            </form>
+        </div>
+    </div>
+
     <script>
-        window.addEventListener('scroll', function() {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
+        const modulos = [
+            { img: 'primavera.jpg', badge: 'Q1 • DESHIELO', title: 'Q1 — Ciclo de Deshielo', desc: 'Monitoreo de biomasa y niveles hídricos. Predice inundaciones tempranas y analiza la humedad del suelo para el sector agroindustrial.', sector: 'Agro', horiz: '14 días', riesgo: 'Moderado', pct: 94 },
+            { img: 'verano.jpg', badge: 'Q2 • TÉRMICO', title: 'Q2 — Alertas Térmicas', desc: 'Mapeo de zonas de calor extremo y trayectorias de huracanes. Protege tu cadena de suministro anticipando disrupciones climáticas severas.', sector: 'Logística', horiz: '21 días', riesgo: 'Alto', pct: 91 },
+            { img: 'otoño.jpg', badge: 'Q3 • EÓLICO', title: 'Q3 — Transición Eólica', desc: 'Análisis de corredores de viento y calidad del aire. Datos críticos para empresas de energía renovable buscando maximizar parques eólicos.', sector: 'Energía', horiz: '10 días', riesgo: 'Bajo', pct: 88 },
+            { img: 'invierno.jpg', badge: 'Q4 • GÉLIDO', title: 'Q4 — Proyecciones Gélidas', desc: 'Modelado de tormentas invernales y bloqueos en rutas marítimas y terrestres. Optimiza inventarios de fin de año con datos confiables.', sector: 'Supply Chain', horiz: '30 días', riesgo: 'Crítico', pct: 96 }
+        ];
+
+        function seleccionarQ(idx) {
+            const m = modulos[idx];
+            document.getElementById('qImg').src = m.img;
+            document.getElementById('qBadge').textContent = m.badge;
+            document.getElementById('qTitle').textContent = m.title;
+            document.getElementById('qDesc').textContent = m.desc;
+            document.getElementById('qSector').textContent = m.sector;
+            document.getElementById('qHoriz').textContent = m.horiz;
+            document.getElementById('qRiesgo').textContent = m.riesgo;
+            document.getElementById('qPctText').textContent = `${m.pct}%`;
+            document.getElementById('qBar').style.width = `${m.pct}%`;
+
+            document.querySelectorAll('.q-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+            document.querySelectorAll('.mini-card').forEach((c, i) => c.classList.toggle('active', i === idx));
+        }
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+            const h = document.documentElement;
+            document.getElementById('scrollBar').style.width = `${(h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100}%`;
         });
+
+        function abrirModal() { document.getElementById('apiOk').style.display = 'none'; document.getElementById('apiModal').classList.add('active'); }
+        function cerrarModal() { document.getElementById('apiModal').classList.remove('active'); }
+        function generarKey(e) {
+            e.preventDefault();
+            const mail = document.getElementById('emailApi').value.trim();
+            const out = document.getElementById('apiOk');
+            out.textContent = `Token sandbox listo para ${mail}: klm_live_9f82a4c1 (demo visual)`;
+            out.style.display = 'block';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
     </script>
 </body>
 </html>

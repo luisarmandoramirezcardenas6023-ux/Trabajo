@@ -4,423 +4,477 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aura | Expediciones Estacionales Premium</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
-        /* Paleta de 4 Colores Premium */
+        /* Paleta estricta de 4 colores: Paquete Premium Landing */
         :root {
-            --bg-dark: #0F172A;       /* Azul Pizarra Oscuro (Fondo Principal) */
-            --bg-card: #1E293B;       /* Azul Pizarra Claro (Tarjetas y Secciones) */
-            --text-light: #F8FAFC;    /* Blanco Humo (Texto) */
-            --accent: #14B8A6;        /* Verde Cerceta / Teal (Acentos y Botones) */
+            --bg-dark: #0F172A;      /* 1. Azul Pizarra Oscuro */
+            --bg-card: #1E293B;      /* 2. Azul Pizarra Medio */
+            --text-light: #F8FAFC;   /* 3. Blanco Humo */
+            --accent: #14B8A6;       /* 4. Verde Cerceta */
         }
 
-        /* Reset y Tipografía base */
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Lato', sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-light);
-            scroll-behavior: smooth;
             overflow-x: hidden;
             line-height: 1.7;
         }
         h1, h2, h3, .logo { font-family: 'Cinzel', serif; }
 
-        /* Navegación Sticky */
+        /* Barra de progreso de lectura */
+        #scrollProgress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: var(--accent); z-index: 2000; transition: width 0.1s linear;
+        }
+
+        /* Navegación */
         nav {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            transition: all 0.4s ease;
+            position: fixed; top: 0; width: 100%; padding: 22px 7%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: all 0.35s ease;
         }
         nav.scrolled {
-            background-color: rgba(15, 23, 42, 0.95);
-            padding: 15px 8%;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.92);
+            padding: 14px 7%;
+            border-bottom: 1px solid rgba(20, 184, 166, 0.25);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
         }
-        .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; }
+        .logo { font-size: 1.7rem; font-weight: 800; letter-spacing: 3px; color: var(--text-light); }
         .logo span { color: var(--accent); }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .demo-pill {
+            font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
+            padding: 6px 12px; border-radius: 999px;
+            border: 1px solid rgba(20, 184, 166, 0.4);
+            color: var(--accent); background: rgba(20, 184, 166, 0.1);
+        }
         .btn-nav {
-            background-color: transparent;
-            color: var(--text-light);
-            border: 1px solid var(--accent);
-            padding: 10px 25px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.8rem;
-            transition: 0.3s;
+            background: transparent; color: var(--text-light);
+            border: 1px solid var(--accent); padding: 10px 22px; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 1.4px; font-size: 0.78rem;
+            font-weight: 700; border-radius: 4px; transition: 0.3s;
         }
-        .btn-nav:hover {
-            background-color: var(--accent);
-            color: var(--bg-dark);
-        }
+        .btn-nav:hover { background: var(--accent); color: var(--bg-dark); }
 
-        /* Hero Section (Portada) */
+        /* Hero cinematográfico */
         .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 10%;
-            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 100vh; position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 120px 8% 80px;
+            background:
+                linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.88) 70%, var(--bg-dark) 100%),
+                url('invierno.jpg') center/cover no-repeat;
         }
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            letter-spacing: 3px;
+        .hero-kicker {
+            color: var(--accent); text-transform: uppercase; letter-spacing: 4px;
+            font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
         }
-        .hero p {
-            font-size: 1.2rem;
-            font-weight: 300;
-            max-width: 700px;
-            margin-bottom: 40px;
-            color: #CBD5E1;
-        }
+        .hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.6rem); line-height: 1.1; margin-bottom: 22px; letter-spacing: 2px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 1.15rem; font-weight: 300; max-width: 720px; margin-bottom: 38px; opacity: 0.9; }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
         .btn-primary {
-            background-color: var(--accent);
-            color: var(--bg-dark);
-            padding: 15px 40px;
-            text-decoration: none;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border-radius: 3px;
+            background: var(--accent); color: var(--bg-dark); border: 1px solid var(--accent);
+            padding: 15px 36px; text-decoration: none; font-weight: 700; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;
+            border-radius: 4px; transition: 0.3s;
         }
-        .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(20, 184, 166, 0.4);
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(20, 184, 166, 0.38); }
+        .btn-ghost {
+            background: rgba(30, 41, 59, 0.6); color: var(--text-light); border: 1px solid rgba(248, 250, 252, 0.35);
+            padding: 15px 32px; text-decoration: none; font-weight: 700; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;
+            border-radius: 4px; transition: 0.3s;
         }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-4px); }
 
-        /* Sección: La Experiencia (Texto 3 columnas) */
-        .experiencia {
-            padding: 100px 8% 50px;
-            background-color: var(--bg-card);
-            text-align: center;
+        .hero-metrics {
+            display: grid; grid-template-columns: repeat(3, minmax(120px, 180px));
+            gap: 20px; margin-top: 65px; padding-top: 30px;
+            border-top: 1px solid rgba(248, 250, 252, 0.14);
         }
-        .experiencia h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--text-light); }
-        .experiencia > p { max-width: 800px; margin: 0 auto 60px; color: #CBD5E1; }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            text-align: left;
-        }
-        .feature-item h3 { color: var(--accent); margin-bottom: 15px; font-size: 1.3rem; }
-        .feature-item p { color: #94A3B8; font-size: 0.95rem; }
+        .metric-box strong { display: block; font-family: 'Cinzel', serif; font-size: 2rem; color: var(--accent); }
+        .metric-box span { font-size: 0.82rem; opacity: 0.78; letter-spacing: 1px; text-transform: uppercase; }
 
-        /* Sección: Galería de Expediciones */
-        .seasons { padding: 100px 8%; text-align: center; }
-        .seasons h2 { font-size: 2.5rem; margin-bottom: 15px; color: var(--text-light); }
-        .seasons > p { margin-bottom: 60px; color: #CBD5E1; }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+        /* Animación scroll-reveal */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Bloque Experiencia */
+        .experiencia { padding: 95px 8%; background: var(--bg-card); text-align: center; }
+        .section-kicker { color: var(--accent); font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+        .experiencia h2, .seasons h2, .incluye h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 16px; }
+        .lead { max-width: 760px; margin: 0 auto 50px; opacity: 0.85; font-size: 1.05rem; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; text-align: left; }
+        .feature-item {
+            background: var(--bg-dark); padding: 32px; border-radius: 10px;
+            border: 1px solid rgba(20, 184, 166, 0.2); border-top: 3px solid var(--accent);
+            transition: transform 0.3s ease;
         }
+        .feature-item:hover { transform: translateY(-6px); }
+        .feature-num { font-family: 'Cinzel', serif; color: var(--accent); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 10px; display: block; }
+        .feature-item h3 { color: var(--text-light); margin-bottom: 12px; font-size: 1.25rem; }
+        .feature-item p { opacity: 0.8; font-size: 0.95rem; }
+
+        /* Galería con filtro interactivo */
+        .seasons { padding: 95px 8%; text-align: center; }
+        .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 42px; }
+        .filter-btn {
+            background: var(--bg-card); color: var(--text-light); border: 1px solid rgba(248, 250, 252, 0.16);
+            padding: 10px 22px; border-radius: 999px; cursor: pointer; font-weight: 700;
+            font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; transition: 0.25s;
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
         .card {
-            background-color: var(--bg-card);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: 0.4s ease;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            text-align: left;
+            background: var(--bg-card); border-radius: 12px; overflow: hidden;
+            border: 1px solid rgba(248, 250, 252, 0.08); text-align: left;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            display: flex; flex-direction: column;
         }
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-        .img-container {
-            width: 100%;
-            height: 250px;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-        }
-        .img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.5s ease;
-        }
-        .img-container:hover img { transform: scale(1.08); filter: brightness(1.1); }
-        
-        /* Etiqueta flotante en la imagen */
-        .hover-text {
-            position: absolute;
-            bottom: 15px; right: 15px;
-            background-color: rgba(15, 23, 42, 0.8);
-            color: var(--accent);
-            padding: 5px 15px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            border-radius: 20px;
-            opacity: 0;
-            transition: 0.3s;
-        }
-        .img-container:hover .hover-text { opacity: 1; }
+        .card.hidden { display: none; }
+        .card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); }
 
-        /* Contenido de texto bajo la imagen */
-        .card-content { padding: 30px; }
-        .card-content h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
-        .card-content p { color: #94A3B8; font-size: 0.95rem; margin-bottom: 20px; }
-        
-        .tag-list { display: flex; gap: 10px; flex-wrap: wrap; }
+        .img-container { width: 100%; height: 240px; overflow: hidden; position: relative; cursor: pointer; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .img-container:hover img { transform: scale(1.08); }
+        .hover-badge {
+            position: absolute; bottom: 14px; right: 14px;
+            background: rgba(15, 23, 42, 0.88); color: var(--accent);
+            border: 1px solid var(--accent); padding: 6px 14px; border-radius: 999px;
+            font-size: 0.76rem; font-weight: 700; letter-spacing: 0.5px;
+        }
+        .card-content { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+        .card-content h3 { color: var(--accent); font-size: 1.4rem; margin-bottom: 10px; }
+        .card-content p { opacity: 0.85; font-size: 0.94rem; margin-bottom: 20px; }
+        .tag-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
         .tag {
-            background-color: rgba(20, 184, 166, 0.1);
-            color: var(--accent);
-            padding: 5px 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            border-radius: 4px;
-            text-transform: uppercase;
+            background: rgba(20, 184, 166, 0.12); color: var(--accent);
+            border: 1px solid rgba(20, 184, 166, 0.3); padding: 5px 12px;
+            font-size: 0.75rem; font-weight: 700; border-radius: 4px; text-transform: uppercase;
         }
 
-        /* Sección: Qué Incluye */
-        .incluye {
-            padding: 80px 8%;
-            background-color: var(--bg-card);
-            border-top: 1px solid rgba(20, 184, 166, 0.1);
-            border-bottom: 1px solid rgba(20, 184, 166, 0.1);
-        }
-        .incluye h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+        /* Qué Incluye */
+        .incluye { padding: 85px 8%; background: var(--bg-card); border-top: 1px solid rgba(20, 184, 166, 0.2); text-align: center; }
         .lista-incluye {
-            max-width: 800px;
-            margin: 0 auto;
-            list-style: none;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            max-width: 880px; margin: 35px auto 0; list-style: none;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px; text-align: left;
         }
         .lista-incluye li {
-            position: relative;
-            padding-left: 25px;
-            color: #CBD5E1;
+            background: var(--bg-dark); padding: 18px 20px 18px 44px; border-radius: 8px;
+            border: 1px solid rgba(248, 250, 252, 0.08); position: relative; font-size: 0.95rem;
         }
-        .lista-incluye li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-        }
+        .lista-incluye li::before { content: '✓'; position: absolute; left: 18px; color: var(--accent); font-weight: 900; }
 
-        /* Modal Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(15, 23, 42, 0.95);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        /* Lightbox + Modal de Reserva */
+        .overlay {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.94);
+            z-index: 3000; justify-content: center; align-items: center; padding: 20px;
+            backdrop-filter: blur(8px);
         }
-        .lightbox.active { display: flex; opacity: 1; }
-        .lightbox img {
-            max-width: 90%; max-height: 85vh;
-            border: 3px solid var(--accent);
-            box-shadow: 0 0 40px rgba(20, 184, 166, 0.3);
-            border-radius: 4px;
+        .overlay.active { display: flex; }
+        .lightbox-inner { position: relative; max-width: 920px; width: 100%; text-align: center; }
+        .lightbox-inner img { max-width: 100%; max-height: 78vh; border: 2px solid var(--accent); border-radius: 8px; object-fit: contain; }
+        .lb-caption { margin-top: 14px; font-family: 'Cinzel', serif; color: var(--accent); font-size: 1.2rem; }
+        .lb-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(30, 41, 59, 0.9); color: var(--text-light); border: 1px solid var(--accent);
+            width: 46px; height: 46px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; transition: 0.2s;
         }
+        .lb-nav:hover { background: var(--accent); color: var(--bg-dark); }
+        .lb-prev { left: 12px; }
+        .lb-next { right: 12px; }
         .close-btn {
-            position: absolute; top: 20px; right: 40px;
-            color: var(--text-light); font-size: 3rem;
-            cursor: pointer; transition: 0.3s;
+            position: fixed; top: 20px; right: 30px; background: none; border: none;
+            color: var(--text-light); font-size: 2.6rem; cursor: pointer; line-height: 1;
         }
         .close-btn:hover { color: var(--accent); }
 
-        /* Footer */
-        footer {
-            background-color: var(--bg-dark);
-            text-align: center;
-            padding: 60px 20px;
+        .modal-box {
+            background: var(--bg-card); border: 1px solid var(--accent); border-radius: 14px;
+            max-width: 500px; width: 100%; padding: 36px; position: relative;
         }
-        footer h3 { font-size: 2rem; margin-bottom: 10px; }
-        footer p { color: #CBD5E1; font-weight: 300; }
+        .modal-box h3 { color: var(--accent); font-size: 1.6rem; margin-bottom: 10px; }
+        .modal-box p { font-size: 0.92rem; opacity: 0.82; margin-bottom: 22px; }
+        .field { margin-bottom: 15px; text-align: left; }
+        .field label { display: block; font-size: 0.82rem; margin-bottom: 6px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+        .field input, .field select {
+            width: 100%; padding: 12px 14px; border-radius: 6px;
+            background: var(--bg-dark); color: var(--text-light);
+            border: 1px solid rgba(248, 250, 252, 0.2); font-family: inherit;
+        }
+        .msg-ok { display: none; margin-top: 15px; padding: 12px; border-radius: 6px; background: rgba(20, 184, 166, 0.15); border: 1px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 0.9rem; }
 
-        /* Responsivo */
+        footer { background: var(--bg-dark); text-align: center; padding: 55px 20px; border-top: 1px solid rgba(248, 250, 252, 0.08); }
+        footer h3 { color: var(--accent); font-size: 1.7rem; margin-bottom: 10px; }
+        footer p { opacity: 0.75; font-size: 0.92rem; }
+
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.8rem; }
-            nav { padding: 20px 5%; }
-            .btn-nav { display: none; }
-            .lista-incluye { grid-template-columns: 1fr; }
+            .demo-pill { display: none; }
+            .hero-metrics { grid-template-columns: 1fr; gap: 16px; }
+            .lb-nav { width: 38px; height: 38px; }
         }
     </style>
 </head>
 <body>
+    <div id="scrollProgress"></div>
 
     <nav id="navbar">
         <div class="logo">AURA<span>.</span></div>
-        <button class="btn-nav" onclick="document.getElementById('galeria').scrollIntoView();">Explorar Rutas</button>
+        <div class="nav-right">
+            <span class="demo-pill">Premium Landing • 1 Página • 4 Colores</span>
+            <button class="btn-nav" onclick="abrirReserva()">Reservar Cupo</button>
+        </div>
     </nav>
 
     <header class="hero">
+        <span class="hero-kicker">Expediciones Fotográficas 2026</span>
         <h1>El mundo en <span>cuatro</span> tiempos</h1>
-        <p>Aura Expediciones te lleva a capturar la esencia de la naturaleza. Rutas fotográficas exclusivas, de cupo limitado, diseñadas para observar cómo el planeta se transforma a través de los ciclos de la luz.</p>
-        <a href="#experiencia" class="btn-primary">Descubrir Más</a>
+        <p>Aura Expediciones te lleva a capturar la esencia de la naturaleza. Rutas fotográficas exclusivas de cupo limitado, diseñadas para observar cómo el planeta se transforma en cada estación.</p>
+        <div class="hero-btns">
+            <a href="#galeria" class="btn-primary">Explorar Temporadas</a>
+            <button class="btn-ghost" onclick="abrirReserva()">Solicitar Itinerario</button>
+        </div>
+        <div class="hero-metrics">
+            <div class="metric-box"><strong>4</strong><span>Estaciones</span></div>
+            <div class="metric-box"><strong>Max 6</strong><span>Fotógrafos</span></div>
+            <div class="metric-box"><strong>100%</strong><span>Todo Incluido</span></div>
+        </div>
     </header>
 
-    <section id="experiencia" class="experiencia">
+    <section id="experiencia" class="experiencia reveal">
+        <p class="section-kicker">Metodología Aura</p>
         <h2>Fotografía sin límites logísticos</h2>
-        <p>No somos una agencia de viajes tradicional. Somos fotógrafos diseñando rutas para fotógrafos. Nuestro objetivo es ubicarte en el lugar exacto, en el minuto perfecto de la luz dorada, con todo resuelto.</p>
-        
+        <p class="lead">No somos una agencia tradicional: somos fotógrafos diseñando rutas para ubicarte en el punto exacto durante la luz dorada, con logística integral resuelta.</p>
         <div class="features-grid">
             <div class="feature-item">
+                <span class="feature-num">01</span>
                 <h3>Grupos Reducidos</h3>
-                <p>Limitamos nuestras expediciones a un máximo de 6 personas. Esto garantiza silencio en el campo, espacio suficiente para colocar trípodes y atención personalizada de nuestros instructores.</p>
+                <p>Máximo 6 personas por salida para garantizar silencio en campo, espacio para trípodes y acompañamiento cercano de los instructores.</p>
             </div>
             <div class="feature-item">
+                <span class="feature-num">02</span>
                 <h3>Asesoría en Campo</h3>
-                <p>Nuestros guías son fotógrafos profesionales premiados internacionalmente. Aprenderás técnicas avanzadas de larga exposición, apilamiento de enfoque (focus stacking) y composición de paisajes.</p>
+                <p>Guías premiados internacionalmente en larga exposición, focus stacking, astrofotografía y revelado profesional RAW.</p>
             </div>
             <div class="feature-item">
+                <span class="feature-num">03</span>
                 <h3>Locaciones Inéditas</h3>
-                <p>Evitamos las trampas para turistas. Llevamos vehículos todo terreno y campamentos de lujo para adentrarnos en reservas naturales mucho antes de que salga el sol.</p>
+                <p>Vehículos 4x4 y campamentos boutique para ingresar a reservas naturales antes del amanecer, lejos del turismo masivo.</p>
             </div>
         </div>
     </section>
 
-    <section id="galeria" class="seasons">
+    <section id="galeria" class="seasons reveal">
+        <p class="section-kicker">Catálogo Interactivo</p>
         <h2>Colección Estacional 2026</h2>
-        <p>Selecciona tu temporada ideal. Clic en las fotografías para ampliar la vista.</p>
-        
+        <p class="lead">Filtra por nivel de dificultad o haz clic en cualquier fotografía para abrir el visor interactivo.</p>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filtrar('todas', this)">Todas (4)</button>
+            <button class="filter-btn" onclick="filtrar('baja', this)">Dificultad Baja</button>
+            <button class="filter-btn" onclick="filtrar('media', this)">Dificultad Media</button>
+            <button class="filter-btn" onclick="filtrar('alta', this)">Dificultad Alta</button>
+        </div>
+
         <div class="grid">
-            <div class="card">
-                <div class="img-container" onclick="abrirLightbox('https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/primavera.jpg')">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/primavera.jpg" alt="Primavera">
-                    <div class="hover-text">🔍 Ampliar Foto</div>
+            <article class="card" data-nivel="baja">
+                <div class="img-container" onclick="abrirLightbox(0)">
+                    <img src="primavera.jpg" alt="Primavera en Alpes Suizos">
+                    <span class="hover-badge">Ampliar Foto</span>
                 </div>
                 <div class="card-content">
                     <h3>Renacer Floral</h3>
-                    <p>Documentaremos el violento y hermoso deshielo que da paso a la explosión de colores en los valles europeos. Un taller enfocado en fotografía macro, uso de polarizadores y teoría del color en paisajes vivos.</p>
+                    <p>Documentaremos el deshielo que da paso a la explosión de color en los valles alpinos. Enfoque en fotografía macro, polarizadores y teoría del color.</p>
                     <div class="tag-list">
-                        <span class="tag">Destino: Alpes Suizos</span>
-                        <span class="tag">Dificultad: Baja</span>
+                        <span class="tag">Alpes Suizos</span>
+                        <span class="tag">Dificultad Baja</span>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="card">
-                <div class="img-container" onclick="abrirLightbox('https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/verano.jpg')">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/verano.jpg" alt="Verano">
-                    <div class="hover-text">🔍 Ampliar Foto</div>
+            <article class="card" data-nivel="media">
+                <div class="img-container" onclick="abrirLightbox(1)">
+                    <img src="verano.jpg" alt="Verano en Desierto de Atacama">
+                    <span class="hover-badge">Ampliar Foto</span>
                 </div>
                 <div class="card-content">
                     <h3>Cielos Profundos</h3>
-                    <p>Aprovechando las noches despejadas de verano, nos alejaremos de toda contaminación lumínica. Masterclass intensiva de astrofotografía para capturar el núcleo de la Vía Láctea y trazos de estrellas (Star Trails).</p>
+                    <p>Bajo los cielos más limpios del planeta realizaremos una masterclass intensiva de astrofotografía para capturar el núcleo de la Vía Láctea.</p>
                     <div class="tag-list">
-                        <span class="tag">Destino: Desierto de Atacama</span>
-                        <span class="tag">Dificultad: Media</span>
+                        <span class="tag">Desierto de Atacama</span>
+                        <span class="tag">Dificultad Media</span>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="card">
-                <div class="img-container" onclick="abrirLightbox('https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/oto%C3%B1o.jpg')">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/oto%C3%B1o.jpg" alt="Otoño">
-                    <div class="hover-text">🔍 Ampliar Foto</div>
+            <article class="card" data-nivel="baja">
+                <div class="img-container" onclick="abrirLightbox(2)">
+                    <img src="otoño.jpg" alt="Otoño en Kyoto">
+                    <span class="hover-badge">Ampliar Foto</span>
                 </div>
                 <div class="card-content">
                     <h3>Bosques Dorados</h3>
-                    <p>Una expedición centrada en el contraste térmico y visual. Fotografía de fauna salvaje preparándose para la hibernación y captura de texturas en los densos bosques de arces y robles en su transición dorada.</p>
+                    <p>Expedición centrada en contraste cromático, fauna silvestre y texturas en los bosques de arces y robles en su transición dorada.</p>
                     <div class="tag-list">
-                        <span class="tag">Destino: Kyoto, Japón</span>
-                        <span class="tag">Dificultad: Baja</span>
+                        <span class="tag">Kyoto, Japón</span>
+                        <span class="tag">Dificultad Baja</span>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="card">
-                <div class="img-container" onclick="abrirLightbox('https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/invierno.jpg')">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/Premium%20Landing/invierno.jpg" alt="Invierno">
-                    <div class="hover-text">🔍 Ampliar Foto</div>
+            <article class="card" data-nivel="alta">
+                <div class="img-container" onclick="abrirLightbox(3)">
+                    <img src="invierno.jpg" alt="Invierno en Tromsø">
+                    <span class="hover-badge">Ampliar Foto</span>
                 </div>
                 <div class="card-content">
                     <h3>Blancura Extrema</h3>
-                    <p>Nuestra ruta más desafiante. Fotografía minimalista en alto contraste y cacería de Auroras Boreales. Incluye entrenamiento de supervivencia básica y técnicas para proteger el equipo fotográfico a -20°C.</p>
+                    <p>Nuestra ruta más desafiante: fotografía minimalista de alto contraste, cacería de Auroras Boreales y protección de equipo a -20 °C.</p>
                     <div class="tag-list">
-                        <span class="tag">Destino: Tromsø, Noruega</span>
-                        <span class="tag">Dificultad: Alta</span>
+                        <span class="tag">Tromsø, Noruega</span>
+                        <span class="tag">Dificultad Alta</span>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
     </section>
 
-    <section class="incluye">
+    <section class="incluye reveal">
+        <p class="section-kicker">Experiencia Integral</p>
         <h2>Detalles de la Reserva Premium</h2>
         <ul class="lista-incluye">
             <li>Hospedaje en hoteles boutique y campamentos de lujo (Glamping).</li>
-            <li>Transporte privado en vehículos todoterreno (4x4).</li>
-            <li>Seguro de viaje internacional con cobertura para equipo fotográfico.</li>
-            <li>Masterclass diaria de edición y revelado RAW en Adobe Lightroom.</li>
-            <li>Desayunos y cenas gourmet elaboradas por chefs locales.</li>
-            <li>Permisos de acceso exclusivo a Parques Nacionales.</li>
+            <li>Transporte privado en vehículos todoterreno 4x4.</li>
+            <li>Seguro internacional con cobertura para equipo fotográfico.</li>
+            <li>Masterclass diaria de revelado RAW en Adobe Lightroom.</li>
+            <li>Desayunos y cenas de autor con chefs locales.</li>
+            <li>Permisos exclusivos de acceso a Parques Nacionales.</li>
         </ul>
     </section>
 
     <footer>
-        <h3 style="color: var(--accent);">AURA Expediciones</h3>
-        <p>Corporativo Zona Río | Tijuana, B.C. | México</p>
-        <p>contacto@aura-expediciones.com | +52 (664) 100 2030</p>
-        <p style="font-size: 0.8rem; margin-top: 30px; opacity: 0.4;">&copy; 2026 Aura Photo Tours. Todos los derechos reservados.</p>
+        <h3>AURA Expediciones</h3>
+        <p>Corporativo Zona Río • Tijuana, B.C., México</p>
+        <p>contacto@aura-expediciones.com • +52 (664) 100 2030</p>
+        <p style="margin-top: 22px; font-size: 0.8rem; opacity: 0.55;">© 2026 Aura Photo Tours • Demo Premium Landing (1 Página • 4 Colores • HTML, CSS y JS)</p>
     </footer>
 
-    <div id="miLightbox" class="lightbox">
-        <span class="close-btn" onclick="cerrarLightbox()">&times;</span>
-        <img id="imagenGrande" src="" alt="Vista ampliada">
+    <!-- Lightbox interactivo con navegación -->
+    <div id="miLightbox" class="overlay" onclick="if(event.target===this) cerrarLightbox()">
+        <button class="close-btn" onclick="cerrarLightbox()" aria-label="Cerrar">&times;</button>
+        <div class="lightbox-inner">
+            <button class="lb-nav lb-prev" onclick="moverLightbox(-1)" aria-label="Anterior">&#8249;</button>
+            <img id="imagenGrande" src="" alt="Vista ampliada">
+            <button class="lb-nav lb-next" onclick="moverLightbox(1)" aria-label="Siguiente">&#8250;</button>
+            <div id="lbCaption" class="lb-caption"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Reserva interactivo -->
+    <div id="modalReserva" class="overlay" onclick="if(event.target===this) cerrarReserva()">
+        <div class="modal-box">
+            <button class="close-btn" style="position:absolute; top:14px; right:18px; font-size:2rem;" onclick="cerrarReserva()">&times;</button>
+            <h3>Solicitar Itinerario</h3>
+            <p>Selecciona tu temporada de interés para recibir fechas y disponibilidad.</p>
+            <form onsubmit="enviarReserva(event)">
+                <div class="field">
+                    <label for="nombre">Nombre completo</label>
+                    <input id="nombre" type="text" required placeholder="Tu nombre">
+                </div>
+                <div class="field">
+                    <label for="temporada">Temporada preferida</label>
+                    <select id="temporada">
+                        <option>Primavera — Alpes Suizos</option>
+                        <option>Verano — Desierto de Atacama</option>
+                        <option>Otoño — Kyoto, Japón</option>
+                        <option>Invierno — Tromsø, Noruega</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">Confirmar Solicitud</button>
+                <div id="msgOk" class="msg-ok"></div>
+            </form>
+        </div>
     </div>
 
     <script>
-        // Efecto Pegajoso de la Navegación
-        window.addEventListener('scroll', function() {
+        const fotos = [
+            { src: 'primavera.jpg', titulo: 'Primavera — Renacer Floral (Alpes Suizos)' },
+            { src: 'verano.jpg', titulo: 'Verano — Cielos Profundos (Desierto de Atacama)' },
+            { src: 'otoño.jpg', titulo: 'Otoño — Bosques Dorados (Kyoto, Japón)' },
+            { src: 'invierno.jpg', titulo: 'Invierno — Blancura Extrema (Tromsø, Noruega)' }
+        ];
+        let indiceActual = 0;
+
+        window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+            const h = document.documentElement;
+            const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+            document.getElementById('scrollProgress').style.width = `${pct}%`;
         });
 
-        // Lógica del Lightbox (Abrir y Cerrar imágenes)
-        const lightbox = document.getElementById('miLightbox');
-        const imgGrande = document.getElementById('imagenGrande');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-        function abrirLightbox(ruta) {
-            imgGrande.src = ruta;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Bloquea el scroll de fondo
+        function filtrar(nivel, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.card').forEach(c => {
+                c.classList.toggle('hidden', nivel !== 'todas' && c.dataset.nivel !== nivel);
+            });
         }
 
+        function abrirLightbox(idx) {
+            indiceActual = idx;
+            actualizarLightbox();
+            document.getElementById('miLightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function actualizarLightbox() {
+            document.getElementById('imagenGrande').src = fotos[indiceActual].src;
+            document.getElementById('lbCaption').textContent = fotos[indiceActual].titulo;
+        }
+        function moverLightbox(delta) {
+            indiceActual = (indiceActual + delta + fotos.length) % fotos.length;
+            actualizarLightbox();
+        }
         function cerrarLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto'; // Restaura el scroll
+            document.getElementById('miLightbox').classList.remove('active');
+            document.body.style.overflow = '';
         }
 
-        // Cierra el lightbox si das clic en la zona oscura exterior
-        lightbox.addEventListener('click', function(e) {
-            if (e.target !== imgGrande) {
-                cerrarLightbox();
-            }
-        });
+        function abrirReserva() {
+            document.getElementById('msgOk').style.display = 'none';
+            document.getElementById('modalReserva').classList.add('active');
+        }
+        function cerrarReserva() {
+            document.getElementById('modalReserva').classList.remove('active');
+        }
+        function enviarReserva(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const temp = document.getElementById('temporada').value;
+            const msg = document.getElementById('msgOk');
+            msg.textContent = `¡Gracias, ${nombre}! Preparamos el dossier de "${temp}".`;
+            msg.style.display = 'block';
+        }
 
-        // Cierra el lightbox presionando la tecla Escape
-        document.addEventListener('keydown', function(e) {
-            if (e.key === "Escape" && lightbox.classList.contains('active')) {
-                cerrarLightbox();
-            }
+        document.addEventListener('keydown', e => {
+            const lb = document.getElementById('miLightbox').classList.contains('active');
+            if (e.key === 'Escape') { cerrarLightbox(); cerrarReserva(); }
+            if (lb && e.key === 'ArrowRight') moverLightbox(1);
+            if (lb && e.key === 'ArrowLeft') moverLightbox(-1);
         });
     </script>
 </body>
