@@ -524,6 +524,146 @@ input:focus, textarea:focus { border-color: #ffffff; }
 }
 
 /* =========================================
+   ACTIVIDADES EMPRESARIALES (DISEÑO MODERNO)
+   ========================================= */
+.emp-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0 32px;
+}
+.emp-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.emp-search {
+    width: 100%;
+    max-width: 420px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+.emp-search:focus {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+}
+.emp-count {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+}
+.emp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.emp-filter-btn {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-dim);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.emp-filter-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
+}
+.emp-filter-btn.active {
+    background: #ffffff;
+    color: #0a0a0a;
+    border-color: #ffffff;
+}
+
+.emp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 20px;
+}
+.emp-card {
+    background: rgba(22, 22, 22, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 2px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.emp-card.hidden {
+    display: none;
+}
+.emp-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.5);
+    border-top-color: #ffffff;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+}
+.emp-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+}
+.emp-area {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #b5b5b5;
+}
+.emp-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.35);
+}
+.emp-card h3 {
+    color: #ffffff;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+.emp-card p {
+    color: #cccccc;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    text-align: left;
+}
+.emp-tags {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.emp-tag {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e5e5e5;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+/* =========================================
    AJUSTES FINOS PARA CELULARES (<= 850px)
    ========================================= */
 @media screen and (max-width: 850px) {
