@@ -149,7 +149,7 @@ p { font-size: 1.05rem; line-height: 1.6; color: var(--text-dim); margin-bottom:
 
 /* Encabezados del inicio */
 .inicio-header { text-align: center; border-bottom: 1px solid var(--border-gray); padding-bottom: 35px; margin-bottom: 35px; }
-.inicio-header h2 { font-size: 4.4rem; margin-bottom: 16px; }
+.inicio-header h2 { font-size: clamp(1.8rem, 3vw, 3.6rem); white-space: nowrap; margin-bottom: 16px; }
 .inicio-header h3 { color: #ffffff; font-size: 2rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; font-family: 'Orbitron', sans-serif; }
 .uabc-info { color: #d4d4d4; font-size: 2rem; font-weight: 600; margin: 10px 0; line-height: 1.3; }
 .facultad-info { color: #b5b5b5; font-size: 2rem; margin-bottom: 25px; line-height: 1.3; }
@@ -291,7 +291,7 @@ input:focus, textarea:focus { border-color: #ffffff; }
     .btn-nav { text-align: left !important; font-size: 0.95rem !important; }
 
     .content { margin-left: 0 !important; width: 100% !important; padding: 80px 5% 40px 5% !important; }
-    .inicio-header h2 { font-size: 2.2rem !important; }
+    .inicio-header h2 { font-size: 2.2rem !important; white-space: normal !important; }
     .inicio-header h3, .uabc-info, .facultad-info { font-size: 1.15rem !important; }
     h2.section-title { font-size: 1.4rem !important; }
     .intro-text { font-size: 1rem !important; padding: 0 !important; }
