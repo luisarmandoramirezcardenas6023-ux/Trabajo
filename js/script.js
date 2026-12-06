@@ -151,3 +151,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// ==========================================
+// 4. FILTRO Y BUSCADOR DE ACTIVIDADES EMPRESARIALES
+// ==========================================
+let categoriaActividadActiva = 'todas';
+
+function seleccionarCategoriaActividad(categoria, boton) {
+    categoriaActividadActiva = categoria;
+    document.querySelectorAll('.emp-filter-btn').forEach(b => b.classList.remove('active'));
+    if (boton) boton.classList.add('active');
+    aplicarFiltroActividades();
+}
+
+function aplicarFiltroActividades() {
+    const input = document.getElementById('empSearch');
+    const texto = input ? input.value.trim().toLowerCase() : '';
+    const tarjetas = document.querySelectorAll('.emp-card');
+    let visibles = 0;
+
+    tarjetas.forEach(card => {
+        const cat = card.getAttribute('data-cat') || '';
+        const contenido = card.textContent.toLowerCase();
+        const okCat = categoriaActividadActiva === 'todas' || cat === categoriaActividadActiva;
+        const okTxt = !texto || contenido.includes(texto);
+        const mostrar = okCat && okTxt;
+        card.classList.toggle('hidden', !mostrar);
+        if (mostrar) visibles++;
+    });
+
+    const contador = document.getElementById('empCount');
+    if (contador) {
+        contador.textContent = `Mostrando ${visibles} de ${tarjetas.length} actividades`;
+    }
+}

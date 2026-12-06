@@ -671,7 +671,8 @@ input:focus, textarea:focus { border-color: #ffffff; }
     .portafolio-header h2,
     h2.section-title { font-size: 1.45rem !important; line-height: 1.3 !important; overflow-wrap: break-word; }
     .contact-grid,
-    .about-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+    .about-grid,
+    .emp-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
     .card-portafolio { padding: 24px 18px !important; max-width: 100%; overflow-wrap: anywhere; }
     .about-hero { padding: 26px 20px !important; }
     .about-hero-name { font-size: 1.45rem !important; }
