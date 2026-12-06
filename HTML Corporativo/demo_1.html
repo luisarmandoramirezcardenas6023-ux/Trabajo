@@ -2,189 +2,188 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Las 7 Maravillas del Mundo Moderno</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las 7 Maravillas del Mundo Moderno | Patrimonio Mundial</title>
 </head>
-<body style="background-color: #F4F1DE; color: #3D405B; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; line-height: 1.6;">
+<body id="inicio" style="background-color: #F4F1DE; color: #3D405B; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; line-height: 1.7;">
 
-    <div style="display: flex; min-height: 100vh; flex-wrap: wrap;">
+    <!-- Paleta estricta de 6 colores: #F4F1DE (Marfil), #FFFFFF (Blanco), #3D405B (Índigo), #81B29A (Salvia), #E07A5F (Terracota), #F2CC8F (Arena Dorada) -->
 
-        <div style="width: 25%; min-width: 260px; background-color: #81B29A; padding: 30px 20px; border-right: 5px solid #F2CC8F; box-sizing: border-box;">
-            <h2 style="color: #FFFFFF; text-align: center; font-family: Georgia, serif; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px;">Patrimonio Mundial</h2>
-            <p style="color: #F4F1DE; text-align: center; font-size: 0.9rem; margin-bottom: 35px; font-style: italic;">Explora la grandeza de la humanidad</p>
-            
-            <button onclick="mostrarSeccion('sec-chichen')" style="background-color: #E07A5F; color: #FFFFFF; padding: 12px; margin-bottom: 10px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; border-left: 5px solid #F2CC8F; font-size: 1rem; transition: 0.3s;">1. Chichén Itzá</button>
-            <button onclick="mostrarSeccion('sec-coliseo')" style="background-color: #E07A5F; color: #FFFFFF; padding: 12px; margin-bottom: 10px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; border-left: 5px solid #F2CC8F; font-size: 1rem;">2. El Coliseo</button>
-            <button onclick="mostrarSeccion('sec-cristo')" style="background-color: #E07A5F; color: #FFFFFF; padding: 12px; margin-bottom: 10px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; border-left: 5px solid #F2CC8F; font-size: 1rem;">3. Cristo Redentor</button>
-            <button onclick="mostrarSeccion('sec-machu')" style="background-color: #E07A5F; color: #FFFFFF; padding: 12px; margin-bottom: 10px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; border-left: 5px solid #F2CC8F; font-size: 1rem;">4. Machu Picchu</button>
-            <button onclick="mostrarSeccion('sec-muralla')" style="background-color: #E07A5F; color: #FFFFFF; padding: 12px; margin-bottom: 10px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; border-left: 5px solid #F2CC8F; font-size: 1rem;">5. Muralla China</button>
-            <button onclick="mostrarSeccion('sec-petra')" style="background-color: #E07A5F; color: #FFFFFF; padding: 12px; margin-bottom: 10px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; border-left: 5px solid #F2CC8F; font-size: 1rem;">6. Petra</button>
-            <button onclick="mostrarSeccion('sec-taj')" style="background-color: #E07A5F; color: #FFFFFF; padding: 12px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; border-left: 5px solid #F2CC8F; font-size: 1rem;">7. Taj Mahal</button>
-        </div>
-
-        <div style="width: 75%; padding: 40px 5%; box-sizing: border-box; background-color: #F4F1DE;">
-
-            <div id="sec-chichen" style="display: block;">
-                <h1 style="color: #E07A5F; font-family: Georgia, serif; font-size: 3rem; margin-top: 0; margin-bottom: 5px;">Chichén Itzá</h1>
-                <h3 style="color: #81B29A; margin-top: 0; font-weight: 400;">📍 Península de Yucatán, México</h3>
-                
-                <div style="background-color: #FFFFFF; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 25px; display: flex; flex-wrap: wrap; gap: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Corporativo/chichen_itza.jpg" alt="Chichén Itzá" style="width: 100%; border-radius: 8px; border: 3px solid #F2CC8F; box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <p style="text-align: justify; font-size: 1.1rem; margin-top: 0;">Fundada en el año 525 d.C., fue una de las ciudades más importantes y poderosas de la cultura maya. Su nombre significa "En la boca del pozo de los itzaes", haciendo referencia al Cenote Sagrado que servía para ofrendas al dios de la lluvia, Chaac.</p>
-                        
-                        <h4 style="color: #81B29A; font-size: 1.2rem; border-bottom: 1px solid #F2CC8F; padding-bottom: 5px;">El Templo de Kukulcán (El Castillo)</h4>
-                        <ul style="padding-left: 20px; color: #3D405B;">
-                            <li style="margin-bottom: 10px;"><strong>Calendario de Piedra:</strong> Tiene 4 escalinatas de 91 escalones cada una. Sumando la plataforma superior, dan 365, los días del año solar maya (Haab).</li>
-                            <li style="margin-bottom: 10px;"><strong>Descenso de la Serpiente:</strong> Durante los equinoccios de primavera y otoño, el sol proyecta sombras en la escalinata norte, creando la ilusión óptica de una serpiente emplumada bajando desde la cima.</li>
-                            <li><strong>Acústica Perfecta:</strong> Si aplaudes frente a la escalinata, el eco que rebota produce un sonido idéntico al canto del quetzal, ave sagrada maya.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-coliseo" style="display: none;">
-                <h1 style="color: #E07A5F; font-family: Georgia, serif; font-size: 3rem; margin-top: 0; margin-bottom: 5px;">El Coliseo Romano</h1>
-                <h3 style="color: #81B29A; margin-top: 0; font-weight: 400;">📍 Roma, Italia</h3>
-                
-                <div style="background-color: #FFFFFF; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 25px; display: flex; flex-wrap: wrap; gap: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Corporativo/coliseo.jpg" alt="El Coliseo" style="width: 100%; border-radius: 8px; border: 3px solid #F2CC8F; box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <p style="text-align: justify; font-size: 1.1rem; margin-top: 0;">Originalmente llamado Anfiteatro Flavio, su construcción comenzó bajo el emperador Vespasiano en el año 72 d.C. y se completó en el 80 d.C. por su hijo Tito. Es el mayor símbolo de la ingeniería y el poder del Imperio Romano.</p>
-                        
-                        <h4 style="color: #81B29A; font-size: 1.2rem; border-bottom: 1px solid #F2CC8F; padding-bottom: 5px;">Centro del Entretenimiento Antiguo</h4>
-                        <ul style="padding-left: 20px; color: #3D405B;">
-                            <li style="margin-bottom: 10px;"><strong>Capacidad Masiva:</strong> Podía albergar entre 50,000 y 80,000 espectadores, quienes eran evacuados en menos de 15 minutos gracias a su diseño de salidas (vomitorios).</li>
-                            <li style="margin-bottom: 10px;"><strong>El Hipogeo:</strong> Bajo la arena de madera existía un complejo laberinto de túneles y jaulas donde gladiadores y bestias exóticas esperaban su turno, elevándose a la superficie mediante poleas.</li>
-                            <li><strong>Batallas Navales:</strong> En sus primeros años, el Coliseo era inundado deliberadamente para recrear famosas batallas navales conocidas como <em>naumaquias</em>.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-cristo" style="display: none;">
-                <h1 style="color: #E07A5F; font-family: Georgia, serif; font-size: 3rem; margin-top: 0; margin-bottom: 5px;">Cristo Redentor</h1>
-                <h3 style="color: #81B29A; margin-top: 0; font-weight: 400;">📍 Río de Janeiro, Brasil</h3>
-                
-                <div style="background-color: #FFFFFF; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 25px; display: flex; flex-wrap: wrap; gap: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Corporativo/cristo_redentor.jpg" alt="Cristo Redentor" style="width: 100%; border-radius: 8px; border: 3px solid #F2CC8F; box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <p style="text-align: justify; font-size: 1.1rem; margin-top: 0;">Ubicada a 710 metros sobre el nivel del mar en la cima del Cerro del Corcovado (en el Parque Nacional de la Tijuca), esta colosal estatua Art Déco de Jesús de Nazaret se ha convertido en el máximo ícono cultural de Brasil.</p>
-                        
-                        <h4 style="color: #81B29A; font-size: 1.2rem; border-bottom: 1px solid #F2CC8F; padding-bottom: 5px;">Detalles de la Obra</h4>
-                        <ul style="padding-left: 20px; color: #3D405B;">
-                            <li style="margin-bottom: 10px;"><strong>Dimensiones:</strong> La estatua mide 30 metros de altura (sin contar el pedestal de 8 metros) y sus brazos abiertos se extienden 28 metros de extremo a extremo.</li>
-                            <li style="margin-bottom: 10px;"><strong>Construcción:</strong> Diseñada por el ingeniero Heitor da Silva Costa y esculpida por Paul Landowski. Está hecha de hormigón armado revestido con millones de mosaicos triangulares de piedra esteatita, elegida por su resistencia extrema al clima.</li>
-                            <li><strong>Pararrayos Divino:</strong> Debido a su altura, es golpeada por rayos entre 3 y 5 veces al año, por lo que tiene un sistema de pararrayos integrado en la cabeza y los brazos.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-machu" style="display: none;">
-                <h1 style="color: #E07A5F; font-family: Georgia, serif; font-size: 3rem; margin-top: 0; margin-bottom: 5px;">Machu Picchu</h1>
-                <h3 style="color: #81B29A; margin-top: 0; font-weight: 400;">📍 Región Cusco, Perú</h3>
-                
-                <div style="background-color: #FFFFFF; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 25px; display: flex; flex-wrap: wrap; gap: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Corporativo/machu_picchu.jpg" alt="Machu Picchu" style="width: 100%; border-radius: 8px; border: 3px solid #F2CC8F; box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <p style="text-align: justify; font-size: 1.1rem; margin-top: 0;">La "Ciudad Perdida de los Incas" fue construida a mediados del siglo XV durante el reinado de Pachacútec. Se eleva a 2,430 metros de altitud en los Andes peruanos. Fue abandonada poco antes de la llegada de los españoles y permaneció oculta hasta que el explorador Hiram Bingham la reveló al mundo en 1911.</p>
-                        
-                        <h4 style="color: #81B29A; font-size: 1.2rem; border-bottom: 1px solid #F2CC8F; padding-bottom: 5px;">Maravilla de la Ingeniería Inca</h4>
-                        <ul style="padding-left: 20px; color: #3D405B;">
-                            <li style="margin-bottom: 10px;"><strong>Sillares Antisísmicos:</strong> Los bloques de granito fueron tallados con tal precisión que encajan perfectamente sin necesidad de mortero. Esta técnica les ha permitido resistir los constantes terremotos de la región.</li>
-                            <li style="margin-bottom: 10px;"><strong>Terrazas Agrícolas:</strong> Los andenes escalonados no solo servían para cultivar alimentos, sino que funcionaban como un complejo sistema de drenaje que evitaba que la montaña colapsara por las fuertes lluvias.</li>
-                            <li><strong>El Intihuatana:</strong> Una piedra tallada que funcionaba como un preciso reloj solar y observatorio astronómico utilizado para marcar los solsticios.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-muralla" style="display: none;">
-                <h1 style="color: #E07A5F; font-family: Georgia, serif; font-size: 3rem; margin-top: 0; margin-bottom: 5px;">La Gran Muralla</h1>
-                <h3 style="color: #81B29A; margin-top: 0; font-weight: 400;">📍 Frontera Norte, China</h3>
-                
-                <div style="background-color: #FFFFFF; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 25px; display: flex; flex-wrap: wrap; gap: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Corporativo/muralla_china.jpg" alt="Gran Muralla China" style="width: 100%; border-radius: 8px; border: 3px solid #F2CC8F; box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <p style="text-align: justify; font-size: 1.1rem; margin-top: 0;">La fortificación humana más larga de la historia, diseñada para proteger al Imperio Chino de las invasiones nómadas (especialmente de los mongoles). Su construcción abarcó desde el siglo V a.C. hasta el siglo XVI, siendo la dinastía Ming la responsable de su aspecto actual.</p>
-                        
-                        <h4 style="color: #81B29A; font-size: 1.2rem; border-bottom: 1px solid #F2CC8F; padding-bottom: 5px;">Una Estructura Insuperable</h4>
-                        <ul style="padding-left: 20px; color: #3D405B;">
-                            <li style="margin-bottom: 10px;"><strong>Longitud Titánica:</strong> Originalmente medía más de 21,196 kilómetros, cruzando desiertos, valles y montañas escarpadas.</li>
-                            <li style="margin-bottom: 10px;"><strong>Red de Comunicaciones:</strong> No era solo un muro; estaba compuesta por miles de torres de vigilancia. Los soldados se comunicaban a lo largo de cientos de kilómetros usando señales de humo durante el día y fuego durante la noche.</li>
-                            <li><strong>Materiales Únicos:</strong> En ciertas dinastías se utilizó una mezcla de mortero que contenía <em>arroz glutinoso</em> (arroz pegajoso), lo que le dio una resistencia estructural increíble a los ladrillos.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-petra" style="display: none;">
-                <h1 style="color: #E07A5F; font-family: Georgia, serif; font-size: 3rem; margin-top: 0; margin-bottom: 5px;">Petra</h1>
-                <h3 style="color: #81B29A; margin-top: 0; font-weight: 400;">📍 Valle de Aravá, Jordania</h3>
-                
-                <div style="background-color: #FFFFFF; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 25px; display: flex; flex-wrap: wrap; gap: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Corporativo/petra_jordania.jpg" alt="Petra" style="width: 100%; border-radius: 8px; border: 3px solid #F2CC8F; box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <p style="text-align: justify; font-size: 1.1rem; margin-top: 0;">Conocida como la "Ciudad Rosa" por el color de su piedra, Petra fue la antigua capital del reino Nabateo. Excavada y esculpida directamente en la roca arenisca en el siglo VIII a.C., fue un próspero centro comercial en la ruta de las caravanas de incienso y especias.</p>
-                        
-                        <h4 style="color: #81B29A; font-size: 1.2rem; border-bottom: 1px solid #F2CC8F; padding-bottom: 5px;">Misterios en la Roca</h4>
-                        <ul style="padding-left: 20px; color: #3D405B;">
-                            <li style="margin-bottom: 10px;"><strong>El Tesoro (Al-Khazneh):</strong> Su fachada más famosa mide 40 metros de altura y fue tallada de arriba hacia abajo. En realidad, no es un tesoro, sino un mausoleo real monumental.</li>
-                            <li style="margin-bottom: 10px;"><strong>El Siq:</strong> El único acceso a la ciudad es a través de un estrecho y dramático cañón de 1.2 km de largo, flanqueado por acantilados de hasta 80 metros de altura.</li>
-                            <li><strong>Ingeniería Hídrica:</strong> Los nabateos eran maestros del agua. Construyeron una intrincada red de presas, cisternas y conductos tallados en la roca que les permitió prosperar en medio del árido desierto.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-taj" style="display: none;">
-                <h1 style="color: #E07A5F; font-family: Georgia, serif; font-size: 3rem; margin-top: 0; margin-bottom: 5px;">Taj Mahal</h1>
-                <h3 style="color: #81B29A; margin-top: 0; font-weight: 400;">📍 Agra, India</h3>
-                
-                <div style="background-color: #FFFFFF; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 25px; display: flex; flex-wrap: wrap; gap: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Corporativo/taj_mahal.jpg" alt="Taj Mahal" style="width: 100%; border-radius: 8px; border: 3px solid #F2CC8F; box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <p style="text-align: justify; font-size: 1.1rem; margin-top: 0;">Un poema en mármol blanco. Fue construido entre 1631 y 1654 por el emperador mogol Shah Jahan como un mausoleo para su esposa favorita, Mumtaz Mahal, quien falleció dando a luz a su decimocuarto hijo. Es la cumbre de la arquitectura mogol.</p>
-                        
-                        <h4 style="color: #81B29A; font-size: 1.2rem; border-bottom: 1px solid #F2CC8F; padding-bottom: 5px;">Perfección y Simetría</h4>
-                        <ul style="padding-left: 20px; color: #3D405B;">
-                            <li style="margin-bottom: 10px;"><strong>Simetría Absoluta:</strong> Todo el complejo es un espejo perfecto. La única excepción en todo el recinto es la tumba del propio Shah Jahan, que es más grande y está a un lado de la de su esposa en la cripta inferior.</li>
-                            <li style="margin-bottom: 10px;"><strong>Ilusiones Ópticas:</strong> Los cuatro minaretes (torres) que lo rodean están levemente inclinados hacia afuera. Así, en caso de un terremoto, caerían hacia el jardín y no destruirían la cúpula principal.</li>
-                            <li><strong>Decoración Incrustada:</strong> Las paredes no están pintadas. Presentan caligrafía del Corán y flores creadas con la técnica <em>Pietra dura</em>, incrustando miles de piedras semipreciosas (jade, lapislázuli, turquesa) en el mármol.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+    <div style="background-color: #3D405B; color: #F2CC8F; text-align: center; padding: 8px 16px; font-size: 0.82rem; font-weight: bold; letter-spacing: 1px;">
+        DEMO PAQUETE HTML CORPORATIVO &nbsp;•&nbsp; 7 SECCIONES INTEGRADAS &nbsp;•&nbsp; 6 COLORES &nbsp;•&nbsp; HTML PURO (SIN CSS EXTERNO NI JS)
     </div>
 
-    <script>
-        function mostrarSeccion(idSeccion) {
-            const secciones = ['sec-chichen', 'sec-coliseo', 'sec-cristo', 'sec-machu', 'sec-muralla', 'sec-petra', 'sec-taj'];
-            
-            secciones.forEach(id => {
-                document.getElementById(id).style.display = 'none';
-            });
-            
-            document.getElementById(idSeccion).style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+    <header style="background-color: #81B29A; color: #FFFFFF; padding: 42px 20px; text-align: center; border-bottom: 6px solid #F2CC8F;">
+        <p style="margin: 0 0 8px 0; color: #3D405B; font-size: 0.85rem; font-weight: bold; letter-spacing: 3px;">ARCHIVO HISTÓRICO Y ARQUITECTÓNICO</p>
+        <h1 style="margin: 0; font-family: Georgia, serif; font-size: 2.7rem; color: #FFFFFF; letter-spacing: 1px;">Las 7 Maravillas del Mundo Moderno</h1>
+        <p style="margin: 12px auto 28px auto; max-width: 720px; color: #F4F1DE; font-size: 1.02rem;">Catálogo informativo corporativo con navegación directa por anclas hacia cada monumento patrimonial.</p>
+
+        <!-- Navegación HTML pura a las 7 secciones -->
+        <nav style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 980px; margin: 0 auto;">
+            <a href="#sec-chichen" style="background-color: #E07A5F; color: #FFFFFF; text-decoration: none; padding: 10px 16px; font-weight: bold; border-left: 4px solid #F2CC8F; font-size: 0.92rem;">1. Chichén Itzá</a>
+            <a href="#sec-coliseo" style="background-color: #E07A5F; color: #FFFFFF; text-decoration: none; padding: 10px 16px; font-weight: bold; border-left: 4px solid #F2CC8F; font-size: 0.92rem;">2. El Coliseo</a>
+            <a href="#sec-cristo" style="background-color: #E07A5F; color: #FFFFFF; text-decoration: none; padding: 10px 16px; font-weight: bold; border-left: 4px solid #F2CC8F; font-size: 0.92rem;">3. Cristo Redentor</a>
+            <a href="#sec-machu" style="background-color: #E07A5F; color: #FFFFFF; text-decoration: none; padding: 10px 16px; font-weight: bold; border-left: 4px solid #F2CC8F; font-size: 0.92rem;">4. Machu Picchu</a>
+            <a href="#sec-muralla" style="background-color: #E07A5F; color: #FFFFFF; text-decoration: none; padding: 10px 16px; font-weight: bold; border-left: 4px solid #F2CC8F; font-size: 0.92rem;">5. Muralla China</a>
+            <a href="#sec-petra" style="background-color: #E07A5F; color: #FFFFFF; text-decoration: none; padding: 10px 16px; font-weight: bold; border-left: 4px solid #F2CC8F; font-size: 0.92rem;">6. Petra</a>
+            <a href="#sec-taj" style="background-color: #E07A5F; color: #FFFFFF; text-decoration: none; padding: 10px 16px; font-weight: bold; border-left: 4px solid #F2CC8F; font-size: 0.92rem;">7. Taj Mahal</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1040px; margin: 0 auto; padding: 40px 20px;">
+
+        <!-- SECCIÓN 1 -->
+        <section id="sec-chichen" style="background-color: #FFFFFF; border-top: 5px solid #E07A5F; border-left: 1px solid #F2CC8F; border-right: 1px solid #F2CC8F; border-bottom: 2px solid #81B29A; padding: 34px; margin-bottom: 36px;">
+            <p style="margin: 0 0 4px 0; color: #81B29A; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 01 / 07 &nbsp;•&nbsp; YUCATÁN, MÉXICO</p>
+            <h2 style="color: #E07A5F; font-family: Georgia, serif; font-size: 2.2rem; margin: 0 0 20px 0;">Chichén Itzá</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img src="chichen_itza.jpg" alt="Chichén Itzá" style="width: 100%; border: 3px solid #F2CC8F;">
+                </div>
+                <div style="flex: 1.4; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">Fundada alrededor del año 525 d.C., fue una de las ciudades más influyentes de la civilización maya. Su nombre significa "En la boca del pozo de los itzaes", en alusión al Cenote Sagrado utilizado en rituales de ofrenda al dios de la lluvia, Chaac.</p>
+                    <h3 style="color: #3D405B; border-bottom: 2px solid #F2CC8F; padding-bottom: 6px; margin: 0 0 12px 0;">El Templo de Kukulcán (El Castillo)</h3>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>Calendario de Piedra:</strong> 4 escalinatas de 91 escalones más la plataforma superior suman 365 días del año solar maya.</li>
+                        <li style="margin-bottom: 8px;"><strong>Descenso de la Serpiente:</strong> En los equinoccios, la luz proyecta triángulos de sombra que simulan una serpiente emplumada descendiendo.</li>
+                        <li><strong>Acústica Perfecta:</strong> El eco frontal frente a la escalinata reproduce el canto del quetzal.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0;"><a href="#inicio" style="color: #3D405B; text-decoration: none; font-weight: bold; font-size: 0.88rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 2 -->
+        <section id="sec-coliseo" style="background-color: #FFFFFF; border-top: 5px solid #E07A5F; border-left: 1px solid #F2CC8F; border-right: 1px solid #F2CC8F; border-bottom: 2px solid #81B29A; padding: 34px; margin-bottom: 36px;">
+            <p style="margin: 0 0 4px 0; color: #81B29A; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 02 / 07 &nbsp;•&nbsp; ROMA, ITALIA</p>
+            <h2 style="color: #E07A5F; font-family: Georgia, serif; font-size: 2.2rem; margin: 0 0 20px 0;">El Coliseo Romano</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img src="coliseo.jpg" alt="El Coliseo Romano" style="width: 100%; border: 3px solid #F2CC8F;">
+                </div>
+                <div style="flex: 1.4; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">Originalmente llamado Anfiteatro Flavio, se construyó entre los años 72 y 80 d.C. bajo los emperadores Vespasiano y Tito. Representa la cúspide de la ingeniería monumental del Imperio Romano.</p>
+                    <h3 style="color: #3D405B; border-bottom: 2px solid #F2CC8F; padding-bottom: 6px; margin: 0 0 12px 0;">Centro del Entretenimiento Antiguo</h3>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>Capacidad Masiva:</strong> Albergaba entre 50,000 y 80,000 espectadores con evacuación en menos de 15 minutos mediante <em>vomitorios</em>.</li>
+                        <li style="margin-bottom: 8px;"><strong>El Hipogeo:</strong> Red subterránea de túneles y elevadores de poleas bajo la arena de madera.</li>
+                        <li><strong>Batallas Navales:</strong> En sus primeros años se inundaba para escenificar combates marítimos (<em>naumaquias</em>).</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0;"><a href="#inicio" style="color: #3D405B; text-decoration: none; font-weight: bold; font-size: 0.88rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 3 -->
+        <section id="sec-cristo" style="background-color: #FFFFFF; border-top: 5px solid #E07A5F; border-left: 1px solid #F2CC8F; border-right: 1px solid #F2CC8F; border-bottom: 2px solid #81B29A; padding: 34px; margin-bottom: 36px;">
+            <p style="margin: 0 0 4px 0; color: #81B29A; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 03 / 07 &nbsp;•&nbsp; RÍO DE JANEIRO, BRASIL</p>
+            <h2 style="color: #E07A5F; font-family: Georgia, serif; font-size: 2.2rem; margin: 0 0 20px 0;">Cristo Redentor</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img src="cristo_redentor.jpg" alt="Cristo Redentor" style="width: 100%; border: 3px solid #F2CC8F;">
+                </div>
+                <div style="flex: 1.4; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">Erigida a 710 metros sobre el nivel del mar en la cima del Cerro del Corcovado, esta escultura Art Déco inaugurada en 1931 es uno de los mayores símbolos culturales de América del Sur.</p>
+                    <h3 style="color: #3D405B; border-bottom: 2px solid #F2CC8F; padding-bottom: 6px; margin: 0 0 12px 0;">Detalles de la Obra</h3>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>Dimensiones:</strong> 30 metros de altura (más 8 metros de pedestal) y 28 metros de envergadura entre sus brazos.</li>
+                        <li style="margin-bottom: 8px;"><strong>Materiales:</strong> Hormigón armado revestido con millones de piezas de piedra esteatita resistente a la intemperie.</li>
+                        <li><strong>Protección Eléctrica:</strong> Cuenta con un sistema integrado de pararrayos en cabeza y brazos.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0;"><a href="#inicio" style="color: #3D405B; text-decoration: none; font-weight: bold; font-size: 0.88rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 4 -->
+        <section id="sec-machu" style="background-color: #FFFFFF; border-top: 5px solid #E07A5F; border-left: 1px solid #F2CC8F; border-right: 1px solid #F2CC8F; border-bottom: 2px solid #81B29A; padding: 34px; margin-bottom: 36px;">
+            <p style="margin: 0 0 4px 0; color: #81B29A; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 04 / 07 &nbsp;•&nbsp; CUSCO, PERÚ</p>
+            <h2 style="color: #E07A5F; font-family: Georgia, serif; font-size: 2.2rem; margin: 0 0 20px 0;">Machu Picchu</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img src="machu_picchu.jpg" alt="Machu Picchu" style="width: 100%; border: 3px solid #F2CC8F;">
+                </div>
+                <div style="flex: 1.4; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">Construida a mediados del siglo XV bajo el gobierno inca de Pachacútec a 2,430 metros de altitud en los Andes peruanos, permaneció oculta durante siglos hasta su difusión internacional en 1911.</p>
+                    <h3 style="color: #3D405B; border-bottom: 2px solid #F2CC8F; padding-bottom: 6px; margin: 0 0 12px 0;">Ingeniería Inca</h3>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>Sillares Antisísmicos:</strong> Bloques de granito ensamblados sin mortero con precisión milimétrica.</li>
+                        <li style="margin-bottom: 8px;"><strong>Terrazas Agrícolas:</strong> Andenes escalonados que integraban cultivo y drenaje pluvial profundo.</li>
+                        <li><strong>El Intihuatana:</strong> Monolito tallado utilizado como reloj solar y observatorio de solsticios.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0;"><a href="#inicio" style="color: #3D405B; text-decoration: none; font-weight: bold; font-size: 0.88rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 5 -->
+        <section id="sec-muralla" style="background-color: #FFFFFF; border-top: 5px solid #E07A5F; border-left: 1px solid #F2CC8F; border-right: 1px solid #F2CC8F; border-bottom: 2px solid #81B29A; padding: 34px; margin-bottom: 36px;">
+            <p style="margin: 0 0 4px 0; color: #81B29A; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 05 / 07 &nbsp;•&nbsp; FRONTERA NORTE, CHINA</p>
+            <h2 style="color: #E07A5F; font-family: Georgia, serif; font-size: 2.2rem; margin: 0 0 20px 0;">La Gran Muralla China</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img src="muralla_china.jpg" alt="La Gran Muralla China" style="width: 100%; border: 3px solid #F2CC8F;">
+                </div>
+                <div style="flex: 1.4; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">El sistema de fortificaciones más extenso jamás construido, levantado entre el siglo V a.C. y el siglo XVI (especialmente bajo la dinastía Ming) para defender la frontera norte del Imperio Chino.</p>
+                    <h3 style="color: #3D405B; border-bottom: 2px solid #F2CC8F; padding-bottom: 6px; margin: 0 0 12px 0;">Una Estructura Insuperable</h3>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>Longitud Titánica:</strong> Más de 21,196 kilómetros atravesando desiertos, cordilleras y estepas.</li>
+                        <li style="margin-bottom: 8px;"><strong>Red de Comunicaciones:</strong> Miles de torres de vigilancia enlazadas mediante señales de humo y fuego.</li>
+                        <li><strong>Mortero de Arroz Glutinoso:</strong> Mezcla tradicional con cal que otorgó extraordinaria durabilidad estructural.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0;"><a href="#inicio" style="color: #3D405B; text-decoration: none; font-weight: bold; font-size: 0.88rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 6 -->
+        <section id="sec-petra" style="background-color: #FFFFFF; border-top: 5px solid #E07A5F; border-left: 1px solid #F2CC8F; border-right: 1px solid #F2CC8F; border-bottom: 2px solid #81B29A; padding: 34px; margin-bottom: 36px;">
+            <p style="margin: 0 0 4px 0; color: #81B29A; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 06 / 07 &nbsp;•&nbsp; VALLE DE ARAVÁ, JORDANIA</p>
+            <h2 style="color: #E07A5F; font-family: Georgia, serif; font-size: 2.2rem; margin: 0 0 20px 0;">Petra</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img src="petra_jordania.jpg" alt="Petra en Jordania" style="width: 100%; border: 3px solid #F2CC8F;">
+                </div>
+                <div style="flex: 1.4; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">Conocida como la "Ciudad Rosa" por la tonalidad de su piedra arenisca, fue la capital del reino nabateo y un próspero centro comercial en la ruta del incienso y las especias.</p>
+                    <h3 style="color: #3D405B; border-bottom: 2px solid #F2CC8F; padding-bottom: 6px; margin: 0 0 12px 0;">Misterios en la Roca</h3>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>El Tesoro (Al-Khazneh):</strong> Fachada de 40 metros tallada directamente en la roca de arriba hacia abajo.</li>
+                        <li style="margin-bottom: 8px;"><strong>El Siq:</strong> Cañón de acceso de 1.2 km flanqueado por paredes de hasta 80 metros de altura.</li>
+                        <li><strong>Ingeniería Hídrica:</strong> Red de presas, cisternas y canales que permitió vida urbana en pleno desierto.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0;"><a href="#inicio" style="color: #3D405B; text-decoration: none; font-weight: bold; font-size: 0.88rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 7 -->
+        <section id="sec-taj" style="background-color: #FFFFFF; border-top: 5px solid #E07A5F; border-left: 1px solid #F2CC8F; border-right: 1px solid #F2CC8F; border-bottom: 2px solid #81B29A; padding: 34px; margin-bottom: 20px;">
+            <p style="margin: 0 0 4px 0; color: #81B29A; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 07 / 07 &nbsp;•&nbsp; AGRA, INDIA</p>
+            <h2 style="color: #E07A5F; font-family: Georgia, serif; font-size: 2.2rem; margin: 0 0 20px 0;">Taj Mahal</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 260px;">
+                    <img src="taj_mahal.jpg" alt="Taj Mahal" style="width: 100%; border: 3px solid #F2CC8F;">
+                </div>
+                <div style="flex: 1.4; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">Edificado entre 1631 y 1654 en mármol blanco por orden del emperador mogol Shah Jahan en memoria de Mumtaz Mahal, es la máxima expresión de simetría de la arquitectura mogol.</p>
+                    <h3 style="color: #3D405B; border-bottom: 2px solid #F2CC8F; padding-bottom: 6px; margin: 0 0 12px 0;">Perfección y Simetría</h3>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>Simetría Absoluta:</strong> Todo el complejo arquitectónico y sus jardines responden a un diseño especular exacto.</li>
+                        <li style="margin-bottom: 8px;"><strong>Minaretes Inclinados:</strong> Sus 4 torres se inclinan levemente hacia afuera para proteger la cúpula ante sismos.</li>
+                        <li><strong>Pietra Dura:</strong> Caligrafía y motivos florales incrustados con jade, lapislázuli y turquesa en el mármol.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0;"><a href="#inicio" style="color: #3D405B; text-decoration: none; font-weight: bold; font-size: 0.88rem;">↑ Volver al índice</a></p>
+        </section>
+
+    </main>
+
+    <footer style="background-color: #3D405B; color: #F4F1DE; text-align: center; padding: 26px 20px; border-top: 4px solid #F2CC8F; font-size: 0.9rem;">
+        Patrimonio Mundial • Catálogo Estático HTML Corporativo (7 Secciones • 6 Colores)
+    </footer>
 
 </body>
 </html>

@@ -2,82 +2,100 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Investigación | Planetas Rocosos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto de Ciencias Planetarias | Planetas Rocosos</title>
 </head>
-<body style="background-color: #0B0C10; color: #C5C6C7; font-family: 'Segoe UI', sans-serif; margin: 0; line-height: 1.6;">
+<body id="inicio" style="background-color: #0B0C10; color: #EAECEE; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; line-height: 1.7;">
 
-    <div style="display: flex; min-height: 100vh; flex-wrap: wrap;">
+    <!-- Paleta estricta de 4 colores: #0B0C10 (Espacio), #1F2833 (Panel), #45A29E (Turquesa), #EAECEE (Texto Claro) -->
 
-        <div style="width: 25%; min-width: 220px; background-color: #1F2833; padding: 30px 20px; border-right: 3px solid #45A29E; box-sizing: border-box;">
-            <h2 style="color: #45A29E; text-align: center; font-family: Georgia, serif; margin-bottom: 40px;">Instituto de Ciencias Planetarias</h2>
-            
-            <button onclick="mostrarSeccion('sec-tierra')" style="background-color: #45A29E; color: #0B0C10; padding: 15px; margin-bottom: 15px; font-size: 1rem; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px;">1. La Tierra</button>
-            
-            <button onclick="mostrarSeccion('sec-vecinos')" style="background-color: #45A29E; color: #0B0C10; padding: 15px; margin-bottom: 15px; font-size: 1rem; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px;">2. Mercurio y Venus</button>
-            
-            <button onclick="mostrarSeccion('sec-marte')" style="background-color: #45A29E; color: #0B0C10; padding: 15px; font-size: 1rem; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px;">3. Marte</button>
-        </div>
-
-        <div style="width: 75%; padding: 40px 5%; box-sizing: border-box; background-color: #0B0C10;">
-            
-            <div id="sec-tierra" style="display: block;">
-                <h1 style="color: #45A29E; font-family: Georgia, serif; font-size: 2.5rem; border-bottom: 2px solid #1F2833; padding-bottom: 10px;">La Tierra: El Oasis de Vida</h1>
-                <div style="text-align: center; margin: 30px 0;">
-                    <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Est%C3%A1ndar/tierra.jpg" alt="La Tierra" style="width: 100%; max-width: 550px; border-radius: 12px; box-shadow: 0 10px 30px rgba(69, 162, 158, 0.3);">
-                </div>
-                <p style="font-size: 1.1rem; text-align: justify;">La Tierra es el único mundo conocido que alberga vida. Su atmósfera rica en oxígeno y sus vastos océanos permiten una biodiversidad única. Con un núcleo de hierro activo, genera un campo magnético que nos protege de la radiación solar letal.</p>
-                <div style="background-color: #1F2833; padding: 20px; border-radius: 8px; border-left: 5px solid #45A29E; margin-top: 20px;">
-                    <strong>Dato Académico:</strong> La inclinación de 23.5 grados de su eje es la responsable de la existencia de las estaciones del año.
-                </div>
-            </div>
-
-            <div id="sec-vecinos" style="display: none;">
-                <h1 style="color: #45A29E; font-family: Georgia, serif; font-size: 2.5rem; text-align: center;">Mundos de Extremos Caloríficos</h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 280px; background-color: #1F2833; padding: 20px; border-radius: 12px; text-align: center;">
-                        <h3 style="color: #45A29E;">Mercurio</h3>
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Est%C3%A1ndar/mercurio.jpg" alt="Mercurio" style="width: 100%; border-radius: 8px; margin-bottom: 15px;">
-                        <p style="font-size: 0.9rem; text-align: justify;">Es el planeta más pequeño y cercano al Sol. Carece de atmósfera, lo que provoca que su temperatura varíe entre -180°C en la noche y 430°C durante el día.</p>
-                    </div>
-                    <div style="flex: 1; min-width: 280px; background-color: #1F2833; padding: 20px; border-radius: 12px; text-align: center;">
-                        <h3 style="color: #45A29E;">Venus</h3>
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Est%C3%A1ndar/venus.jpeg" alt="Venus" style="width: 100%; border-radius: 8px; margin-bottom: 15px;">
-                        <p style="font-size: 0.9rem; text-align: justify;">El planeta más caliente del sistema debido a un efecto invernadero descontrolado. Su presión atmosférica es 90 veces superior a la de la Tierra.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-marte" style="display: none;">
-                <h1 style="color: #45A29E; font-family: Georgia, serif; font-size: 2.5rem;">Marte: El Horizonte Rojo</h1>
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <p style="font-size: 1.1rem; text-align: justify;">Conocido por su color rojizo debido al óxido de hierro. Marte posee el volcán más grande del sistema solar, el Monte Olimpo, y un cañón gigantesco llamado Valles Marineris. Es el foco principal de la búsqueda de vida pasada fuera de la Tierra.</p>
-                        <ul style="color: #45A29E; font-weight: bold;">
-                            <li>Gravedad: 38% de la terrestre</li>
-                            <li>Día marciano: 24.6 horas</li>
-                            <li>Lunas: Fobos y Deimos</li>
-                        </ul>
-                    </div>
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Est%C3%A1ndar/marte.jpg" alt="Marte" style="width: 100%; border-radius: 12px; border: 2px solid #45A29E;">
-                    </div>
-                </div>
-            </div>
-
-        </div>
+    <div style="background-color: #45A29E; color: #0B0C10; text-align: center; padding: 8px 16px; font-size: 0.82rem; font-weight: bold; letter-spacing: 1px;">
+        DEMO PAQUETE HTML ESTÁNDAR &nbsp;•&nbsp; 3 SECCIONES INTEGRADAS &nbsp;•&nbsp; 4 COLORES &nbsp;•&nbsp; HTML PURO (SIN CSS EXTERNO NI JS)
     </div>
 
-    <script>
-        function mostrarSeccion(id) {
-            // Ocultar todas
-            document.getElementById('sec-tierra').style.display = 'none';
-            document.getElementById('sec-vecinos').style.display = 'none';
-            document.getElementById('sec-marte').style.display = 'none';
-            
-            // Mostrar la elegida
-            document.getElementById(id).style.display = 'block';
-        }
-    </script>
+    <header style="background-color: #1F2833; border-bottom: 4px solid #45A29E; padding: 40px 20px; text-align: center;">
+        <p style="margin: 0 0 8px 0; color: #45A29E; font-size: 0.85rem; letter-spacing: 3px; font-weight: bold;">SISTEMA SOLAR INTERIOR</p>
+        <h1 style="margin: 0; font-family: Georgia, serif; font-size: 2.5rem; color: #EAECEE;">Instituto de Ciencias Planetarias</h1>
+        <p style="margin: 12px auto 26px auto; max-width: 680px; color: #EAECEE; font-size: 1rem;">Archivo estático comparativo de los planetas rocosos del sistema solar interior.</p>
+
+        <!-- Índice de navegación HTML puro por anclas (3 secciones, sin JavaScript) -->
+        <nav style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;">
+            <a href="#sec-tierra" style="background-color: #45A29E; color: #0B0C10; text-decoration: none; padding: 12px 22px; font-weight: bold; border-radius: 4px;">1. La Tierra</a>
+            <a href="#sec-vecinos" style="background-color: #45A29E; color: #0B0C10; text-decoration: none; padding: 12px 22px; font-weight: bold; border-radius: 4px;">2. Mercurio y Venus</a>
+            <a href="#sec-marte" style="background-color: #45A29E; color: #0B0C10; text-decoration: none; padding: 12px 22px; font-weight: bold; border-radius: 4px;">3. Marte</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1000px; margin: 0 auto; padding: 40px 20px;">
+
+        <!-- SECCIÓN 1: LA TIERRA -->
+        <section id="sec-tierra" style="background-color: #1F2833; border: 1px solid #45A29E; border-top: 5px solid #45A29E; padding: 36px; margin-bottom: 40px;">
+            <p style="margin: 0 0 6px 0; color: #45A29E; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 01 / 03</p>
+            <h2 style="color: #EAECEE; font-family: Georgia, serif; font-size: 2.1rem; margin: 0 0 22px 0; border-bottom: 1px solid #45A29E; padding-bottom: 10px;">La Tierra: El Oasis de Vida</h2>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center;">
+                <div style="flex: 1; min-width: 260px; text-align: center;">
+                    <img src="tierra.jpg" alt="Planeta Tierra" style="width: 100%; max-width: 440px; border: 2px solid #45A29E;">
+                </div>
+                <div style="flex: 1.2; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 16px 0;">La Tierra es el único mundo conocido que alberga vida. Su atmósfera rica en oxígeno y nitrógeno, junto con sus vastos océanos líquidos, permiten una biodiversidad única. Su núcleo de hierro activo genera un campo magnético protector frente a la radiación solar.</p>
+                    <table width="100%" cellpadding="9" cellspacing="0" style="border-collapse: collapse; background-color: #0B0C10; border: 1px solid #45A29E; font-size: 0.92rem;">
+                        <tr><td style="border-bottom: 1px solid #1F2833; color: #45A29E;"><strong>Diámetro Ecuatorial:</strong></td><td style="border-bottom: 1px solid #1F2833;">12,742 km</td></tr>
+                        <tr><td style="border-bottom: 1px solid #1F2833; color: #45A29E;"><strong>Inclinación Axial:</strong></td><td style="border-bottom: 1px solid #1F2833;">23.5° (origen de las estaciones)</td></tr>
+                        <tr><td style="color: #45A29E;"><strong>Satélite Natural:</strong></td><td>1 (La Luna)</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 22px 0 0 0;"><a href="#inicio" style="color: #45A29E; text-decoration: none; font-weight: bold; font-size: 0.9rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 2: MERCURIO Y VENUS -->
+        <section id="sec-vecinos" style="background-color: #1F2833; border: 1px solid #45A29E; border-top: 5px solid #45A29E; padding: 36px; margin-bottom: 40px;">
+            <p style="margin: 0 0 6px 0; color: #45A29E; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 02 / 03</p>
+            <h2 style="color: #EAECEE; font-family: Georgia, serif; font-size: 2.1rem; margin: 0 0 25px 0; border-bottom: 1px solid #45A29E; padding-bottom: 10px;">Mundos de Extremos Caloríficos</h2>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 25px;">
+                <div style="flex: 1; min-width: 280px; background-color: #0B0C10; padding: 24px; border: 1px solid #45A29E;">
+                    <h3 style="color: #45A29E; font-family: Georgia, serif; margin: 0 0 14px 0; text-align: center;">Mercurio</h3>
+                    <img src="mercurio.jpg" alt="Planeta Mercurio" style="width: 100%; height: 220px; object-fit: cover; border: 1px solid #45A29E; margin-bottom: 14px;">
+                    <p style="font-size: 0.95rem; text-align: justify; margin: 0;">Es el planeta más pequeño y cercano al Sol. Carece de atmósfera densa, lo que provoca variaciones térmicas extremas entre -180 °C durante la noche y 430 °C en la cara diurna.</p>
+                </div>
+
+                <div style="flex: 1; min-width: 280px; background-color: #0B0C10; padding: 24px; border: 1px solid #45A29E;">
+                    <h3 style="color: #45A29E; font-family: Georgia, serif; margin: 0 0 14px 0; text-align: center;">Venus</h3>
+                    <img src="venus.jpeg" alt="Planeta Venus" style="width: 100%; height: 220px; object-fit: cover; border: 1px solid #45A29E; margin-bottom: 14px;">
+                    <p style="font-size: 0.95rem; text-align: justify; margin: 0;">El planeta más caliente del sistema solar debido a un efecto invernadero descontrolado. Su atmósfera de dióxido de carbono ejerce una presión 90 veces superior a la terrestre.</p>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 22px 0 0 0;"><a href="#inicio" style="color: #45A29E; text-decoration: none; font-weight: bold; font-size: 0.9rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 3: MARTE -->
+        <section id="sec-marte" style="background-color: #1F2833; border: 1px solid #45A29E; border-top: 5px solid #45A29E; padding: 36px; margin-bottom: 20px;">
+            <p style="margin: 0 0 6px 0; color: #45A29E; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 03 / 03</p>
+            <h2 style="color: #EAECEE; font-family: Georgia, serif; font-size: 2.1rem; margin: 0 0 22px 0; border-bottom: 1px solid #45A29E; padding-bottom: 10px;">Marte: El Horizonte Rojo</h2>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center;">
+                <div style="flex: 1.2; min-width: 280px;">
+                    <p style="text-align: justify; margin: 0 0 18px 0;">Conocido por su tonalidad rojiza causada por el óxido de hierro en su superficie. Marte alberga el volcán más alto del sistema solar (Monte Olimpo) y el cañón Valles Marineris, siendo el principal objetivo de la exploración astrobiológica.</p>
+                    <ul style="padding-left: 20px; margin: 0; color: #EAECEE;">
+                        <li style="margin-bottom: 8px;"><strong style="color: #45A29E;">Gravedad superficial:</strong> 38% de la terrestre</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #45A29E;">Duración del día (sol):</strong> 24.6 horas</li>
+                        <li><strong style="color: #45A29E;">Satélites naturales:</strong> Fobos y Deimos</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 260px; text-align: center;">
+                    <img src="marte.jpg" alt="Planeta Marte" style="width: 100%; max-width: 420px; border: 2px solid #45A29E;">
+                </div>
+            </div>
+            <p style="text-align: right; margin: 22px 0 0 0;"><a href="#inicio" style="color: #45A29E; text-decoration: none; font-weight: bold; font-size: 0.9rem;">↑ Volver al índice</a></p>
+        </section>
+
+    </main>
+
+    <footer style="background-color: #1F2833; border-top: 3px solid #45A29E; text-align: center; padding: 24px 20px; color: #EAECEE; font-size: 0.88rem;">
+        Instituto de Ciencias Planetarias • Archivo Estático HTML Estándar (3 Secciones • 4 Colores)
+    </footer>
+
 </body>
 </html>

@@ -2,319 +2,250 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Zodiaco Astral | Guía Extendida</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zodiaco Astral | Guía Extendida (11 Secciones)</title>
 </head>
-<body style="background-color: #0B0D17; color: #F0EAD6; font-family: 'Georgia', serif; margin: 0; line-height: 1.6;">
+<body id="inicio" style="background-color: #0B0D17; color: #F0EAD6; font-family: Georgia, serif; margin: 0; padding: 0; line-height: 1.7;">
 
-    <div style="display: flex; min-height: 100vh; flex-wrap: wrap;">
+    <!-- Paleta estricta de 8 colores:
+         1. #0B0D17 (Noche)     2. #1A1C2C (Índigo)    3. #D4AF37 (Oro)        4. #E94560 (Fuego)
+         5. #4ECCA3 (Tierra)    6. #64B5F6 (Aire)      7. #B39DDB (Agua)       8. #F0EAD6 (Pergamino) -->
 
-        <div style="width: 25%; min-width: 240px; background-color: #1A1C2C; padding: 30px 20px; border-right: 4px solid #D4AF37; box-sizing: border-box; height: 100vh; overflow-y: auto; position: sticky; top: 0;">
-            <h2 style="color: #D4AF37; text-align: center; margin-top: 0; font-size: 1.8rem; letter-spacing: 2px; text-transform: uppercase;">Zodiaco</h2>
-            <p style="color: #C0C0C0; text-align: center; font-size: 0.85rem; font-style: italic; margin-bottom: 30px; border-bottom: 1px solid #4A4E69; padding-bottom: 15px;">La rueda astrológica</p>
-            
-            <button onclick="cambiarSigno('sec-aries')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♈ Aries</button>
-            <button onclick="cambiarSigno('sec-tauro')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♉ Tauro</button>
-            <button onclick="cambiarSigno('sec-geminis')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♊ Géminis</button>
-            <button onclick="cambiarSigno('sec-cancer')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♋ Cáncer</button>
-            <button onclick="cambiarSigno('sec-leo')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♌ Leo</button>
-            <button onclick="cambiarSigno('sec-virgo')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♍ Virgo</button>
-            <button onclick="cambiarSigno('sec-libra')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♎ Libra</button>
-            <button onclick="cambiarSigno('sec-escorpio')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♏ Escorpio</button>
-            <button onclick="cambiarSigno('sec-sagitario')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♐ Sagitario</button>
-            <button onclick="cambiarSigno('sec-capricornio')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♑ Capricornio</button>
-            <button onclick="cambiarSigno('sec-acuario')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; margin-bottom: 8px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♒ Acuario</button>
-            <button onclick="cambiarSigno('sec-piscis')" style="background-color: #D4AF37; color: #0B0D17; padding: 12px; font-weight: bold; border: none; cursor: pointer; text-align: left; width: 100%; border-radius: 4px; font-size: 1rem;">♓ Piscis</button>
-        </div>
-
-        <div style="width: 75%; padding: 40px 5%; box-sizing: border-box;">
-
-            <div id="sec-aries" style="display: block;">
-                <h1 style="color: #E94560; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Aries <span style="font-size: 1.5rem; color: #C0C0C0;">(21 Mar - 19 Abr)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/aries.jpg" alt="Aries" style="width: 100%; border-radius: 12px; border: 3px solid #E94560; box-shadow: 0 0 20px rgba(233, 69, 96, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Fuego | <strong>Planeta:</strong> Marte | <strong>Piedra:</strong> Diamante</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Aries es el primer signo del zodiaco, marcando el inicio del año astrológico. Su presencia casi siempre indica el comienzo de algo energético y turbulento. Están continuamente buscando dinamismo, velocidad y competencia.</p>
-                        <h4 style="color: #4ECCA3; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Valiente, determinado, seguro, entusiasta, optimista y apasionado.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Impaciente, temperamental, temperamento corto, impulsivo y agresivo.</li>
-                            <li>Aries gobierna la cabeza y lidera con ella, caminando literalmente hacia lo desconocido. Poseen una energía juvenil sin importar su edad.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-tauro" style="display: none;">
-                <h1 style="color: #4ECCA3; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Tauro <span style="font-size: 1.5rem; color: #C0C0C0;">(20 Abr - 20 May)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/tauro.jpg" alt="Tauro" style="width: 100%; border-radius: 12px; border: 3px solid #4ECCA3; box-shadow: 0 0 20px rgba(78, 204, 163, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Tierra | <strong>Planeta:</strong> Venus | <strong>Piedra:</strong> Esmeralda</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Regido por el planeta del amor, la atracción y la belleza. Práctico y bien fundamentado, Tauro es el signo que cosecha los frutos del trabajo. Sienten la necesidad de estar rodeados de amor, belleza y el mundo material.</p>
-                        <h4 style="color: #D4AF37; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Confiable, paciente, práctico, devoto, responsable, estable.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Terco, posesivo, intransigente, materialista.</li>
-                            <li>Es un signo que se toma su tiempo, pero una vez que toma una decisión o se compromete, es casi imposible hacerle cambiar de rumbo.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-geminis" style="display: none;">
-                <h1 style="color: #D4AF37; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Géminis <span style="font-size: 1.5rem; color: #C0C0C0;">(21 May - 20 Jun)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/geminis.jpg" alt="Géminis" style="width: 100%; border-radius: 12px; border: 3px solid #D4AF37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #4ECCA3; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #4ECCA3;"><strong>Elemento:</strong> Aire | <strong>Planeta:</strong> Mercurio | <strong>Piedra:</strong> Ágata</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Representa dos personalidades diferentes en una y nunca estarás seguro de a cuál te enfrentarás. Son sociables, comunicativos y están listos para la diversión, con una tendencia a volverse serios repentinamente.</p>
-                        <h4 style="color: #E94560; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Gentil, afectuoso, curioso, adaptable, capaz de aprender rápidamente.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Nervioso, inconsistente, indeciso, superficial.</li>
-                            <li>Tienen la sensación de que a su vida le falta la otra mitad, por lo que siempre están buscando nuevos amigos, mentores y colegas.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-cancer" style="display: none;">
-                <h1 style="color: #C0C0C0; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Cáncer <span style="font-size: 1.5rem; color: #D4AF37;">(21 Jun - 22 Jul)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/cancer.jpg" alt="Cáncer" style="width: 100%; border-radius: 12px; border: 3px solid #C0C0C0; box-shadow: 0 0 20px rgba(192, 192, 192, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Agua | <strong>Planeta:</strong> La Luna | <strong>Piedra:</strong> Perla / Rubí</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Profundamente intuitivo y sentimental, Cáncer puede ser uno de los signos más difíciles de conocer. Son muy emocionales y sensibles, y se preocupan profundamente por los asuntos familiares y el hogar.</p>
-                        <h4 style="color: #4ECCA3; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Tenaz, altamente imaginativo, leal, emocional, simpático, persuasivo.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Malhumorado, pesimista, suspicaz, manipulador, inseguro.</li>
-                            <li>Tienen un duro caparazón exterior (como el cangrejo que los representa) que esconde un interior extremadamente suave y vulnerable.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-leo" style="display: none;">
-                <h1 style="color: #E94560; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Leo <span style="font-size: 1.5rem; color: #C0C0C0;">(23 Jul - 22 Ago)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/leo.jpg" alt="Leo" style="width: 100%; border-radius: 12px; border: 3px solid #E94560; box-shadow: 0 0 20px rgba(233, 69, 96, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Fuego | <strong>Planeta:</strong> El Sol | <strong>Piedra:</strong> Peridoto</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Las personas nacidas bajo el signo de Leo son líderes natos. Son dramáticos, creativos, seguros de sí mismos y extremadamente difíciles de resistir, capaces de lograr todo lo que se proponen.</p>
-                        <h4 style="color: #D4AF37; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Creativo, apasionado, generoso, de buen corazón, alegre, humorístico.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Arrogante, terco, egocéntrico, perezoso, inflexible.</li>
-                            <li>Tienen una "realeza" intrínseca que a veces puede parecer altanería, pero su lealtad hacia su manada es absoluta e inquebrantable.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-virgo" style="display: none;">
-                <h1 style="color: #4ECCA3; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Virgo <span style="font-size: 1.5rem; color: #C0C0C0;">(23 Ago - 22 Sep)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/virgo.jpg" alt="Virgo" style="width: 100%; border-radius: 12px; border: 3px solid #4ECCA3; box-shadow: 0 0 20px rgba(78, 204, 163, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Tierra | <strong>Planeta:</strong> Mercurio | <strong>Piedra:</strong> Zafiro</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Los Virgo siempre prestan atención a los detalles más pequeños. Su profundo sentido de la humanidad los hace uno de los signos más cuidadosos, teniendo un enfoque metódico para la vida que asegura que nada quede al azar.</p>
-                        <h4 style="color: #4ECCA3; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Leal, analítico, amable, trabajador, práctico.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Timidez, preocupación excesiva, overly critical of self and others.</li>
-                            <li>A menudo prefieren servir de manera silenciosa antes que estar en el escenario principal, encontrando satisfacción en el orden y la eficiencia.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-libra" style="display: none;">
-                <h1 style="color: #D4AF37; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Libra <span style="font-size: 1.5rem; color: #C0C0C0;">(23 Sep - 22 Oct)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/libra.jpg" alt="Libra" style="width: 100%; border-radius: 12px; border: 3px solid #D4AF37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #4ECCA3; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #4ECCA3;"><strong>Elemento:</strong> Aire | <strong>Planeta:</strong> Venus | <strong>Piedra:</strong> Ópalo</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Son pacíficos, justos y odian estar solos. La asociación es muy importante para ellos. Estar representados por las balanzas refleja su fascinación por el equilibrio y la simetría; están en una constante búsqueda de la justicia y la igualdad.</p>
-                        <h4 style="color: #E94560; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Cooperativo, diplomático, gracioso, justo, social.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Indeciso, evita confrontaciones, guarda rencores, auto-compasivo.</li>
-                            <li>Tienen una aguda apreciación por el arte, la belleza y la intelectualidad, buscando constantemente rodearse de estética refinada.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-escorpio" style="display: none;">
-                <h1 style="color: #E94560; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Escorpio <span style="font-size: 1.5rem; color: #C0C0C0;">(23 Oct - 21 Nov)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/scorpio.jpg" alt="Escorpio" style="width: 100%; border-radius: 12px; border: 3px solid #E94560; box-shadow: 0 0 20px rgba(233, 69, 96, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Agua | <strong>Planetas:</strong> Plutón y Marte | <strong>Piedra:</strong> Topacio</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Son personas apasionadas y asertivas. Tienen gran determinación y foco, raras veces perdiendo de vista lo que quieren. Viven para experimentar y expresar emociones, siendo excelentes líderes por su ingenio y dedicación.</p>
-                        <h4 style="color: #4ECCA3; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Ingenioso, valiente, apasionado, testarudo, un verdadero amigo.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Desconfiado, celoso, reservado, violento (reactivo).</li>
-                            <li>Es el signo de las transformaciones profundas; poseen la rara habilidad de renacer de sus propias cenizas como el Ave Fénix.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-sagitario" style="display: none;">
-                <h1 style="color: #D4AF37; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Sagitario <span style="font-size: 1.5rem; color: #C0C0C0;">(22 Nov - 21 Dic)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/sagitario.jpg" alt="Sagitario" style="width: 100%; border-radius: 12px; border: 3px solid #D4AF37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #E94560; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #E94560;"><strong>Elemento:</strong> Fuego | <strong>Planeta:</strong> Júpiter | <strong>Piedra:</strong> Turquesa</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">El viajero empedernido del zodiaco. De mente abierta y filosófica, los Sagitario están motivados a vagar por el mundo en busca del sentido de la vida. Extrovertidos, optimistas y entusiastas, les gustan los cambios.</p>
-                        <h4 style="color: #4ECCA3; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Generoso, idealista, gran sentido del humor.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Promete más de lo que puede entregar, muy impaciente, dirá cualquier cosa sin diplomacia.</li>
-                            <li>Su mayor miedo es la claustrofobia mental y física; necesitan libertad absoluta para florecer.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-capricornio" style="display: none;">
-                <h1 style="color: #4ECCA3; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Capricornio <span style="font-size: 1.5rem; color: #C0C0C0;">(22 Dic - 19 Ene)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/capricornio.png" alt="Capricornio" style="width: 100%; border-radius: 12px; border: 3px solid #4ECCA3; box-shadow: 0 0 20px rgba(78, 204, 163, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Tierra | <strong>Planeta:</strong> Saturno | <strong>Piedra:</strong> Granate</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Representan el tiempo y la responsabilidad. Sus representantes son tradicionales y a menudo muy serios por naturaleza. Tienen un estado de independencia que les permite progresos significativos tanto a nivel personal como en los negocios.</p>
-                        <h4 style="color: #D4AF37; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Responsable, disciplinado, con autocontrol, buenos gestores.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Sabelotodo, implacable, condescendiente, esperando lo peor.</li>
-                            <li>Tienen una gran resistencia. Son como la cabra montesa que no se rinde hasta llegar a la cima más alta, sin importar el tiempo que tome.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-acuario" style="display: none;">
-                <h1 style="color: #D4AF37; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Acuario <span style="font-size: 1.5rem; color: #C0C0C0;">(20 Ene - 18 Feb)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/acuario.jpg" alt="Acuario" style="width: 100%; border-radius: 12px; border: 3px solid #D4AF37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #4ECCA3; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #4ECCA3;"><strong>Elemento:</strong> Aire | <strong>Planetas:</strong> Urano y Saturno | <strong>Piedra:</strong> Amatista</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Son pensadores profundos e intelectualmente independientes. Tienen fama de ser fríos, pero en realidad ven el mundo sin prejuicios, lo que los hace ideales para resolver problemas. Ven el mundo lleno de posibilidades.</p>
-                        <h4 style="color: #E94560; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Progresista, original, independiente, humanitario.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Huye de la expresión emocional, temperamental, intransigente, distante.</li>
-                            <li>Es el signo de los inventores y revolucionarios, siempre un paso adelante en el futuro, preocupándose genuinamente por la humanidad.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="sec-piscis" style="display: none;">
-                <h1 style="color: #C0C0C0; font-size: 3rem; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #4A4E69; padding-bottom: 10px;">Piscis <span style="font-size: 1.5rem; color: #D4AF37;">(19 Feb - 20 Mar)</span></h1>
-                
-                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <img src="https://raw.githubusercontent.com/luisarmandoramirezcardenas6023-ux/Trabajo/main/HTML%20Extendido/piscis.png" alt="Piscis" style="width: 100%; border-radius: 12px; border: 3px solid #C0C0C0; box-shadow: 0 0 20px rgba(192, 192, 192, 0.2);">
-                    </div>
-                    <div style="flex: 1.5; min-width: 300px;">
-                        <div style="background-color: #1A1C2C; padding: 20px; border-radius: 8px; border-left: 5px solid #D4AF37; margin-bottom: 20px;">
-                            <p style="margin: 0; color: #D4AF37;"><strong>Elemento:</strong> Agua | <strong>Planetas:</strong> Neptuno y Júpiter | <strong>Piedra:</strong> Aguamarina</p>
-                        </div>
-                        <p style="text-align: justify; font-size: 1.1rem;">Muy amigables y compasivos. Son conocidos por su inmensa empatía y su capacidad expresiva y emocional. Como es el último signo del zodiaco, se dice que Piscis ha absorbido las lecciones, alegrías y dolores de todos los demás signos.</p>
-                        <h4 style="color: #4ECCA3; font-size: 1.2rem;">Perfil Psicológico</h4>
-                        <ul style="color: #C0C0C0;">
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Fortalezas:</strong> Compasivo, artístico, intuitivo, sabio, musical.</li>
-                            <li style="margin-bottom: 8px;"><strong style="color: #F0EAD6;">Debilidades:</strong> Miedoso, demasiado confiado, triste, deseo de escapar de la realidad.</li>
-                            <li>Tienen una profunda conexión con la música y las artes, utilizándolas como un vehículo para canalizar su rico mundo interior.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+    <div style="background-color: #D4AF37; color: #0B0D17; text-align: center; padding: 8px 16px; font-family: 'Segoe UI', sans-serif; font-size: 0.82rem; font-weight: bold; letter-spacing: 1px;">
+        DEMO PAQUETE HTML EXTENDIDO &nbsp;•&nbsp; 11 SECCIONES INTEGRADAS &nbsp;•&nbsp; 8 COLORES &nbsp;•&nbsp; HTML PURO (SIN CSS EXTERNO NI JS)
     </div>
 
-    <script>
-        function cambiarSigno(idSeccion) {
-            // Lista de las 12 secciones
-            const secciones = [
-                'sec-aries', 'sec-tauro', 'sec-geminis', 'sec-cancer', 
-                'sec-leo', 'sec-virgo', 'sec-libra', 'sec-escorpio', 
-                'sec-sagitario', 'sec-capricornio', 'sec-acuario', 'sec-piscis'
-            ];
-            
-            // Ocultar todas
-            secciones.forEach(id => {
-                document.getElementById(id).style.display = 'none';
-            });
-            
-            // Mostrar la seleccionada
-            document.getElementById(idSeccion).style.display = 'block';
-            
-            // Volver arriba de la página suavemente
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+    <header style="background-color: #1A1C2C; border-bottom: 4px solid #D4AF37; padding: 44px 20px; text-align: center;">
+        <p style="margin: 0 0 8px 0; color: #D4AF37; font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; letter-spacing: 3px; font-weight: bold;">RUEDA ASTROLÓGICA COMPLETA</p>
+        <h1 style="margin: 0; font-size: 2.8rem; color: #F0EAD6; letter-spacing: 2px;">Zodiaco Astral</h1>
+        <p style="margin: 10px auto 28px auto; max-width: 720px; color: #F0EAD6; font-family: 'Segoe UI', sans-serif; font-size: 0.98rem;">Guía estática de 11 secciones con índice directo por anclas HTML y codificación por los cuatro elementos.</p>
+
+        <!-- Índice HTML puro hacia las 11 secciones -->
+        <nav style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; max-width: 1050px; margin: 0 auto; font-family: 'Segoe UI', sans-serif;">
+            <a href="#sec-1" style="background-color: #0B0D17; color: #E94560; border: 1px solid #E94560; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">1. Aries</a>
+            <a href="#sec-2" style="background-color: #0B0D17; color: #4ECCA3; border: 1px solid #4ECCA3; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">2. Tauro</a>
+            <a href="#sec-3" style="background-color: #0B0D17; color: #64B5F6; border: 1px solid #64B5F6; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">3. Géminis</a>
+            <a href="#sec-4" style="background-color: #0B0D17; color: #B39DDB; border: 1px solid #B39DDB; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">4. Cáncer</a>
+            <a href="#sec-5" style="background-color: #0B0D17; color: #E94560; border: 1px solid #E94560; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">5. Leo</a>
+            <a href="#sec-6" style="background-color: #0B0D17; color: #4ECCA3; border: 1px solid #4ECCA3; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">6. Virgo</a>
+            <a href="#sec-7" style="background-color: #0B0D17; color: #64B5F6; border: 1px solid #64B5F6; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">7. Libra</a>
+            <a href="#sec-8" style="background-color: #0B0D17; color: #B39DDB; border: 1px solid #B39DDB; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">8. Escorpio</a>
+            <a href="#sec-9" style="background-color: #0B0D17; color: #E94560; border: 1px solid #E94560; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">9. Sagitario</a>
+            <a href="#sec-10" style="background-color: #0B0D17; color: #4ECCA3; border: 1px solid #4ECCA3; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">10. Capricornio</a>
+            <a href="#sec-11" style="background-color: #0B0D17; color: #D4AF37; border: 1px solid #D4AF37; text-decoration: none; padding: 8px 14px; font-weight: bold; font-size: 0.88rem;">11. Acuario y Piscis</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1040px; margin: 0 auto; padding: 40px 20px;">
+
+        <!-- SECCIÓN 1: ARIES -->
+        <section id="sec-1" style="background-color: #1A1C2C; border: 1px solid #E94560; border-left: 6px solid #E94560; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #E94560; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 01 / 11 • ELEMENTO FUEGO</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♈ Aries <span style="font-size: 1.05rem; color: #D4AF37;">(21 Mar – 19 Abr)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="aries.jpg" alt="Aries" style="width: 100%; border: 2px solid #E94560;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planeta:</strong> Marte &nbsp;|&nbsp; <strong>Piedra:</strong> Diamante</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Primer signo del zodiaco, marca el inicio del año astrológico. Su presencia representa energía, dinamismo, iniciativa y espíritu competitivo.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Valiente, determinado, entusiasta, seguro y apasionado.</li>
+                        <li><strong>Retos:</strong> Impaciente, impulsivo y temperamental.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 2: TAURO -->
+        <section id="sec-2" style="background-color: #1A1C2C; border: 1px solid #4ECCA3; border-left: 6px solid #4ECCA3; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #4ECCA3; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 02 / 11 • ELEMENTO TIERRA</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♉ Tauro <span style="font-size: 1.05rem; color: #D4AF37;">(20 Abr – 20 May)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="tauro.jpg" alt="Tauro" style="width: 100%; border: 2px solid #4ECCA3;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planeta:</strong> Venus &nbsp;|&nbsp; <strong>Piedra:</strong> Esmeralda</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Práctico y bien fundamentado, Tauro cosecha los frutos del trabajo constante y valora la estabilidad, el arte y el confort duradero.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Confiable, paciente, práctico, devoto y estable.</li>
+                        <li><strong>Retos:</strong> Obstinado, posesivo e intransigente.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 3: GÉMINIS -->
+        <section id="sec-3" style="background-color: #1A1C2C; border: 1px solid #64B5F6; border-left: 6px solid #64B5F6; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #64B5F6; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 03 / 11 • ELEMENTO AIRE</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♊ Géminis <span style="font-size: 1.05rem; color: #D4AF37;">(21 May – 20 Jun)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="geminis.jpg" alt="Géminis" style="width: 100%; border: 2px solid #64B5F6;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planeta:</strong> Mercurio &nbsp;|&nbsp; <strong>Piedra:</strong> Ágata</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Simboliza dualidad, agilidad mental y versatilidad comunicativa. Curioso por naturaleza, disfruta el intercambio intelectual y los retos nuevos.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Comunicativo, adaptable, ingenioso y rápido para aprender.</li>
+                        <li><strong>Retos:</strong> Inquieto, indeciso e inconsistente.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 4: CÁNCER -->
+        <section id="sec-4" style="background-color: #1A1C2C; border: 1px solid #B39DDB; border-left: 6px solid #B39DDB; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #B39DDB; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 04 / 11 • ELEMENTO AGUA</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♋ Cáncer <span style="font-size: 1.05rem; color: #D4AF37;">(21 Jun – 22 Jul)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="cancer.jpg" alt="Cáncer" style="width: 100%; border: 2px solid #B39DDB;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Astro Regente:</strong> La Luna &nbsp;|&nbsp; <strong>Piedra:</strong> Perla / Rubí</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Profundamente intuitivo y protector, Cáncer valora la familia, los vínculos leales y la memoria emocional detrás de una coraza reservada.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Tenaz, imaginativo, empático, leal y persuasivo.</li>
+                        <li><strong>Retos:</strong> Cambiante, desconfiado y sobreprotector.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 5: LEO -->
+        <section id="sec-5" style="background-color: #1A1C2C; border: 1px solid #E94560; border-left: 6px solid #E94560; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #E94560; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 05 / 11 • ELEMENTO FUEGO</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♌ Leo <span style="font-size: 1.05rem; color: #D4AF37;">(23 Jul – 22 Ago)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="leo.jpg" alt="Leo" style="width: 100%; border: 2px solid #E94560;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Astro Regente:</strong> El Sol &nbsp;|&nbsp; <strong>Piedra:</strong> Peridoto</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Líderes natos, creativos y generosos. Irradian seguridad y convicción, manteniendo una lealtad inquebrantable hacia su círculo cercano.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Creativo, generoso, carismático y optimista.</li>
+                        <li><strong>Retos:</strong> Orgulloso, terco e inflexible.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 6: VIRGO -->
+        <section id="sec-6" style="background-color: #1A1C2C; border: 1px solid #4ECCA3; border-left: 6px solid #4ECCA3; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #4ECCA3; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 06 / 11 • ELEMENTO TIERRA</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♍ Virgo <span style="font-size: 1.05rem; color: #D4AF37;">(23 Ago – 22 Sep)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="virgo.jpg" alt="Virgo" style="width: 100%; border: 2px solid #4ECCA3;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planeta:</strong> Mercurio &nbsp;|&nbsp; <strong>Piedra:</strong> Zafiro</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Atento a los detalles más precisos, aborda la vida de forma metódica y analítica, encontrando satisfacción en el orden, la eficiencia y el servicio útil.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Analítico, leal, trabajador, práctico y ordenado.</li>
+                        <li><strong>Retos:</strong> Preocupación excesiva y autoexigencia crítica.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 7: LIBRA -->
+        <section id="sec-7" style="background-color: #1A1C2C; border: 1px solid #64B5F6; border-left: 6px solid #64B5F6; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #64B5F6; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 07 / 11 • ELEMENTO AIRE</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♎ Libra <span style="font-size: 1.05rem; color: #D4AF37;">(23 Sep – 22 Oct)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="libra.jpg" alt="Libra" style="width: 100%; border: 2px solid #64B5F6;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planeta:</strong> Venus &nbsp;|&nbsp; <strong>Piedra:</strong> Ópalo</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Representado por la balanza, busca armonía, simetría, justicia y cooperación, con una sensibilidad destacada hacia el arte y la estética.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Diplomático, justo, cooperativo y sociable.</li>
+                        <li><strong>Retos:</strong> Indecisión y evasión del conflicto directo.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 8: ESCORPIO -->
+        <section id="sec-8" style="background-color: #1A1C2C; border: 1px solid #B39DDB; border-left: 6px solid #B39DDB; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #B39DDB; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 08 / 11 • ELEMENTO AGUA</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♏ Escorpio <span style="font-size: 1.05rem; color: #D4AF37;">(23 Oct – 21 Nov)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="scorpio.jpg" alt="Escorpio" style="width: 100%; border: 2px solid #B39DDB;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planetas:</strong> Plutón y Marte &nbsp;|&nbsp; <strong>Piedra:</strong> Topacio</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Intenso, estratégico y asertivo. Escorpio simboliza la transformación profunda y la determinación inquebrantable frente a los desafíos.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Ingenioso, valiente, apasionado y leal.</li>
+                        <li><strong>Retos:</strong> Reservado, desconfiado y reactivo.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 9: SAGITARIO -->
+        <section id="sec-9" style="background-color: #1A1C2C; border: 1px solid #E94560; border-left: 6px solid #E94560; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #E94560; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 09 / 11 • ELEMENTO FUEGO</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♐ Sagitario <span style="font-size: 1.05rem; color: #D4AF37;">(22 Nov – 21 Dic)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="sagitario.jpg" alt="Sagitario" style="width: 100%; border: 2px solid #E94560;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planeta:</strong> Júpiter &nbsp;|&nbsp; <strong>Piedra:</strong> Turquesa</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">El viajero filosófico del zodiaco. Optimista, abierto al cambio y motivado por la exploración intelectual, cultural y geográfica.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Generoso, idealista, optimista y con gran humor.</li>
+                        <li><strong>Retos:</strong> Impaciencia y franqueza poco diplomática.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 10: CAPRICORNIO -->
+        <section id="sec-10" style="background-color: #1A1C2C; border: 1px solid #4ECCA3; border-left: 6px solid #4ECCA3; padding: 32px; margin-bottom: 30px;">
+            <p style="margin: 0 0 4px 0; color: #4ECCA3; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 10 / 11 • ELEMENTO TIERRA</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 18px 0;">♑ Capricornio <span style="font-size: 1.05rem; color: #D4AF37;">(22 Dic – 19 Ene)</span></h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center;">
+                <div style="flex: 0.9; min-width: 240px;"><img src="capricornio.png" alt="Capricornio" style="width: 100%; border: 2px solid #4ECCA3;"></div>
+                <div style="flex: 1.5; min-width: 280px; font-family: 'Segoe UI', sans-serif;">
+                    <p style="background-color: #0B0D17; padding: 12px 16px; border-left: 4px solid #D4AF37; margin: 0 0 14px 0; color: #D4AF37;"><strong>Planeta:</strong> Saturno &nbsp;|&nbsp; <strong>Piedra:</strong> Granate</p>
+                    <p style="text-align: justify; margin: 0 0 12px 0;">Encarna la disciplina, la estrategia a largo plazo y el sentido de responsabilidad, escalando con paciencia hacia objetivos ambiciosos.</p>
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>Fortalezas:</strong> Disciplinado, responsable, autocontrol y liderazgo gestor.</li>
+                        <li><strong>Retos:</strong> Rigidez y tendencia al pesimismo.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 16px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+        <!-- SECCIÓN 11: CIERRE DE LA RUEDA (ACUARIO Y PISCIS) -->
+        <section id="sec-11" style="background-color: #1A1C2C; border: 1px solid #D4AF37; border-left: 6px solid #D4AF37; padding: 32px; margin-bottom: 20px;">
+            <p style="margin: 0 0 4px 0; color: #D4AF37; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">SECCIÓN 11 / 11 • CIERRE DE LA RUEDA ASTRAL (AIRE Y AGUA)</p>
+            <h2 style="color: #F0EAD6; font-size: 2.1rem; margin: 0 0 22px 0;">♒ Acuario &amp; ♓ Piscis</h2>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Segoe UI', sans-serif;">
+                <div style="flex: 1; min-width: 280px; background-color: #0B0D17; padding: 22px; border-top: 4px solid #64B5F6;">
+                    <h3 style="color: #64B5F6; font-family: Georgia, serif; margin: 0 0 10px 0;">♒ Acuario (20 Ene – 18 Feb)</h3>
+                    <img src="acuario.jpg" alt="Acuario" style="width: 100%; height: 220px; object-fit: cover; border: 1px solid #64B5F6; margin-bottom: 12px;">
+                    <p style="font-size: 0.88rem; color: #D4AF37; margin: 0 0 8px 0;"><strong>Elemento:</strong> Aire | <strong>Planetas:</strong> Urano y Saturno | <strong>Piedra:</strong> Amatista</p>
+                    <p style="font-size: 0.94rem; text-align: justify; margin: 0;">Pensadores independientes, originales y humanitarios. Ven el mundo lleno de posibilidades futuras e innovación.</p>
+                </div>
+
+                <div style="flex: 1; min-width: 280px; background-color: #0B0D17; padding: 22px; border-top: 4px solid #B39DDB;">
+                    <h3 style="color: #B39DDB; font-family: Georgia, serif; margin: 0 0 10px 0;">♓ Piscis (19 Feb – 20 Mar)</h3>
+                    <img src="piscis.png" alt="Piscis" style="width: 100%; height: 220px; object-fit: cover; border: 1px solid #B39DDB; margin-bottom: 12px;">
+                    <p style="font-size: 0.88rem; color: #D4AF37; margin: 0 0 8px 0;"><strong>Elemento:</strong> Agua | <strong>Planetas:</strong> Neptuno y Júpiter | <strong>Piedra:</strong> Aguamarina</p>
+                    <p style="font-size: 0.94rem; text-align: justify; margin: 0;">Empáticos, artísticos e intuitivos. Como último signo, sintetizan la sensibilidad emocional y creativa de toda la rueda astral.</p>
+                </div>
+            </div>
+            <p style="text-align: right; margin: 18px 0 0 0; font-family: 'Segoe UI', sans-serif;"><a href="#inicio" style="color: #D4AF37; text-decoration: none; font-size: 0.86rem;">↑ Volver al índice</a></p>
+        </section>
+
+    </main>
+
+    <footer style="background-color: #1A1C2C; border-top: 3px solid #D4AF37; text-align: center; padding: 26px 20px; font-family: 'Segoe UI', sans-serif; font-size: 0.88rem; color: #F0EAD6;">
+        Zodiaco Astral • Archivo Estático HTML Extendido (11 Secciones • 8 Colores • Sin CSS Externo ni JS)
+    </footer>
+
 </body>
 </html>
