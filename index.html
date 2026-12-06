@@ -28,6 +28,127 @@
 </head>
 <body>
 
+    <!-- Fondo vectorial: ondas en capas, líneas paralelas curvas y detalles geométricos (Azul Marino, Azul y Verde) -->
+    <div class="bg-luxury" aria-hidden="true">
+        <svg class="bg-luxury-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Degradados de capas azul marino -->
+                <linearGradient id="navyBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#06101F"/>
+                    <stop offset="50%" stop-color="#0A192F"/>
+                    <stop offset="100%" stop-color="#071426"/>
+                </linearGradient>
+                <linearGradient id="waveLayer1" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#08172D"/>
+                    <stop offset="55%" stop-color="#0E2547"/>
+                    <stop offset="100%" stop-color="#091C36"/>
+                </linearGradient>
+                <linearGradient id="waveLayer2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0B1F3C"/>
+                    <stop offset="50%" stop-color="#122E58"/>
+                    <stop offset="100%" stop-color="#0A1B33"/>
+                </linearGradient>
+                <linearGradient id="waveLayer3" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#071529"/>
+                    <stop offset="60%" stop-color="#0F274B"/>
+                    <stop offset="100%" stop-color="#08162B"/>
+                </linearGradient>
+
+                <!-- Filos luminosos azul -> verde (equivalente al filo metálico de las referencias) -->
+                <linearGradient id="edgeBlueGreen" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0052D4" stop-opacity="0.15"/>
+                    <stop offset="35%" stop-color="#2979FF" stop-opacity="0.75"/>
+                    <stop offset="65%" stop-color="#00C853" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#0052D4" stop-opacity="0.2"/>
+                </linearGradient>
+                <linearGradient id="edgeGreenBlue" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00C853" stop-opacity="0.15"/>
+                    <stop offset="45%" stop-color="#00C853" stop-opacity="0.7"/>
+                    <stop offset="75%" stop-color="#2979FF" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#0052D4" stop-opacity="0.1"/>
+                </linearGradient>
+                <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00C853"/>
+                    <stop offset="50%" stop-color="#2979FF"/>
+                    <stop offset="100%" stop-color="#0052D4"/>
+                </linearGradient>
+
+                <!-- Patrón de líneas diagonales finas para las bandas geométricas -->
+                <pattern id="diagStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#2979FF" stroke-opacity="0.18" stroke-width="1.2"/>
+                </pattern>
+
+                <!-- Sombra suave para dar volumen entre capas -->
+                <filter id="layerShadow" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020812" flood-opacity="0.7"/>
+                </filter>
+            </defs>
+
+            <!-- Base azul marino -->
+            <rect width="1600" height="900" fill="url(#navyBase)"/>
+
+            <!-- Bandas geométricas diagonales sutiles (esquina superior izquierda e inferior derecha) -->
+            <g opacity="0.55">
+                <polygon points="180,0 380,0 0,380 0,180" fill="#0B1E3B"/>
+                <polygon points="180,0 380,0 0,380 0,180" fill="url(#diagStripes)"/>
+                <line x1="380" y1="0" x2="0" y2="380" stroke="url(#edgeBlueGreen)" stroke-width="1.5"/>
+
+                <polygon points="1600,520 1600,720 1420,900 1220,900" fill="#0B1E3B"/>
+                <polygon points="1600,520 1600,720 1420,900 1220,900" fill="url(#diagStripes)"/>
+                <line x1="1600" y1="520" x2="1220" y2="900" stroke="url(#edgeGreenBlue)" stroke-width="1.5"/>
+            </g>
+
+            <!-- Capas de ondas fluidas diagonales con volumen -->
+            <path d="M-80,610 C220,560 440,340 760,240 C1060,145 1290,115 1680,-40 L1680,290 C1340,370 1070,450 810,595 C520,755 240,835 -80,860 Z"
+                  fill="url(#waveLayer1)" filter="url(#layerShadow)"/>
+            <path d="M-80,610 C220,560 440,340 760,240 C1060,145 1290,115 1680,-40"
+                  fill="none" stroke="url(#edgeBlueGreen)" stroke-width="2.2"/>
+
+            <path d="M-80,860 C230,780 500,660 800,480 C1080,310 1320,210 1680,140 L1680,470 C1350,530 1120,660 840,795 C580,920 260,950 -80,960 Z"
+                  fill="url(#waveLayer2)" filter="url(#layerShadow)"/>
+            <path d="M-80,860 C230,780 500,660 800,480 C1080,310 1320,210 1680,140"
+                  fill="none" stroke="url(#edgeGreenBlue)" stroke-width="2"/>
+
+            <path d="M260,940 C580,850 860,740 1140,560 C1330,435 1480,370 1680,335 L1680,940 Z"
+                  fill="url(#waveLayer3)" filter="url(#layerShadow)"/>
+            <path d="M260,940 C580,850 860,740 1140,560 C1330,435 1480,370 1680,335"
+                  fill="none" stroke="url(#edgeBlueGreen)" stroke-width="1.8"/>
+
+            <!-- Haz de líneas curvas paralelas finas (superior-centro) -->
+            <g fill="none" stroke="url(#edgeBlueGreen)" stroke-width="0.9" opacity="0.45">
+                <path d="M-40,720 C280,650 530,430 850,310 C1140,200 1360,145 1660,15"/>
+                <path d="M-40,734 C280,664 530,444 850,324 C1140,214 1360,159 1660,29"/>
+                <path d="M-40,748 C280,678 530,458 850,338 C1140,228 1360,173 1660,43"/>
+                <path d="M-40,762 C280,692 530,472 850,352 C1140,242 1360,187 1660,57"/>
+                <path d="M-40,776 C280,706 530,486 850,366 C1140,256 1360,201 1660,71"/>
+            </g>
+
+            <!-- Haz de líneas curvas paralelas finas (inferior derecha) -->
+            <g fill="none" stroke="url(#edgeGreenBlue)" stroke-width="0.9" opacity="0.4">
+                <path d="M680,940 C960,840 1190,690 1420,560 C1510,510 1580,480 1660,460"/>
+                <path d="M720,945 C1000,845 1230,695 1460,565 C1545,518 1605,490 1660,474"/>
+                <path d="M760,950 C1040,850 1270,700 1500,570 C1580,526 1625,500 1660,488"/>
+                <path d="M800,955 C1080,855 1310,705 1540,575 C1605,538 1640,515 1660,502"/>
+            </g>
+
+            <!-- Pequeños rombos facetados azul/verde (detalle geométrico elegante en las esquinas) -->
+            <g opacity="0.75">
+                <!-- Rombo superior derecho -->
+                <polygon points="1450,90 1468,108 1450,126 1432,108" fill="url(#diamondGrad)"/>
+                <polygon points="1450,90 1468,108 1450,108" fill="#ffffff" opacity="0.25"/>
+                <!-- Rombo medio derecho -->
+                <polygon points="1515,280 1527,292 1515,304 1503,292" fill="url(#diamondGrad)"/>
+                <polygon points="1515,280 1527,292 1515,292" fill="#ffffff" opacity="0.25"/>
+                <!-- Rombo inferior izquierdo (zona visible junto al contenido) -->
+                <polygon points="360,775 376,791 360,807 344,791" fill="url(#diamondGrad)"/>
+                <polygon points="360,775 376,791 360,791" fill="#ffffff" opacity="0.25"/>
+                <!-- Rombo superior izquierdo -->
+                <polygon points="415,135 426,146 415,157 404,146" fill="url(#diamondGrad)"/>
+                <polygon points="415,135 426,146 415,146" fill="#ffffff" opacity="0.25"/>
+            </g>
+        </svg>
+    </div>
+
     <div class="menu-toggle" onclick="toggleMenu()">☰</div>
     <div class="overlay-menu" onclick="toggleMenu()"></div>
 
