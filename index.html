@@ -14,108 +14,99 @@
     <meta property="og:url" content="https://luisarmandoramirezcardenas6023-ux.github.io/Trabajo/">
     <meta property="og:image" content="https://luisarmandoramirezcardenas6023-ux.github.io/Trabajo/multimedia/fotomia.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="estilo/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <!-- Estilo añadido para ocultar el enfoque en escritorio y mostrarlo solo en celular -->
-    <style>
-        @media (min-width: 769px) {
-            .mobile-focus {
-                display: none !important;
-            }
-        }
-    </style>
 </head>
 <body>
 
-    <!-- Fondo vectorial: ondas en capas, líneas paralelas curvas y detalles geométricos (Azul Marino, Azul y Verde) -->
+    <!-- Fondo vectorial: ondas en capas, líneas paralelas curvas y detalles geométricos (Blanco, Negro y Gris) -->
     <div class="bg-luxury" aria-hidden="true">
         <svg class="bg-luxury-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <!-- Degradados de capas azul marino -->
-                <linearGradient id="navyBase" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#06101F"/>
-                    <stop offset="50%" stop-color="#0A192F"/>
-                    <stop offset="100%" stop-color="#071426"/>
+                <!-- Degradados de capas negro / gris oscuro -->
+                <linearGradient id="monoBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#050505"/>
+                    <stop offset="50%" stop-color="#0d0d0d"/>
+                    <stop offset="100%" stop-color="#080808"/>
                 </linearGradient>
                 <linearGradient id="waveLayer1" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#08172D"/>
-                    <stop offset="55%" stop-color="#0E2547"/>
-                    <stop offset="100%" stop-color="#091C36"/>
+                    <stop offset="0%" stop-color="#0d0d0d"/>
+                    <stop offset="55%" stop-color="#1b1b1b"/>
+                    <stop offset="100%" stop-color="#101010"/>
                 </linearGradient>
                 <linearGradient id="waveLayer2" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#0B1F3C"/>
-                    <stop offset="50%" stop-color="#122E58"/>
-                    <stop offset="100%" stop-color="#0A1B33"/>
+                    <stop offset="0%" stop-color="#131313"/>
+                    <stop offset="50%" stop-color="#242424"/>
+                    <stop offset="100%" stop-color="#121212"/>
                 </linearGradient>
                 <linearGradient id="waveLayer3" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#071529"/>
-                    <stop offset="60%" stop-color="#0F274B"/>
-                    <stop offset="100%" stop-color="#08162B"/>
+                    <stop offset="0%" stop-color="#0b0b0b"/>
+                    <stop offset="60%" stop-color="#1c1c1c"/>
+                    <stop offset="100%" stop-color="#0d0d0d"/>
                 </linearGradient>
 
-                <!-- Filos luminosos azul -> verde (equivalente al filo metálico de las referencias) -->
-                <linearGradient id="edgeBlueGreen" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#0052D4" stop-opacity="0.15"/>
-                    <stop offset="35%" stop-color="#2979FF" stop-opacity="0.75"/>
-                    <stop offset="65%" stop-color="#00C853" stop-opacity="0.85"/>
-                    <stop offset="100%" stop-color="#0052D4" stop-opacity="0.2"/>
+                <!-- Filos luminosos blanco / gris plata -->
+                <linearGradient id="edgeLight" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#666666" stop-opacity="0.15"/>
+                    <stop offset="35%" stop-color="#d4d4d4" stop-opacity="0.7"/>
+                    <stop offset="65%" stop-color="#ffffff" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#777777" stop-opacity="0.2"/>
                 </linearGradient>
-                <linearGradient id="edgeGreenBlue" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#00C853" stop-opacity="0.15"/>
-                    <stop offset="45%" stop-color="#00C853" stop-opacity="0.7"/>
-                    <stop offset="75%" stop-color="#2979FF" stop-opacity="0.75"/>
-                    <stop offset="100%" stop-color="#0052D4" stop-opacity="0.1"/>
+                <linearGradient id="edgeSilver" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+                    <stop offset="45%" stop-color="#b5b5b5" stop-opacity="0.65"/>
+                    <stop offset="75%" stop-color="#ffffff" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#555555" stop-opacity="0.15"/>
                 </linearGradient>
                 <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#00C853"/>
-                    <stop offset="50%" stop-color="#2979FF"/>
-                    <stop offset="100%" stop-color="#0052D4"/>
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="50%" stop-color="#b0b0b0"/>
+                    <stop offset="100%" stop-color="#4a4a4a"/>
                 </linearGradient>
 
                 <!-- Patrón de líneas diagonales finas para las bandas geométricas -->
                 <pattern id="diagStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                    <line x1="0" y1="0" x2="0" y2="8" stroke="#2979FF" stroke-opacity="0.18" stroke-width="1.2"/>
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2"/>
                 </pattern>
 
                 <!-- Sombra suave para dar volumen entre capas -->
                 <filter id="layerShadow" x="-10%" y="-10%" width="120%" height="120%">
-                    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020812" flood-opacity="0.7"/>
+                    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.8"/>
                 </filter>
             </defs>
 
-            <!-- Base azul marino -->
-            <rect width="1600" height="900" fill="url(#navyBase)"/>
+            <!-- Base negro -->
+            <rect width="1600" height="900" fill="url(#monoBase)"/>
 
             <!-- Bandas geométricas diagonales sutiles (esquina superior izquierda e inferior derecha) -->
-            <g opacity="0.55">
-                <polygon points="180,0 380,0 0,380 0,180" fill="#0B1E3B"/>
+            <g opacity="0.6">
+                <polygon points="180,0 380,0 0,380 0,180" fill="#141414"/>
                 <polygon points="180,0 380,0 0,380 0,180" fill="url(#diagStripes)"/>
-                <line x1="380" y1="0" x2="0" y2="380" stroke="url(#edgeBlueGreen)" stroke-width="1.5"/>
+                <line x1="380" y1="0" x2="0" y2="380" stroke="url(#edgeLight)" stroke-width="1.5"/>
 
-                <polygon points="1600,520 1600,720 1420,900 1220,900" fill="#0B1E3B"/>
+                <polygon points="1600,520 1600,720 1420,900 1220,900" fill="#141414"/>
                 <polygon points="1600,520 1600,720 1420,900 1220,900" fill="url(#diagStripes)"/>
-                <line x1="1600" y1="520" x2="1220" y2="900" stroke="url(#edgeGreenBlue)" stroke-width="1.5"/>
+                <line x1="1600" y1="520" x2="1220" y2="900" stroke="url(#edgeSilver)" stroke-width="1.5"/>
             </g>
 
             <!-- Capas de ondas fluidas diagonales con volumen -->
             <path d="M-80,610 C220,560 440,340 760,240 C1060,145 1290,115 1680,-40 L1680,290 C1340,370 1070,450 810,595 C520,755 240,835 -80,860 Z"
                   fill="url(#waveLayer1)" filter="url(#layerShadow)"/>
             <path d="M-80,610 C220,560 440,340 760,240 C1060,145 1290,115 1680,-40"
-                  fill="none" stroke="url(#edgeBlueGreen)" stroke-width="2.2"/>
+                  fill="none" stroke="url(#edgeLight)" stroke-width="2.2"/>
 
             <path d="M-80,860 C230,780 500,660 800,480 C1080,310 1320,210 1680,140 L1680,470 C1350,530 1120,660 840,795 C580,920 260,950 -80,960 Z"
                   fill="url(#waveLayer2)" filter="url(#layerShadow)"/>
             <path d="M-80,860 C230,780 500,660 800,480 C1080,310 1320,210 1680,140"
-                  fill="none" stroke="url(#edgeGreenBlue)" stroke-width="2"/>
+                  fill="none" stroke="url(#edgeSilver)" stroke-width="2"/>
 
             <path d="M260,940 C580,850 860,740 1140,560 C1330,435 1480,370 1680,335 L1680,940 Z"
                   fill="url(#waveLayer3)" filter="url(#layerShadow)"/>
             <path d="M260,940 C580,850 860,740 1140,560 C1330,435 1480,370 1680,335"
-                  fill="none" stroke="url(#edgeBlueGreen)" stroke-width="1.8"/>
+                  fill="none" stroke="url(#edgeLight)" stroke-width="1.8"/>
 
             <!-- Haz de líneas curvas paralelas finas (superior-centro) -->
-            <g fill="none" stroke="url(#edgeBlueGreen)" stroke-width="0.9" opacity="0.45">
+            <g fill="none" stroke="url(#edgeLight)" stroke-width="0.9" opacity="0.4">
                 <path d="M-40,720 C280,650 530,430 850,310 C1140,200 1360,145 1660,15"/>
                 <path d="M-40,734 C280,664 530,444 850,324 C1140,214 1360,159 1660,29"/>
                 <path d="M-40,748 C280,678 530,458 850,338 C1140,228 1360,173 1660,43"/>
@@ -124,27 +115,23 @@
             </g>
 
             <!-- Haz de líneas curvas paralelas finas (inferior derecha) -->
-            <g fill="none" stroke="url(#edgeGreenBlue)" stroke-width="0.9" opacity="0.4">
+            <g fill="none" stroke="url(#edgeSilver)" stroke-width="0.9" opacity="0.35">
                 <path d="M680,940 C960,840 1190,690 1420,560 C1510,510 1580,480 1660,460"/>
                 <path d="M720,945 C1000,845 1230,695 1460,565 C1545,518 1605,490 1660,474"/>
                 <path d="M760,950 C1040,850 1270,700 1500,570 C1580,526 1625,500 1660,488"/>
                 <path d="M800,955 C1080,855 1310,705 1540,575 C1605,538 1640,515 1660,502"/>
             </g>
 
-            <!-- Pequeños rombos facetados azul/verde (detalle geométrico elegante en las esquinas) -->
+            <!-- Pequeños rombos facetados blanco/plata -->
             <g opacity="0.75">
-                <!-- Rombo superior derecho -->
                 <polygon points="1450,90 1468,108 1450,126 1432,108" fill="url(#diamondGrad)"/>
-                <polygon points="1450,90 1468,108 1450,108" fill="#ffffff" opacity="0.25"/>
-                <!-- Rombo medio derecho -->
+                <polygon points="1450,90 1468,108 1450,108" fill="#ffffff" opacity="0.35"/>
                 <polygon points="1515,280 1527,292 1515,304 1503,292" fill="url(#diamondGrad)"/>
-                <polygon points="1515,280 1527,292 1515,292" fill="#ffffff" opacity="0.25"/>
-                <!-- Rombo inferior izquierdo (zona visible junto al contenido) -->
+                <polygon points="1515,280 1527,292 1515,292" fill="#ffffff" opacity="0.35"/>
                 <polygon points="360,775 376,791 360,807 344,791" fill="url(#diamondGrad)"/>
-                <polygon points="360,775 376,791 360,791" fill="#ffffff" opacity="0.25"/>
-                <!-- Rombo superior izquierdo -->
+                <polygon points="360,775 376,791 360,791" fill="#ffffff" opacity="0.35"/>
                 <polygon points="415,135 426,146 415,157 404,146" fill="url(#diamondGrad)"/>
-                <polygon points="415,135 426,146 415,146" fill="#ffffff" opacity="0.25"/>
+                <polygon points="415,135 426,146 415,146" fill="#ffffff" opacity="0.35"/>
             </g>
         </svg>
     </div>
@@ -155,7 +142,7 @@
     <aside class="sidebar">
         <div class="profile-info">
             <!-- FOTO DE PERFIL CON FUNCIÓN CLIC PARA VOLVER AL INICIO -->
-            <img src="multimedia/fotomia.jpg" alt="Foto de Luis Armando" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px auto; display: block; border: 3px solid var(--accent-blue); box-shadow: 0 0 15px rgba(0, 82, 212, 0.45); cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 25px rgba(0, 200, 83, 0.6)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 15px rgba(0, 82, 212, 0.45)';" onclick="cambiarPantalla('inicio', document.querySelectorAll('.btn-nav')[0])"> 
+            <img src="multimedia/fotomia.jpg" alt="Foto de Luis Armando" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px auto; display: block; border: 3px solid var(--accent-blue); box-shadow: 0 0 15px rgba(255, 255, 255, 0.25); cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 25px rgba(255, 255, 255, 0.5)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 15px rgba(255, 255, 255, 0.25)';" onclick="cambiarPantalla('inicio', document.querySelectorAll('.btn-nav')[0])"> 
             <h1>Luis Armando Ramirez Cardenas</h1>
             <h3>Licenciatura en Inteligencia de Negocios</h3>
             <p>Enfoque: Ciencia de Datos, Consultoría de Negocios, Tecnologías de la Información, Inteligencia Artificial, E-administración, Nube Inteligente, Big Data, Análisis de Datos, Sistemas Inteligentes, Seguridad y Ciberseguridad, Business Intelligence y E-commerce.</p>
