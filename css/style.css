@@ -679,15 +679,15 @@ input:focus, textarea:focus { border-color: #ffffff; }
 }
 
 /* =========================================
-   SECCIÓN CERTIFICACIONES (LISTA ALINEADA A LA DERECHA)
+   SECCIÓN CERTIFICACIONES (LISTA ALINEADA A LA IZQUIERDA)
    ========================================= */
 .cert-header {
-    text-align: right;
+    text-align: left;
     margin-bottom: 34px;
 }
 .cert-header .section-title {
     margin-bottom: 12px;
-    text-align: right;
+    text-align: left;
 }
 .cert-header p {
     font-size: 1.18rem;
@@ -706,27 +706,28 @@ input:focus, textarea:focus { border-color: #ffffff; }
 
 .cert-item {
     display: flex;
+    flex-direction: row-reverse;
     align-items: center;
     justify-content: space-between;
     gap: 28px;
     padding: 22px 26px;
     background: rgba(20, 20, 20, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-right: 4px solid rgba(255, 255, 255, 0.35);
+    border-left: 4px solid rgba(255, 255, 255, 0.35);
     border-radius: 12px;
     transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 .cert-item:hover {
-    transform: translateX(-4px);
+    transform: translateX(4px);
     background: rgba(30, 30, 30, 0.92);
     border-color: rgba(255, 255, 255, 0.35);
-    border-right-color: #ffffff;
+    border-left-color: #ffffff;
 }
 
 .cert-meta {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 12px;
     min-width: 175px;
     flex-shrink: 0;
@@ -776,7 +777,7 @@ input:focus, textarea:focus { border-color: #ffffff; }
 
 .cert-body {
     flex: 1;
-    text-align: right;
+    text-align: left;
 }
 .cert-body h3 {
     color: #ffffff;
