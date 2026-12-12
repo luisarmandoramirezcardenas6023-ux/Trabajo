@@ -452,10 +452,11 @@ input:focus, textarea:focus { border-color: #ffffff; }
     position: relative;
 }
 .about-list li::before {
-    content: "—";
+    content: "•";
     color: #ffffff;
     position: absolute;
-    left: 0;
+    left: 2px;
+    font-weight: bold;
 }
 .about-list strong {
     color: #ffffff;
