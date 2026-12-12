@@ -605,76 +605,97 @@ input:focus, textarea:focus { border-color: #ffffff; }
 }
 
 .emp-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-    gap: 20px;
-}
-.emp-card {
-    background: rgba(22, 22, 22, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-top: 2px solid rgba(255, 255, 255, 0.28);
-    border-radius: 14px;
-    padding: 24px 22px;
     display: flex;
     flex-direction: column;
-    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    gap: 14px;
+}
+.emp-card {
+    background: rgba(20, 20, 20, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 4px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 .emp-card.hidden {
     display: none !important;
 }
 .emp-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.5);
-    border-top-color: #ffffff;
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+    transform: translateX(4px);
+    background: rgba(30, 30, 30, 0.92);
+    border-color: rgba(255, 255, 255, 0.35);
+    border-left-color: #ffffff;
+}
+.emp-body {
+    flex: 1;
+    text-align: left;
+}
+.emp-body h3 {
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+.emp-body p {
+    color: #d4d4d4;
+    font-size: 1.12rem;
+    font-weight: 400;
+    line-height: 1.65;
+    margin: 0;
+    text-align: left;
+}
+.emp-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    min-width: 220px;
+    flex-shrink: 0;
 }
 .emp-card-head {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    justify-content: flex-end;
     gap: 8px;
 }
 .emp-area {
-    font-size: 0.7rem;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: #b5b5b5;
+    letter-spacing: 0.4px;
 }
 .emp-num {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.35);
-}
-.emp-card h3 {
-    color: #ffffff;
-    font-size: 1.08rem;
-    line-height: 1.35;
-    margin-bottom: 10px;
-}
-.emp-card p {
-    color: #cccccc;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    margin-bottom: 18px;
-    text-align: left;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #d4d4d4;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
 }
 .emp-tags {
-    margin-top: auto;
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 6px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .emp-tag {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     color: #e5e5e5;
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
-    font-size: 0.73rem;
+    font-size: 0.84rem;
     font-weight: 600;
 }
 
@@ -1017,6 +1038,9 @@ main .accordion-content p,
     .contact-card { padding: 26px 20px !important; }
     .cert-item { flex-direction: column-reverse; align-items: stretch; gap: 16px; padding: 20px 18px; }
     .cert-meta { flex-direction: row; justify-content: space-between; align-items: center; min-width: 0; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px; }
+    .emp-card { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 18px; }
+    .emp-side { align-items: flex-start; min-width: 0; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 12px; }
+    .emp-card-head, .emp-tags { justify-content: flex-start; }
     .cert-body h3 { font-size: 1.15rem !important; }
     .cert-body p,
     .cert-points li { font-size: 1rem !important; }
