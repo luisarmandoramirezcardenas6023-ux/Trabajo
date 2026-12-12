@@ -9,7 +9,7 @@ const SECCIONES_DISPONIBLES = [
     'certificaciones',
     'portafolio',
     'soluciones',
-    'desarrollo-web',
+    // 'desarrollo-web', // Oculta temporalmente
     'contacto'
 ];
 
