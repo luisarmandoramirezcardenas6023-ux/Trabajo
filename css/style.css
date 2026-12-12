@@ -708,7 +708,7 @@ main h4,
     color: #ffffff;
 }
 
-#inicio .glass-container > div p {
+#inicio .glass-container > div:not(.inicio-header) p {
     font-size: 1.2rem !important;
     line-height: 1.8;
 }
@@ -761,7 +761,7 @@ main .accordion-content p,
     main .card-portafolio p,
     main .emp-card p,
     main .accordion-content li,
-    #inicio .glass-container > div p,
+    #inicio .glass-container > div:not(.inicio-header) p,
     .about-lead,
     .about-card p,
     .about-list li { font-size: 1rem !important; }
