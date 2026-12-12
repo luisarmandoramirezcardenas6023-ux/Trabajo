@@ -828,6 +828,99 @@ input:focus, textarea:focus { border-color: #ffffff; }
 }
 
 /* =========================================
+   SECCIÓN CONTACTO (AMPLIA Y ESPACIOSA)
+   ========================================= */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.contact-card {
+    background: rgba(20, 20, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 3px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.contact-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.5);
+    border-top-color: #ffffff;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65);
+}
+
+.contact-kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b5b5b5;
+    margin-bottom: 10px;
+}
+
+.contact-card h3 {
+    color: #ffffff;
+    font-size: 1.45rem !important;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.contact-main-info {
+    color: #ffffff !important;
+    font-size: 1.12rem !important;
+    font-weight: 700;
+    margin-bottom: 20px !important;
+    line-height: 1.45;
+}
+.contact-email {
+    font-size: 1.02rem !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.contact-note {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #ffffff;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 28px;
+    flex-grow: 1;
+}
+.contact-note p {
+    color: #d4d4d4 !important;
+    font-size: 1.02rem !important;
+    line-height: 1.65 !important;
+    margin: 0 !important;
+    text-align: left;
+}
+
+.contact-actions {
+    margin-top: auto;
+}
+.contact-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+}
+
+@media screen and (max-width: 1180px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}
+
+/* =========================================
    ESCALA TIPOGRÁFICA GLOBAL UNIFICADA
    (Mismo tamaño en toda la página que Sobre Mí)
    ========================================= */
@@ -921,6 +1014,7 @@ main .accordion-content p,
     .about-hero { padding: 26px 20px !important; }
     .about-hero-name { font-size: 1.55rem !important; }
     .about-card { padding: 24px 18px !important; }
+    .contact-card { padding: 26px 20px !important; }
     .cert-item { flex-direction: column-reverse; align-items: stretch; gap: 16px; padding: 20px 18px; }
     .cert-meta { flex-direction: row; justify-content: space-between; align-items: center; min-width: 0; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px; }
     .cert-body h3 { font-size: 1.15rem !important; }
